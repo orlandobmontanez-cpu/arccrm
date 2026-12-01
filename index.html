@@ -1916,7 +1916,7 @@
           <label class="ty-row" for="f-thankyou"><input type="checkbox" id="f-thankyou"><span class="ty-box" aria-hidden="true"></span>
             <span class="ty-t">Thank-you letter sent<span class="ty-d" id="ty-date"></span></span></label>
           <label class="ty-row" for="f-thanksmail"><input type="checkbox" id="f-thanksmail"><span class="ty-box" aria-hidden="true"></span>
-            <span class="ty-t">Six-month thank-you email<span class="ty-d" id="tm-date"></span></span></label>
+            <span class="ty-t">Six-month thank-you email<span class="ty-d" id="tym-date"></span></span></label>
           <div class="form-group">
             <label for="f-relnotes">Relationship builders</label>
             <textarea id="f-relnotes" autocapitalize="sentences" autocorrect="on" spellcheck="true" rows="4" placeholder="Pets, kids, what they care about, what you talked about last visit. e.g. Dog Max (lab), daughter starting at UNM, wants a patio cover next spring."></textarea>
@@ -2787,7 +2787,7 @@ function tmSet(c, on) {
       t = 'Goes out automatically on or after ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     } else t = 'Goes out automatically 6 months after the job closes';
   }
-  document.getElementById('tm-date').textContent = t;
+  document.getElementById('tym-date').textContent = t;
 }
 document.getElementById('f-thanksmail').addEventListener('change', function () { tmSet(customers.find(x => x.id === currentId), this.checked); });
 
@@ -5262,6 +5262,7 @@ function stopLines(text) {
     c = c.replace(/^\d{1,2}[.)]\s+/, '').replace(/^[-•*]\s+/, '').replace(/\s+/g, ' ').trim();
     var m = /^(.*?)\s*\(([^)]{1,30})\)\s*(?:[-–—·:,]\s*)?(.*)$/.exec(c);
     var name, job = '', addr = '';
+    if (m && /\d/.test(m[1])) return c;   // "55 Sample Dr SE 87124 (note)" is an address with a note, not "Name (job #)": keep as typed
     if (m) { name = m[1]; job = m[2].trim(); addr = m[3]; }
     else { var d = /^(.*?)\s+[-–—·]\s+(.*)$/.exec(c); if (d) { name = d[1]; addr = d[2]; } else return c; }
     name = name.replace(/[,·\-–—]+$/, '').trim();

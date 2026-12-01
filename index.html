@@ -5623,8 +5623,10 @@ function timeFoot(co) {
     '<button type="button" class="proposal-btn proposal-btn-primary" data-b="tm-build"' + (n ? '' : ' disabled') + '>BUILD INVOICE</button></div>';
 }
 function timeRead() {
-  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-  if (!document.getElementById('tm-date')) return timeDraft();
+  // read only inside the tracker form, so an element elsewhere with the same id can never break saving
+  var f = document.getElementById('tm-form'), q = function (id) { return f ? f.querySelector('#' + id) : null; };
+  var g = function (id) { var el = q(id); return el && el.value != null ? String(el.value).trim() : ''; };
+  if (!q('tm-date')) return timeDraft();
   return { date: /^\d{4}-\d{2}-\d{2}$/.test(g('tm-date')) ? g('tm-date') : '', a: hhmm(g('tm-a')), b: hhmm(g('tm-b')), who: g('tm-who'), note: g('tm-note') };
 }
 // The running total: everything logged this period, plus the entry being typed
@@ -5646,7 +5648,7 @@ function timeLive() {
 function timeSave() {
   var co = billing.co[bv.coId]; if (!co) return;
   var d = timeRead(), bad = !d.date ? 'tm-date' : !d.a ? 'tm-a' : null;
-  if (bad) { var el = document.getElementById(bad); el.classList.add('bad'); el.focus(); showToast(bad === 'tm-a' ? 'ADD A START TIME' : 'CHOOSE A DATE'); return; }
+  if (bad) { var fm = document.getElementById('tm-form'), el = (fm && fm.querySelector('#' + bad)) || document.getElementById(bad); el.classList.add('bad'); el.focus(); showToast(bad === 'tm-a' ? 'ADD A START TIME' : 'CHOOSE A DATE'); return; }
   d.who = stopLines(d.who).join('\n');
   var m = timeMin(d);
   if (bv.tEdit) { co.time = co.time.map(function (t) { return t.id === bv.tEdit ? { id: t.id, date: d.date, a: d.a, b: d.b, who: d.who, note: d.note, at: t.at } : t; }); }

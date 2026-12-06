@@ -1534,6 +1534,54 @@
   .rel-log:empty { display: none; }
   .rel-li { padding: 8px 0; border-top: 1px solid rgba(28,26,24,.08); font-size: 13px; line-height: 1.45; }
   .rel-li b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .14em; color: var(--copper); display: block; }
+
+  /* ── Referral thank-yous (internal) ── */
+  .rf-banner .ci-open em.rf-late { color: var(--danger); font-style: normal; font-weight: 600; font-family: 'Inter', sans-serif; font-size: 12px; }
+  #rf-in { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .rf-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 56px; padding: 12px 14px; text-align: left; cursor: pointer;
+    border: 1px solid var(--stone-dark); border-radius: 14px; background: var(--white); color: var(--ink); font-family: 'Inter', sans-serif; }
+  .rf-card.open { border-color: var(--copper-mid); background: #FBF5F3; }
+  .rf-card.late { border-color: var(--danger); }
+  .rf-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rf-who small, .rf-out-h, .rf-note-ex small { font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: .16em; color: var(--copper); }
+  .rf-who b { font-size: 15px; font-weight: 600; }
+  .rf-who span { font-size: 12px; color: var(--ink-muted); }
+  .rf-st { flex: none; max-width: 46%; text-align: right; font-size: 12px; line-height: 1.3; color: var(--ink-soft); }
+  .rf-st.st-to-thank { color: var(--copper); font-weight: 600; }
+  .rf-card.late .rf-st { color: var(--danger); }
+  .rf-empty { font-size: 13px; color: var(--ink-muted); margin: 0 0 10px; }
+  .rf-out-h { margin: 16px 0 6px; }
+  .rf-out-row { display: flex; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-top: 1px solid rgba(28,26,24,.08);
+    background: transparent; text-align: left; cursor: pointer; font-family: 'Inter', sans-serif; color: var(--ink); font-size: 14px; }
+  .rf-out-row span { font-size: 12px; color: var(--ink-muted); text-align: right; }
+  .rf-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rf-seg.three { grid-template-columns: 1fr 1fr 1fr; }
+  .rf-seg.tier { grid-template-columns: 1fr; }
+  .rf-seg button { min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--stone-dark); background: var(--white); cursor: pointer;
+    font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: .1em; color: var(--ink-soft); }
+  .rf-seg.tier button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; padding: 8px 14px; }
+  .rf-seg.tier button span { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0; color: var(--ink-muted); text-align: right; }
+  .rf-seg button.on { background: var(--ink); border-color: var(--ink); color: var(--stone); }
+  .rf-seg.tier button.on span { color: var(--copper-light); }
+  .rf-linked { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 12px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--stone); font-size: 13px; }
+  .rf-linked[hidden] { display: none; }
+  .rf-linked button { min-width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 22px; color: var(--ink-muted); cursor: pointer; }
+  .rf-sug { display: flex; flex-direction: column; gap: 6px; margin: -6px 0 12px; }
+  .rf-sug:empty { display: none; }
+  .rf-sug button { display: flex; flex-direction: column; gap: 2px; min-height: 52px; padding: 8px 12px; border: 1px dashed var(--copper-mid); border-radius: 12px; background: var(--white); text-align: left; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .rf-sug button b { font-size: 14px; color: var(--ink); }
+  .rf-sug button span { font-size: 12px; color: var(--ink-muted); }
+  .rf-hint { font-size: 12px; line-height: 1.45; color: var(--ink-muted); margin: 6px 2px 10px; }
+  .rf-hint[hidden], #rf-sentwrap[hidden], #rf-giftwrap[hidden] { display: none; }
+  .rf-note-ex { margin: 4px 0 12px; padding: 12px 14px; border-radius: 12px; background: #F6EDEA; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .rf-note-ex small { display: block; font-style: normal; margin-bottom: 4px; }
+  .rf-dup { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: #FCEFD9; color: #7A4B00; font-size: 13px; line-height: 1.45; }
+  .rf-dup[hidden] { display: none; }
+  .rf-msg { min-height: 18px; margin: 0; font-size: 13px; color: var(--danger); }
+  .xe-foot-in.rf-foot { grid-template-columns: 1fr 2fr; }
+  .xe-foot-in.rf-foot.one { grid-template-columns: 1fr; }
+  .rf-foot .xe-del { grid-column: auto; order: 0; }
+  .rf-foot #rf-del[hidden] { display: none; }
   .ci-ta { width: 100%; min-height: 110px; font-size: 16px; padding: 10px 12px; border: 1px solid var(--stone-dark); border-radius: 12px; background: #F8F5EF; box-sizing: border-box; text-align: left; font-family: 'Inter', sans-serif; }
 </style>
 <script src="arcsync.js"></script>
@@ -1614,6 +1662,7 @@
     <button type="button" id="sync-line" class="sync-line" hidden></button>
     <div id="wx-banner" class="wx-banner" role="status" hidden></div>
     <div id="ci-banner" class="ci-banner" hidden></div>
+    <div id="rf-banner" class="ci-banner rf-banner" hidden></div>
 
     <div id="search-wrap">
       <input type="text" id="search" placeholder="Search customers..." oninput="renderList()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -1925,6 +1974,14 @@
           <div class="rel-log" id="rel-log"></div>
         </div>
 
+        <div class="form-section rel-sec" id="section-referrals">
+          <div class="form-section-title">Referral Thank-Yous</div>
+          <p class="xsec-note">Private. Thank whoever introduced this customer, whether or not the job happens. Never prints on a customer document.</p>
+          <div id="rf-in"></div>
+          <button type="button" class="proposal-btn proposal-btn-secondary x-add" id="rf-add">+ LOG WHO REFERRED THEM</button>
+          <div id="rf-out"></div>
+        </div>
+
         <div class="form-section" id="section-follow">
           <div class="form-section-title">Next Follow-Up</div>
           <div class="form-grid">
@@ -2137,6 +2194,48 @@
   <div class="xe-foot"><div class="xe-foot-in" style="grid-template-columns:1fr 1fr;">
     <button class="proposal-btn proposal-btn-secondary" id="pm-none" type="button">NO PROMISES</button>
     <button class="proposal-btn proposal-btn-primary" id="pm-save" type="button">SAVE &amp; CONTINUE</button>
+  </div></div>
+</div>
+
+<!-- REFERRAL THANK-YOU (internal) -->
+<div class="x-sheet" id="rf-sheet" role="dialog" aria-modal="true" aria-labelledby="rf-title">
+  <div class="xe-head">
+    <div><span class="xe-kind">REFERRAL THANK-YOU · PRIVATE</span><span class="xe-num" id="rf-title">Referral</span></div>
+    <button class="xe-close" id="rf-x" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="xe-body"><div class="xe-inner">
+    <div class="ex-f"><label for="rf-by">WHO MADE THE INTRODUCTION</label>
+      <input type="text" id="rf-by" autocomplete="off" autocapitalize="words" placeholder="Name"></div>
+    <div class="rf-linked" id="rf-linked" hidden></div>
+    <div class="rf-sug" id="rf-sug"></div>
+    <div class="ex-f"><label for="rf-contact">THEIR PHONE OR EMAIL (OPTIONAL)</label>
+      <input type="text" id="rf-contact" autocomplete="off" autocapitalize="off" placeholder="So you know where to send the note"></div>
+    <div class="form-grid">
+      <div class="ex-f"><label for="rf-intro">INTRODUCED ON</label><input type="date" id="rf-intro"></div>
+      <div class="ex-f"><label for="rf-due">THANK THEM BY</label><input type="date" id="rf-due"></div>
+    </div>
+    <div class="ex-f"><label>DID THE CUSTOMER SAY IT'S OK TO CONTACT THEM?</label>
+      <div class="rf-seg three" id="rf-perm"><button type="button" data-v="unknown">NOT SURE</button><button type="button" data-v="yes">YES</button><button type="button" data-v="no">NO</button></div>
+      <p class="rf-hint" id="rf-permhint" hidden>Don't reach out to them until they've said it's okay.</p></div>
+    <div class="ex-f"><label>STATUS</label>
+      <div class="rf-seg" id="rf-status"><button type="button" data-v="to-thank">TO THANK</button><button type="button" data-v="note">NOTE SENT</button><button type="button" data-v="note-gift">NOTE + GIFT SENT</button><button type="button" data-v="closed">CLOSED WITHOUT GIFT</button></div></div>
+    <div class="ex-f" id="rf-sentwrap" hidden><label for="rf-sent">SENT ON</label><input type="date" id="rf-sent"></div>
+    <div id="rf-giftwrap" hidden>
+      <div class="ex-f"><label>GIFT (YOUR CALL, NEVER BASED ON THE JOB)</label>
+        <div class="rf-seg tier" id="rf-tier"><button type="button" data-v="small"><b>02 · SMALL</b><span>$15–$35 · coffee card, Agency hat</span></button><button type="button" data-v="exceptional"><b>03 · EXCEPTIONAL</b><span>$40–$75 · YETI or similar</span></button><button type="button" data-v="exception"><b>EXCEPTION</b><span>Your approval, e.g. a Benchmade</span></button></div></div>
+      <div class="ex-f"><label for="rf-gift">WHAT YOU SENT</label><input type="text" id="rf-gift" placeholder="Coffee card from a local shop"></div>
+      <div class="ex-f"><label for="rf-cost">WHAT IT COST</label><input type="number" id="rf-cost" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+      <p class="rf-hint" id="rf-repeat" hidden>A gift was already sent for this introduction. No repeat gift for the same introduction.</p>
+      <p class="rf-hint">Guidelines, not entitlements. If their employer or role restricts gifts, send the note only.</p>
+    </div>
+    <div class="ex-f"><label for="rf-notes">NOTES</label><textarea id="rf-notes" rows="3" autocapitalize="sentences" placeholder="Optional"></textarea></div>
+    <div class="rf-note-ex"><small>EXAMPLE NOTE</small><span id="rf-example"></span></div>
+    <p class="rf-dup" id="rf-dup" hidden></p>
+    <p class="rf-msg" id="rf-msg" role="status"></p>
+  </div></div>
+  <div class="xe-foot"><div class="xe-foot-in rf-foot" id="rf-foot">
+    <button class="proposal-btn xe-del" id="rf-del" type="button">DELETE</button>
+    <button class="proposal-btn proposal-btn-primary" id="rf-save" type="button">SAVE</button>
   </div></div>
 </div>
 
@@ -3631,10 +3730,10 @@ function exportData() {
   st.lastBackupAt = Date.now();
   ARCSign.saveSettings(st);
   loadBilling();
-  const extra = { version: 2, exportedAt: new Date(st.lastBackupAt).toISOString(), settings: st, ownerSig: ARCSign.ownerSig(), billing: billing };
+  const extra = { version: 2, exportedAt: new Date(st.lastBackupAt).toISOString(), settings: st, ownerSig: ARCSign.ownerSig(), billing: billing, referrals: { recs: rfLoad() } };
   if (data.length) data[0].arcBackup = extra;
   // No customers yet: the object form still saves settings + signature
-  const blob = new Blob([JSON.stringify(data.length ? data : { customers: [], settings: extra.settings, ownerSig: extra.ownerSig, billing: extra.billing }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(data.length ? data : { customers: [], settings: extra.settings, ownerSig: extra.ownerSig, billing: extra.billing, referrals: extra.referrals }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   const ts = new Date().toISOString().slice(0,10);
@@ -3652,10 +3751,10 @@ function exportData() {
 function readBackup(data) {
   if (Array.isArray(data)) {
     const meta = data.map(d => d && d.arcBackup).find(Boolean) || null;
-    return { customers: data.filter(d => d && typeof d === 'object'), settings: meta && meta.settings, ownerSig: meta && meta.ownerSig, billing: meta && meta.billing };
+    return { customers: data.filter(d => d && typeof d === 'object'), settings: meta && meta.settings, ownerSig: meta && meta.ownerSig, billing: meta && meta.billing, referrals: meta && meta.referrals };
   }
   if (data && typeof data === 'object' && Array.isArray(data.customers)) {
-    return { customers: data.customers, settings: data.settings || null, ownerSig: data.ownerSig || null, billing: data.billing || null };
+    return { customers: data.customers, settings: data.settings || null, ownerSig: data.ownerSig || null, billing: data.billing || null, referrals: data.referrals || null };
   }
   return null;
 }
@@ -3745,6 +3844,7 @@ function importData(input) {
             });
             save();
             mergeBillingBackup(backup.billing);
+            mergeRefsBackup(backup.referrals);
             renderList();
             showToast('IMPORT COMPLETE');
             offerRestoreExtras(backup);
@@ -8794,6 +8894,236 @@ if (_eib) _eib.addEventListener('click', exportData);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) renderBanner(); });
     setTimeout(renderBanner, 450);
     window.ARCCheckIns = { due: dueOf, render: renderBanner };
+  } catch (e) {}
+})();
+
+// ── REFERRAL THANK-YOUS (Dec 2026, Orlando's playbook) ─────────────────────
+// Thank the person who put their name behind Agency, whether or not the job happens. Internal only:
+// nothing here prints on a customer document, and nothing is suggested from price, stage or payment.
+// Default is a handwritten note; a gift is recorded only when Orlando chooses one. No automatic messages.
+// Storage: its own key arc_refs = { recs: { [id]: record } } (never in arc_v3/arc_ext, so no version can
+// drop it). Syncs through arc_docs as ref:<id> (arcsync.js). Backups carry it in arcBackup.referrals.
+// Record: { id, lead, leadName, by, byName, byContact, intro, perm: unknown|yes|no, due, status: to-thank|note|note-gift|closed,
+//           tier: ''|note|small|exceptional|exception, gift, cost, sent, notes, at, upd }
+var REFS_KEY = 'arc_refs';
+var RF_STATUS = { 'to-thank': 'To thank', 'note': 'Note sent', 'note-gift': 'Note + gift sent', 'closed': 'Closed without gift' };
+var RF_TIER = { note: 'Personal note', small: 'Small thank-you · $15–$35', exceptional: 'Exceptional introduction · $40–$75', exception: 'Exception (your call)' };
+var RF_PERM = { unknown: 'Not sure yet', yes: 'Yes', no: 'No' };
+
+function rfNorm(r) {
+  if (!r || typeof r !== 'object' || !r.id) return null;
+  var s = function (v, n) { return String(v == null ? '' : v).slice(0, n); };
+  var d = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : ''; };
+  return {
+    id: s(r.id, 60), lead: s(r.lead, 60), leadName: s(r.leadName, 120), by: s(r.by, 60), byName: s(r.byName, 120), byContact: s(r.byContact, 160),
+    intro: d(r.intro), perm: RF_PERM[r.perm] ? r.perm : 'unknown', due: d(r.due), status: RF_STATUS[r.status] ? r.status : 'to-thank',
+    tier: RF_TIER[r.tier] ? r.tier : '', gift: s(r.gift, 200), cost: s(r.cost, 20), sent: d(r.sent), notes: s(r.notes, 2000),
+    at: +r.at || Date.now(), upd: +r.upd || +r.at || Date.now()
+  };
+}
+function rfLoad() {
+  var b = {}; try { b = JSON.parse(localStorage.getItem(REFS_KEY) || '{}') || {}; } catch (e) {}
+  var out = {}; Object.keys(b.recs || {}).forEach(function (id) { var r = rfNorm(b.recs[id]); if (r) out[r.id] = r; });
+  return out;
+}
+function rfSave(recs) {
+  try { localStorage.setItem(REFS_KEY, JSON.stringify({ recs: recs })); return true; }
+  catch (e) { showToast('COULD NOT SAVE — STORAGE FULL'); return false; }
+}
+// Backups: merge in, newer copy of each record wins, nothing on this device is removed
+function mergeRefsBackup(b) {
+  if (!b || typeof b !== 'object' || !b.recs) return;
+  var recs = rfLoad();
+  Object.keys(b.recs).forEach(function (id) { var x = rfNorm(b.recs[id]); if (x && (!recs[id] || x.upd > recs[id].upd)) recs[id] = x; });
+  rfSave(recs);
+  if (window.ARCReferrals) window.ARCReferrals.render();
+}
+
+(function referralThankYous() {
+  var $ = function (id) { return document.getElementById(id); };
+  function escR(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function nice(iso) { return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+  function cname(c) { return c ? ([c.first, c.last].filter(Boolean).join(' ') || 'Unnamed') : ''; }
+  function byCust(id) { return id ? customers.find(function (c) { return c.id === id; }) || null : null; }
+  function byLabel(r) { var c = byCust(r.by); return c ? cname(c) : (r.byName || 'Someone'); }
+  function leadLabel(r) { var c = byCust(r.lead); return c ? cname(c) : (r.leadName || 'a customer'); }
+  function key(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Thank within two business days of the introduction (Mon–Fri)
+  function addBiz(iso, n) {
+    var d = new Date((iso || localISODate()) + 'T12:00:00');
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+    return d.toLocaleDateString('en-CA');
+  }
+  function open() { return Object.values(rfLoad()).filter(function (r) { return r.status === 'to-thank'; }).sort(function (a, b) { return (a.due || '9') < (b.due || '9') ? -1 : 1; }); }
+
+  // ── Banner on the customer list: thank-yous still to send ──
+  var shownKey = '';
+  function renderBanner() {
+    var el = $('rf-banner'); if (!el) return;
+    var list = open(), today = localISODate();
+    if (!list.length) { el.hidden = true; el.innerHTML = ''; shownKey = ''; return; }
+    el.innerHTML = '<div class="ci-h"><span>REFERRAL THANK-YOUS</span><small>for the trust</small></div>' +
+      list.slice(0, 4).map(function (r) {
+        var late = r.due && r.due < today, dueToday = r.due === today;
+        return '<div class="ci-row"><button type="button" class="ci-open" data-rfopen="' + escR(r.lead) + '"><b>' + escR(byLabel(r)) + '</b>' +
+          '<small>Introduced ' + escR(leadLabel(r)) + (r.intro ? ' · ' + escR(nice(r.intro)) : '') + '</small>' +
+          '<em class="' + (late ? 'rf-late' : '') + '">' + (late ? 'Thank-you overdue since ' + escR(nice(r.due)) : dueToday ? 'Thank them today' : r.due ? 'Thank by ' + escR(nice(r.due)) : 'Thank them soon') + '</em></button></div>';
+      }).join('') + (list.length > 4 ? '<div class="ci-more">+' + (list.length - 4) + ' more to thank</div>' : '');
+    var k = list.map(function (r) { return r.id + r.due; }).join('|'), fresh = k !== shownKey; shownKey = k;
+    el.hidden = false;
+    if (fresh) { el.classList.remove('drop'); void el.offsetWidth; el.classList.add('drop'); }
+  }
+
+  // ── Section on the customer file ──
+  function renderSection() {
+    var c = getCurrent(), inEl = $('rf-in'), outEl = $('rf-out'); if (!c || !inEl || !outEl) return;
+    var all = Object.values(rfLoad()), today = localISODate();
+    var mine = all.filter(function (r) { return r.lead === c.id; }).sort(function (a, b) { return a.at - b.at; });
+    inEl.innerHTML = mine.length ? mine.map(function (r) {
+      var late = r.status === 'to-thank' && r.due && r.due < today;
+      var line = r.status === 'to-thank' ? (r.due ? (late ? 'Overdue · was due ' : 'Thank by ') + nice(r.due) : 'To thank')
+        : RF_STATUS[r.status] + (r.sent ? ' · ' + nice(r.sent) : '');
+      return '<button type="button" class="rf-card' + (r.status === 'to-thank' ? ' open' : '') + (late ? ' late' : '') + '" data-rf="' + escR(r.id) + '">' +
+        '<span class="rf-who"><small>REFERRED BY</small><b>' + escR(byLabel(r)) + '</b>' +
+        '<span>Introduced ' + escR(nice(r.intro) || 'date not set') + (r.perm !== 'yes' ? ' · OK to contact: ' + escR(RF_PERM[r.perm].toLowerCase()) : '') + '</span></span>' +
+        '<span class="rf-st st-' + r.status + '">' + escR(line) + '</span></button>';
+    }).join('') : '<p class="rf-empty">No referral logged for this customer.</p>';
+    var theirs = all.filter(function (r) { return r.by === c.id; }).sort(function (a, b) { return b.at - a.at; });
+    outEl.innerHTML = theirs.length ? '<div class="rf-out-h">INTRODUCTIONS FROM ' + escR(cname(c).toUpperCase()) + '</div>' + theirs.map(function (r) {
+      return '<button type="button" class="rf-out-row" data-rfopen="' + escR(r.lead) + '"><b>' + escR(leadLabel(r)) + '</b><span>' + escR(nice(r.intro)) + ' · ' + escR(RF_STATUS[r.status]) + '</span></button>';
+    }).join('') : '';
+  }
+
+  // ── Edit sheet ──
+  var ed = null;   // { rec, isNew, linked }
+  function seg(groupId, val) { $(groupId).querySelectorAll('[data-v]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === val); }); }
+  function segVal(groupId) { var b = $(groupId).querySelector('.on'); return b ? b.getAttribute('data-v') : ''; }
+  function showGiftBits() {
+    var st = segVal('rf-status');
+    $('rf-sentwrap').hidden = !(st === 'note' || st === 'note-gift');
+    $('rf-giftwrap').hidden = st !== 'note-gift';
+    $('rf-permhint').hidden = segVal('rf-perm') !== 'no';
+  }
+  function renderLink() {
+    var c = byCust(ed.linked);
+    $('rf-linked').innerHTML = c ? '<span>In your customers: <b>' + escR(cname(c)) + '</b> · ' + escR(c.arcNum) + '</span><button type="button" id="rf-unlink" aria-label="Not this customer">&times;</button>' : '';
+    $('rf-linked').hidden = !c;
+  }
+  function suggest() {
+    var q = key($('rf-by').value), lead = getCurrent(), box = $('rf-sug');
+    if (q.length < 2 || ed.linked) { box.innerHTML = ''; return; }
+    var hits = customers.filter(function (c) { return c.id !== (lead && lead.id) && key(cname(c)).indexOf(q) > -1; }).slice(0, 4);
+    box.innerHTML = hits.map(function (c) { return '<button type="button" data-rflink="' + escR(c.id) + '"><b>' + escR(cname(c)) + '</b><span>' + escR([c.address, c.arcNum].filter(Boolean).join(' · ')) + '</span></button>'; }).join('');
+  }
+  function dupOf(rec) {
+    var k = key(rec.byName);
+    return Object.values(rfLoad()).find(function (r) {
+      return r.id !== rec.id && r.lead === rec.lead && ((rec.by && r.by === rec.by) || (!rec.by && !r.by && k && key(r.byName) === k) || (rec.by && !r.by && key(r.byName) === k));
+    }) || null;
+  }
+  function openSheet(id) {
+    var c = getCurrent(); if (!c) return;
+    var recs = rfLoad(), today = localISODate();
+    var rec = id && recs[id] ? recs[id] : rfNorm({ id: 'rf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), lead: c.id, intro: today, due: addBiz(today, 2), status: 'to-thank' });
+    ed = { rec: rec, isNew: !(id && recs[id]), linked: rec.by, dueAuto: rec.due === addBiz(rec.intro, 2), dupOk: false };
+    $('rf-title').textContent = 'Introduced ' + cname(c);
+    $('rf-by').value = rec.by ? byLabel(rec) : rec.byName;
+    $('rf-contact').value = rec.byContact;
+    $('rf-intro').value = rec.intro; $('rf-due').value = rec.due; $('rf-sent').value = rec.sent || today;
+    seg('rf-perm', rec.perm); seg('rf-status', rec.status); seg('rf-tier', rec.tier);
+    $('rf-gift').value = rec.gift; $('rf-cost').value = rec.cost; $('rf-notes').value = rec.notes;
+    $('rf-example').textContent = 'Thanks for putting your name behind mine and introducing me to ' + (c.first || 'them') + '. I don’t take that lightly. I appreciate you thinking of Agency.';
+    $('rf-repeat').hidden = !(rec.status === 'note-gift' && !ed.isNew);
+    $('rf-dup').hidden = true; $('rf-msg').textContent = '';
+    var del = $('rf-del'); del.hidden = ed.isNew; del.classList.remove('armed'); del.textContent = 'DELETE';
+    $('rf-foot').classList.toggle('one', ed.isNew);
+    renderLink(); suggest(); showGiftBits();
+    $('rf-sheet').classList.add('active');
+    $('rf-sheet').querySelector('.xe-body').scrollTop = 0;
+    if (ed.isNew) setTimeout(function () { $('rf-by').focus(); }, 80);
+  }
+  function closeSheet() { ed = null; $('rf-sheet').classList.remove('active'); }
+  function saveSheet() {
+    if (!ed) return;
+    var c = getCurrent(); if (!c) { closeSheet(); return; }
+    var r = Object.assign({}, ed.rec), was = ed.isNew ? null : rfLoad()[r.id] || null;
+    var linked = byCust(ed.linked);
+    r.by = linked ? linked.id : '';
+    r.byName = linked ? cname(linked) : $('rf-by').value.trim();
+    r.byContact = $('rf-contact').value.trim();
+    r.leadName = cname(c);
+    r.intro = $('rf-intro').value || localISODate();
+    r.due = $('rf-due').value || addBiz(r.intro, 2);
+    r.perm = segVal('rf-perm') || 'unknown';
+    r.status = segVal('rf-status') || 'to-thank';
+    r.tier = r.status === 'note-gift' ? segVal('rf-tier') : r.status === 'note' ? 'note' : '';
+    r.gift = r.status === 'note-gift' ? $('rf-gift').value.trim() : '';
+    r.cost = r.status === 'note-gift' ? String($('rf-cost').value || '').trim() : '';
+    r.sent = (r.status === 'note' || r.status === 'note-gift') ? ($('rf-sent').value || localISODate()) : '';
+    r.notes = $('rf-notes').value.trim();
+    var msg = $('rf-msg');
+    if (!r.byName) { msg.textContent = 'Who made the introduction?'; $('rf-by').focus(); return; }
+    if (r.status === 'note-gift' && (!r.tier || !r.gift)) { msg.textContent = 'Pick the gift size and write what you sent.'; return; }
+    // One record per referrer and lead
+    var dup = dupOf(r);
+    if (dup && !ed.dupOk) {
+      ed.dupOk = true;
+      $('rf-dup').hidden = false;
+      $('rf-dup').textContent = byLabel(r) + ' is already logged for this customer (' + nice(dup.intro) + ', ' + RF_STATUS[dup.status].toLowerCase() + '). Tap SAVE again only if this is a separate introduction.';
+      return;
+    }
+    r.upd = Date.now();
+    var recs = rfLoad(); recs[r.id] = rfNorm(r);
+    if (!rfSave(recs)) return;
+    // Activity log on the customer (no gift tier or cost)
+    if (!was) logActivity('Referred by ' + byLabel(r) + ' · thank-you due ' + nice(r.due));
+    else if (was.status !== r.status && r.status !== 'to-thank') logActivity(RF_STATUS[r.status] + ' to ' + byLabel(r) + ' for the referral');
+    c.updatedAt = Date.now(); save(); renderActivityLog();
+    closeSheet(); renderSection(); renderBanner();
+    showToast(r.status === 'to-thank' ? 'REFERRAL LOGGED · THANK BY ' + nice(r.due).toUpperCase() : 'THANK-YOU RECORDED');
+  }
+  function deleteRec(btn) {
+    if (!ed || ed.isNew) return;
+    if (!btn.classList.contains('armed')) { btn.classList.add('armed'); btn.textContent = 'TAP TO DELETE'; setTimeout(function () { btn.classList.remove('armed'); btn.textContent = 'DELETE'; }, 3000); return; }
+    var recs = rfLoad(); delete recs[ed.rec.id];
+    if (!rfSave(recs)) return;
+    closeSheet(); renderSection(); renderBanner(); showToast('REFERRAL DELETED');
+  }
+  function openLead(id) {
+    if (!byCust(id)) { showToast('THAT CUSTOMER WAS DELETED'); return; }
+    selectCustomer(id);
+    setTimeout(function () { var s = $('section-referrals'); if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 520);
+  }
+
+  try {
+    $('rf-add').addEventListener('click', function (e) { e.preventDefault(); openSheet(null); });
+    $('rf-in').addEventListener('click', function (e) { var b = e.target.closest('[data-rf]'); if (b) { e.preventDefault(); openSheet(b.getAttribute('data-rf')); } });
+    $('rf-out').addEventListener('click', function (e) { var b = e.target.closest('[data-rfopen]'); if (b) { e.preventDefault(); openLead(b.getAttribute('data-rfopen')); } });
+    $('rf-banner').addEventListener('click', function (e) { var b = e.target.closest('[data-rfopen]'); if (b) openLead(b.getAttribute('data-rfopen')); });
+    $('rf-x').addEventListener('click', function (e) { e.preventDefault(); closeSheet(); });
+    $('rf-save').addEventListener('click', function (e) { e.preventDefault(); saveSheet(); });
+    $('rf-del').addEventListener('click', function (e) { e.preventDefault(); deleteRec(e.currentTarget); });
+    ['rf-perm', 'rf-status', 'rf-tier'].forEach(function (g) {
+      $(g).addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; e.preventDefault(); seg(g, b.getAttribute('data-v')); showGiftBits(); $('rf-msg').textContent = ''; });
+    });
+    $('rf-by').addEventListener('input', function () { if (ed) { ed.linked = ''; ed.dupOk = false; $('rf-dup').hidden = true; renderLink(); suggest(); } });
+    $('rf-sug').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rflink]'); if (!b || !ed) return; e.preventDefault();
+      ed.linked = b.getAttribute('data-rflink'); ed.dupOk = false; $('rf-dup').hidden = true;
+      var c = byCust(ed.linked); $('rf-by').value = cname(c); if (!$('rf-contact').value) $('rf-contact').value = c.phone || c.email || '';
+      renderLink(); suggest();
+    });
+    $('rf-linked').addEventListener('click', function (e) { if (e.target.closest('#rf-unlink') && ed) { e.preventDefault(); ed.linked = ''; renderLink(); suggest(); } });
+    $('rf-intro').addEventListener('change', function () { if (ed && ed.dueAuto) $('rf-due').value = addBiz($('rf-intro').value, 2); });
+    $('rf-due').addEventListener('change', function () { if (ed) ed.dueAuto = false; });
+    var oSel = window.selectCustomer;
+    if (oSel) window.selectCustomer = function () { var r = oSel.apply(this, arguments); setTimeout(renderSection, 0); return r; };
+    window.addEventListener('arc:synced', function () { setTimeout(function () { renderBanner(); renderSection(); }, 300); });
+    window.addEventListener('storage', function (e) { if (e.key === REFS_KEY) { renderBanner(); renderSection(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { renderBanner(); renderSection(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) renderBanner(); });
+    setTimeout(renderBanner, 500);
+    window.ARCReferrals = { render: function () { renderBanner(); renderSection(); }, addBiz: addBiz, open: open };
   } catch (e) {}
 })();
 

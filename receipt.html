@@ -1207,13 +1207,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var site = $('sAddr1').value.trim();
     var addr = (site && !/^same as billing$/i.test(site) ? site : $('cAddr1').value.trim()) || 'your property';
     var title = 'Your Agency Roofing Co. Receipt';
-    var text = 'Hi ' + first + ', attached is your receipt for ' + addr + '. Reply or call (505) 900-1711 with any questions. \u2013 Orlando, Agency Roofing Co.';
+    /* Good Neighbors invite (Dec 2026, Orlando's wording): a handwritten thank-you, never money */
+    var GN_URL = 'https://orlandobmontanez-cpu.github.io/arccrm/good-neighbors.html';
+    var gn = 'Know a neighbor who\u2019s been putting off their roof? I\u2019d be grateful if you passed my name along. Every introduction gets a handwritten thank-you from me.\n' + GN_URL;
+    var text = 'Hi ' + first + ', attached is your receipt for ' + addr + '. Reply or call (505) 900-1711 with any questions. \u2013 Orlando, Agency Roofing Co.\n\n' + gn;
     /* Gmail sending set up (arcmail.js): panel with To, subject, message and the PDF attached; SEND sends it */
     if (window.ARCMail && ARCMail.enabled) {
       var full = $('cName').value.trim() || first, rno = $('rNo').value.trim();
       ARCMail.compose({ kind: 'Receipt', to: email, file: pdfFile,
         subject: full + ', your Agency Roofing Co. receipt for ' + addr + (rno ? ' \u00b7 ' + rno : ''),
-        body: 'Hi ' + first + ',\n\nAttached is your receipt' + (rno ? ' (' + rno + ')' : '') + ' for ' + addr + '. Thank you for your business.\n\n' +
+        body: 'Hi ' + first + ',\n\nAttached is your receipt' + (rno ? ' (' + rno + ')' : '') + ' for ' + addr + '. Thank you for your business.\n\n' + gn + '\n\n' +
           'If you have any questions, reply to this email or call me directly.\n\nBuilt with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n(505) 900-1711',
         drive: CUST && CUST.id ? { key: CUST.id, folder: ([CUST.last, CUST.first].filter(Boolean).join(', ') || 'Customer') + (CUST.arcNum ? ' \u00b7 ' + CUST.arcNum : '') } : null,
         onSent: function(r){ toast('Sent to ' + r.to + '. A copy is in your Gmail Sent folder.'); logSent(r.to, rno); },

@@ -15,6 +15,8 @@
       co:<id> → company, inv:<id> → invoice, billing-seq → { n: highest invoice number used } (merged as max)
     Each channel only handles the keys it owns (`owns`), so a newer version can add record types to
     arc_docs later without this version ever applying or deleting them.
+  - Referral thank-yous (internal) also sync through `arc_docs` as ref:<id> → one record of arc_refs.recs,
+    in their own channel (refOwns), so older versions' billing channel never touches them.
   - It pulls changes made on the other device and writes them back into localStorage, then fires
     `arc:synced` so the page re-reads its data. Pages can block that (canApply) while you're mid-edit.
   - Last edit wins per record (customers sync separately, so different customers never collide).
@@ -30,7 +32,8 @@
   var TABLE = 'arc_records';
   var AUTH_KEY = 'arc_auth', META_KEY = 'arc_sync';
   var COSTS = 'arc_costs', COST_META = 'arc_sync_costs', BILL = 'arc_billing', BILL_META = 'arc_sync_docs';
-  var WATCH = { arc_v3: 1, arc_ext: 1, arc_follow: 1, arc_settings: 1, arc_owner_sig: 1, arc_costs: 1, arc_billing: 1 };
+  var REFS = 'arc_refs', REF_META = 'arc_sync_refs';
+  var WATCH = { arc_v3: 1, arc_ext: 1, arc_follow: 1, arc_settings: 1, arc_owner_sig: 1, arc_costs: 1, arc_billing: 1, arc_refs: 1 };
   function watched(k) { return WATCH[k] === 1 || String(k).indexOf('arc_receipt_') === 0; }
 
   var LS = window.localStorage;
@@ -129,6 +132,23 @@
     });
     put(BILL, JSON.stringify(b));
   }
+  // Referral thank-yous: arc_refs = { recs: { [id]: record } } ↔ rows ref:<id>
+  function refOwns(k) { return /^ref:/.test(k); }
+  function localRefs() {
+    var b = parse(get(REFS), {}) || {}, out = {};
+    Object.keys(b.recs || {}).forEach(function (id) { if (b.recs[id]) out['ref:' + id] = b.recs[id]; });
+    return out;
+  }
+  function applyRefs(rows) {
+    var b = parse(get(REFS), {}) || {};
+    b.recs = b.recs || {};
+    rows.forEach(function (r) {
+      var m = /^ref:(.+)$/.exec(r.key); if (!m) return;
+      var v = r.deleted ? null : r.value;
+      if (v) b.recs[m[1]] = v; else delete b.recs[m[1]];
+    });
+    put(REFS, JSON.stringify(b));
+  }
   function costMod(v) { var m = 0; (v && v.list || []).forEach(function (x) { m = Math.max(m, x && (x.upd || x.at) || 0); }); return m; }
 
   // ── Meta: what this device last synced ──
@@ -139,7 +159,9 @@
   if (!cmeta.hashes) cmeta = freshMeta(cmeta.uid);
   var dmeta = parse(get(BILL_META), null) || {};
   if (!dmeta.hashes) dmeta = freshMeta(dmeta.uid);
-  function saveMeta() { try { put(META_KEY, JSON.stringify(meta)); put(COST_META, JSON.stringify(cmeta)); put(BILL_META, JSON.stringify(dmeta)); } catch (e) {} }
+  var rmeta = parse(get(REF_META), null) || {};
+  if (!rmeta.hashes) rmeta = freshMeta(rmeta.uid);
+  function saveMeta() { try { put(META_KEY, JSON.stringify(meta)); put(COST_META, JSON.stringify(cmeta)); put(BILL_META, JSON.stringify(dmeta)); put(REF_META, JSON.stringify(rmeta)); } catch (e) {} }
 
   // ── Auth (Supabase GoTrue, password sign-in) ──
   var auth = parse(get(AUTH_KEY), null);
@@ -192,7 +214,7 @@
   function getStatus() {
     return { signedIn: !!auth, email: auth ? auth.email : '', online: navigator.onLine !== false, busy: status.busy,
       error: status.error, waiting: status.waiting, costsSetup: status.costsSetup, docsSetup: status.docsSetup,
-      pending: Object.keys(meta.queue || {}).length + Object.keys(cmeta.queue || {}).length + Object.keys(dmeta.queue || {}).length, lastSync: meta.lastSync || 0 };
+      pending: Object.keys(meta.queue || {}).length + Object.keys(cmeta.queue || {}).length + Object.keys(dmeta.queue || {}).length + Object.keys(rmeta.queue || {}).length, lastSync: meta.lastSync || 0 };
   }
 
   // ── Sync cycle: pull → (apply) → scan → push, for each table ──
@@ -204,6 +226,8 @@
     { table: 'arc_costs', costs: true, m: function () { return cmeta; }, local: localCosts, apply: applyCosts,
       first: function (k, v) { return costMod(v); } },
     { table: 'arc_docs', prefix: 'd:', owns: billOwns, m: function () { return dmeta; }, local: localBilling, apply: applyBilling,
+      first: function (k, v) { return (v && (v.upd || v.at)) || 0; } },
+    { table: 'arc_docs', prefix: 'f:', owns: refOwns, m: function () { return rmeta; }, local: localRefs, apply: applyRefs,
       first: function (k, v) { return (v && (v.upd || v.at)) || 0; } }
   ];
 
@@ -313,7 +337,11 @@
           function (e) { if (missingTable(e)) { setStatus({ costsSetup: true }); return; } throw e; })
           .then(function () {
             return runChannel(CH[2]).then(function (ok3) { if (ok3 === false) applied = false; setStatus({ docsSetup: false }); },
-              function (e) { if (missingTable(e)) { setStatus({ docsSetup: true }); return; } throw e; });
+              function (e) { if (missingTable(e)) { setStatus({ docsSetup: true }); return; } throw e; })
+              .then(function () {
+                return runChannel(CH[3]).then(function (ok4) { if (ok4 === false) applied = false; },
+                  function (e) { if (missingTable(e)) return; throw e; });
+              });
           });
       })
       .then(function () {
@@ -359,7 +387,8 @@
         if (meta.uid && meta.uid !== a.uid) meta = freshMeta(a.uid);   // different account: start clean
         if (cmeta.uid && cmeta.uid !== a.uid) cmeta = freshMeta(a.uid);
         if (dmeta.uid && dmeta.uid !== a.uid) dmeta = freshMeta(a.uid);
-        meta.uid = a.uid; cmeta.uid = a.uid; dmeta.uid = a.uid; saveMeta();
+        if (rmeta.uid && rmeta.uid !== a.uid) rmeta = freshMeta(a.uid);
+        meta.uid = a.uid; cmeta.uid = a.uid; dmeta.uid = a.uid; rmeta.uid = a.uid; saveMeta();
         saveAuth(a);
         setStatus({ error: '' });
         return cycle();
@@ -368,7 +397,7 @@
     signOut: function () {
       var t = auth && auth.access;
       saveAuth(null);
-      meta = freshMeta(null); cmeta = freshMeta(null); dmeta = freshMeta(null); saveMeta();
+      meta = freshMeta(null); cmeta = freshMeta(null); dmeta = freshMeta(null); rmeta = freshMeta(null); saveMeta();
       if (t) fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + t } }).catch(function () {});
       setStatus({ error: '', waiting: false });
     },

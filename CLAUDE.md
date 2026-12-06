@@ -48,6 +48,7 @@ Owner and only user: **Orlando Montanez**. He runs it from **Safari on his iPhon
   - `arc_costs` — job costing `{ [id]: [expense] }` (own key, never in `arc_v3`/`arc_ext`, so older versions can't drop it).
     Expense = `{ id, date, vendor, cat: materials|labor|other, ref, sub, tax, total, items: [{ d, q, p }], note, file: { id, name, link } | null, driveStale, at, upd }`
     (`normExpense`). Backups carry it as `arcCosts`; importing a backup without `arcCosts` keeps the job's expenses.
+  - `arc_refs` — Referral Thank-Yous `{ recs: { [id]: record } }` (own key, never in `arc_v3`/`arc_ext`; see that section).
   - `arc_billing` — Invoices screen `{ co: { [id]: company }, inv: { [id]: invoice }, seq }` (`normCompany` / `normInvoice`).
     Backups carry it in `arcBackup.billing`; import merges (newer `upd` wins, nothing removed, `seq` only goes up).
 - `normalize(c)` whitelists customer fields. **Any new field must be added there**, or it is silently dropped on load. Same for `normQuote` / `normCO`.
@@ -382,8 +383,10 @@ small note under the address on the customer file (`#wx-job`).
 ## Six-month thank-you email + Good Neighbors referral program (Nov 27 2026) — sends on its own
 
 Orlando's choice: fully automatic from the CRM, no tap. One email per **Closed** job, 6 months after `closedAt` (else `completedAt`),
-thanking them and introducing the **Good Neighbors Referral Program** ($15 local coffee gift card per referral who completes an
-inspection or estimate; cash tiers by project size, total $15 / $65 / $115 / $165 / $215 / $265; rules in the fine print).
+thanking them and introducing **Good Neighbors**. **Dec 2026: no money.** Orlando dropped the cash brackets ("Thank them for the trust,
+not the sale"): the email card and `good-neighbors.html` only promise a **handwritten thank-you for every introduction, whether or
+not they hire us**. Never add reward amounts, payouts, or gifts tied to a job closing, its size, payment or a review. Gifts are a
+private, discretionary call recorded in the CRM (Referral Thank-Yous), never published.
 
 - `apps-script/SixMonthThanks.gs` = Apps Script project **ARC Six-Month Thanks** in orlando.montanez@agencyroofingco.com's Google
   account. Daily ~9 AM Denver (`setup`), up to `MAX_PER_DAY` (10). `sendTest` emails only him a sample + who's due; `stop` turns it off.
@@ -395,7 +398,7 @@ inspection or estimate; cash tiers by project size, total $15 / $65 / $115 / $16
   winter, spring winds, Fourth of July, monsoon, green chile, Balloon season, fall, Thanksgiving = 4th Thursday).
   **Always "Christmas", never "Happy Holidays"** (his rule). At most one exclamation mark, no dashes. Test: `node tests/six-month-thanks.test.js`.
 - Nov 27 2026 rework (his ask: "a lot of info for an email", "add the branding colors and logo"): the email is now short
-  (thanks, one question, the promise line, a dark Good Neighbors card with $15 / $265 and one **SEE HOW IT WORKS** button).
+  (thanks, one question, the promise line, a dark Good Neighbors card with the handwritten-thank-you line and one **SEE HOW IT WORKS** button).
   The full program (tiers, steps, fine print, call/email buttons) lives on `good-neighbors.html`, a standalone public page
   (noindex, no CRM scripts, no localStorage). Keep the email under ~230 words.
 - Header = `email/agency-lockup.png` (master SVG lockup rendered on stone, shield set a bit closer to AGENCY) + ink band with the
@@ -409,6 +412,28 @@ inspection or estimate; cash tiers by project size, total $15 / $65 / $115 / $16
   paste the new file into that project.
 - `supabase/thanks.sql` was run in his Supabase on Nov 27 2026 (migration arc_six_month_thanks). The first customer email is due about May 6 2027.
 - Before public launch his program sheet says to confirm NM regulatory, insurance and tax reporting requirements.
+
+## Referral Thank-Yous (Dec 6 2026) — internal, from his "Referral Thank-You Playbook"
+
+- Rule: a handwritten note for every genuine, permission-based introduction, aimed within **two business days**, whether or not the
+  lead becomes a job. A gift only when it fits the person. **No cash, no published brackets, nothing tied to stage, price, signed
+  quotes or payment.** No suggestions, no automatic messages, purchases or payouts. Orlando records everything by hand.
+- Internal gift scale (shown only in the CRM sheet): 01 Personal note (note only) · 02 Small $15–$35 (local coffee card, Agency hat) ·
+  03 Exceptional $40–$75 (YETI or similar) · Exception (his approval, e.g. a Benchmade). Guidelines, not entitlements. If their
+  employer or role restricts gifts, note only. No repeat gift for the same introduction.
+- Customer file → **Referral Thank-Yous** section (after Relationship): "+ LOG WHO REFERRED THEM" opens `#rf-sheet`: referrer
+  (link to an existing customer by typing their name, reuses the id, or a free name + phone/email), introduced on, thank-by
+  (auto = 2 business days, editable), OK to contact (Not sure / Yes / No), status **To thank / Note sent / Note + gift sent / Closed
+  without gift**, gift size + what + cost (only for Note + gift), sent on, notes, an example note. Default: To thank, no gift picked.
+  One record per referrer + lead: a duplicate is flagged and needs a second SAVE tap. The referrer's own file lists the introductions
+  they made. Open thank-yous show in `#rf-banner` on the customer list (sorted by thank-by date, overdue in red).
+- Activity log gets "Referred by X · thank-you due …" and "Note sent to X …" — never tier or cost.
+- **Never on anything customer-facing** (documents, emails, PDFs, receipts). Internal backups carry it (`arcBackup.referrals`, merged
+  on import, newer `upd` wins, nothing removed).
+- Storage: `arc_refs` = `{ recs: { [id]: { id, lead, leadName, by, byName, byContact, intro, perm, due, status, tier, gift, cost, sent,
+  notes, at, upd } } }` (`rfNorm`). Customer records are untouched, so no version can drop referrals or reset lead data.
+- Sync: `arc_docs` rows `ref:<id>` in their own channel (`refOwns`, meta `arc_sync_refs` in `arcsync.js`); older `arcsync.js`
+  versions' billing channel ignores them. Test: `node tests/referral-thanks.test.js` (fake Supabase, also runs the previous arcsync.js).
 
 ## Privacy and security rules (Nov 16 2026)
 
@@ -426,6 +451,8 @@ inspection or estimate; cash tiers by project size, total $15 / $65 / $115 / $16
 - Online signing: `python3 tests/online-sign.test.py` (fake Supabase + Gmail; needs html2canvas/jsPDF and the brand fonts served locally
   when cdnjs/Google Fonts are blocked — see the top of the file).
 - Signed alerts (Apps Script with fake Gmail/Drive/Supabase): `node tests/signed-alerts.test.js`.
+- Referral thank-yous (sheet, banner, duplicates, backups, sync incl. the previous arcsync.js): `node tests/referral-thanks.test.js`.
+- Six-month email wording (no reward amounts): `node tests/six-month-thanks.test.js`.
 - Six-month thank-you email wording + seasonal lines: `node tests/six-month-thanks.test.js`.
 - Run the flows you touched end to end, check there are zero JavaScript errors, and print-render each affected document to confirm it is still one page.
 - Tell Orlando in one line what changed and what to tap on his phone to check it.

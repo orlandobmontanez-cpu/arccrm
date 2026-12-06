@@ -31,6 +31,9 @@ assert.match(m.text, /See how it works: https:\/\/orlandobmontanez-cpu\.github\.
 assert.match(m.html, /SEE HOW IT WORKS/);
 assert.match(m.html, /email\/agency-lockup\.png/);
 assert.ok(m.text.split(/\s+/).length < 230, 'email got long again: ' + m.text.split(/\s+/).length + ' words');
+// Good Neighbors: a handwritten thank-you, never money or reward amounts (Dec 2026)
+assert.match(m.text, /handwritten thank-you from me, whether or not they hire us/);
+for (const s of [m.text, m.html]) assert.ok(!/\$\d|reward|cash/i.test(s), 'money or reward wording in the email');
 
 // No name, no address: still reads right
 const bare = build_({ first: '', address: '', closed_at: '2026-06-01' }, d('2026-12-10'));

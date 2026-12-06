@@ -111,7 +111,7 @@ function season_(d) {
 
 // ── The email (subject, plain text, branded HTML) ──
 // Kept short on purpose (Orlando, Nov 27 2026: "I just don't want it to be overwhelming"): thanks, a roof check, one
-// Good Neighbors teaser and a button. The reward table and rules live on the program page (good-neighbors.html).
+// Good Neighbors teaser and a button. Dec 2026: no reward amounts anywhere; how it works lives on good-neighbors.html.
 var PROGRAM_URL = SITE + 'good-neighbors.html';
 
 function build_(r, today) {
@@ -125,18 +125,19 @@ function build_(r, today) {
   var p2a = 'Has anything come up with the roof that you’ve been meaning to mention? Reply here or call me at ';
   var promise = 'Every roof we touch is someone’s safety, peace of mind, and home. We treat it that way. Every time.';
   var ask = 'You may know a neighbor who’s been putting off their roof. Would it be a bad idea to pass our name along?';
+  // Dec 2026: no cash or reward amounts. The introduction is the favor; it gets a handwritten note.
+  var thanks = 'If you do, you’ll get a handwritten thank-you from me, whether or not they hire us.';
   var optout = 'You’re getting this because we worked on your roof. Prefer not to hear from us this way? Just reply “no thanks.”';
 
   var text = [hello, '', seasonal, '', p1, '', p2a + PHONE + '.', '', promise, '',
-    'GOOD NEIGHBORS REFERRAL PROGRAM', 'Good neighbors. Good roofs. Local rewards.', '', ask, '',
-    '$15: coffee on us for every neighbor you introduce.', 'Up to $265: when they hire us.', '',
+    'GOOD NEIGHBORS', 'Good neighbors. Good roofs.', '', ask, '', thanks, '',
     'See how it works: ' + PROGRAM_URL, '',
     'With gratitude,', 'Orlando', '', 'Orlando Montanez, Owner', 'Agency Roofing Co.', PHONE,
     OWNER_EMAIL, 'agencyroofingco.com', '', 'Built with agency. Driven by obligation.',
     'Agency Roofing Co. LLC · Albuquerque, New Mexico · Flat Roof Specialists', '', optout].join('\n');
 
   return { subject: subject, text: text, html: html_({ hello: hello, seasonal: seasonal, p1: p1, p2a: p2a, promise: promise,
-    ask: ask, optout: optout }) };
+    ask: ask, thanks: thanks, optout: optout }) };
 }
 
 function html_(v) {
@@ -148,10 +149,6 @@ function html_(v) {
   var tel = 'tel:+15059001711';
   var phoneLink = '<a href="' + tel + '" style="color:' + COPPER + ';text-decoration:none;font-weight:bold">' + PHONE + '</a>';
   var px = 'padding-left:32px;padding-right:32px';
-  var stat = function (big, small) {
-    return '<td width="50%" valign="top" style="padding:0 6px"><div style="font-family:' + ANTON + ';font-size:40px;line-height:44px;color:' + HI + '">' + big + '</div>' +
-      '<div style="font-family:' + SANS + ';font-size:13px;line-height:18px;color:' + STONE + ';padding-top:4px">' + small + '</div></td>';
-  };
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
     '<title>Thank you from Agency Roofing Co.</title>' +
@@ -179,13 +176,11 @@ function html_(v) {
       // Good Neighbors card (ink, rose gold)
       '<tr><td class="px" style="' + px + ';padding-bottom:32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + INK + ';border-radius:14px">' +
         '<tr><td class="gn" style="padding:30px 28px">' +
-          '<div style="font-family:' + BEBAS + ';font-size:15px;line-height:18px;letter-spacing:3px;color:' + MID + '">GOOD NEIGHBORS REFERRAL PROGRAM</div>' +
-          '<div style="font-family:' + SERIF + ';font-style:italic;font-size:23px;line-height:30px;color:' + STONE + ';padding-top:8px">Good neighbors. Good roofs. Local rewards.</div>' +
+          '<div style="font-family:' + BEBAS + ';font-size:15px;line-height:18px;letter-spacing:3px;color:' + MID + '">GOOD NEIGHBORS</div>' +
+          '<div style="font-family:' + SERIF + ';font-style:italic;font-size:23px;line-height:30px;color:' + STONE + ';padding-top:8px">Good neighbors. Good roofs.</div>' +
           '<div style="font-family:' + SANS + ';font-size:15px;line-height:24px;color:' + STONE + ';padding-top:12px">' + esc_(v.ask) + '</div>' +
-          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;border-top:1px solid #3A3532"><tr><td style="padding-top:18px">' +
-            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
-              stat('$15', 'Coffee on us for every neighbor you introduce') + stat('$265', 'Up to, when they hire us') +
-            '</tr></table></td></tr></table>' +
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;border-top:1px solid #3A3532"><tr>' +
+            '<td style="padding-top:18px;font-family:' + SERIF + ';font-style:italic;font-size:17px;line-height:26px;color:' + HI + '">' + esc_(v.thanks) + '</td></tr></table>' +
           '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px"><tr>' +
             '<td align="center" style="background:' + HI + ';border-radius:999px"><a href="' + esc_(PROGRAM_URL) + '" style="display:inline-block;padding:15px 28px;font-family:' + BEBAS +
             ';font-size:17px;line-height:18px;letter-spacing:3px;color:' + INK + ';text-decoration:none">SEE HOW IT WORKS</a></td></tr></table>' +

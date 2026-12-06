@@ -133,6 +133,10 @@ Owner and only user: **Orlando Montanez**. He runs it from **Safari on his iPhon
   customers, DocuSign or notifications to agencyroofingco@gmail.com.
 - Proposal subject/message wording comes from `pvMail` (don't change without asking). Receipt subject:
   "[Name], your Agency Roofing Co. receipt for [address] · [number]".
+  The receipt message also carries the **Good Neighbors** invite (Dec 2026, his wording, after "Thank you for your business."):
+  "Know a neighbor who's been putting off their roof? I'd be grateful if you passed my name along. Every introduction gets a
+  handwritten thank-you from me." + the good-neighbors.html link. The six-month email keeps its card too (his choice: both).
+  Test: `node tests/receipt-good-neighbors.test.js`.
 
 ## Google Drive + Job Costing (`arcmail.js` Drive helpers + Job Costing section in `index.html`)
 

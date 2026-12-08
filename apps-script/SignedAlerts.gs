@@ -6,6 +6,8 @@
  *   2. Files the signed PDF in Google Drive:  Agency Roofing › Customers › Last, First · ARC-00015
  *   3. Emails orlando.montanez@agencyroofingco.com with the signed PDF attached (shows as a Gmail push on the iPhone).
  *   4. Marks it done (arc_sign_notified) so it's only sent once.
+ *   5. Also emails him each new inspection request from agencyroofingco.com/book (arc_book_outbox, supabase/book.sql),
+ *      with tap-to-call / text buttons. The CRM turns the request into a Lead with FOLLOW UP TODAY.
  *
  * SETUP (once, on a computer, signed in to Google as orlando.montanez@agencyroofingco.com):
  *   a. Run supabase/sign.sql in Supabase. The last result shows your ARC_KEY. Copy it.
@@ -49,6 +51,7 @@ function checkSigned() {
       sendAlert_(row, file, driveErr);                       // throws → not marked, retried next minute
       rpc_('arc_sign_notified', { p_key: key_(), p_token: row.token });
     });
+    checkBookings_();
   } finally {
     lock.releaseLock();
   }
@@ -124,6 +127,69 @@ function sendAlert_(row, file, driveErr) {
   if (row.pdf) opts.attachments = [Utilities.newBlob(Utilities.base64Decode(row.pdf), 'application/pdf', info.pdfName || ('ARC ' + row.num + ' - Signed.pdf'))];
   try {
     // From a no-reply address on agencyroofingco.com so it arrives as new mail (Gmail doesn't alert on mail you sent yourself)
+    GmailApp.sendEmail(TO, subject, lines.join('\n'), Object.assign({ noReply: true }, opts));
+  } catch (e) {
+    GmailApp.sendEmail(TO, subject, lines.join('\n'), opts);
+  }
+}
+
+// ── Inspection requests from agencyroofingco.com/book ──
+// Never lets a booking problem stop signed alerts. Skips quietly until supabase/book.sql has been run.
+function checkBookings_() {
+  var rows;
+  try { rows = rpc_('arc_book_outbox', { p_key: key_() }) || []; } catch (e) {
+    if (/ 404|Could not find the function/.test(String(e && e.message))) return;
+    Logger.log('Booking check failed: ' + e); return;
+  }
+  rows.forEach(function (row) {
+    try {
+      sendBooking_(row);
+      rpc_('arc_book_notified', { p_key: key_(), p_id: row.id });
+    } catch (e) { Logger.log('Booking alert failed for ' + row.id + ': ' + e); }   // retried next minute
+  });
+}
+
+function sendBooking_(row) {
+  var b = row.info || {};
+  var name = [b.first, b.last].filter(Boolean).join(' ') || 'Someone';
+  var place = [b.address, [b.city, b.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  var digits = String(b.phone || '').replace(/\D/g, '');
+  var tel = digits ? 'tel:+1' + digits.slice(-10) : '';
+  var sms = digits ? 'sms:+1' + digits.slice(-10) : '';
+  var map = place ? 'https://maps.google.com/?q=' + encodeURIComponent(place) : '';
+  var kind = b.kind === 'repair' ? 'repair' : b.kind === 'estimate' ? 'estimate' : 'inspection';
+  var subject = '📅 New ' + kind + ' request: ' + name + (b.city ? ' · ' + b.city : '');
+  var rowsTxt = [
+    ['Phone', b.phone], ['Email', b.email], ['Address', place], ['Needs', b.service], ['Best time', b.timing],
+    ['Prefers', b.contact], ['Found us', b.heard], ['Notes', b.notes]
+  ].filter(function (r) { return r[1]; });
+  var lines = [name + ' asked for a roof ' + kind + ' on agencyroofingco.com/book.', '']
+    .concat(rowsTxt.map(function (r) { return r[0] + ': ' + r[1]; }))
+    .concat(['', 'Requested ' + when_(row.created_at || b.at), 'It shows in ARC CRM as a Lead with FOLLOW UP TODAY.', 'CRM: ' + CRM_URL]);
+  var btn = function (href, label, primary) {
+    return '<a href="' + esc_(href) + '" style="display:inline-block;margin:0 8px 8px 0;padding:13px 20px;border-radius:6px;font-weight:bold;letter-spacing:1px;font-size:14px;text-decoration:none;' +
+      (primary ? 'background:#974930;color:#ffffff' : 'background:#1C1A18;color:#EAE4DA') + '">' + label + '</a>';
+  };
+  var html = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;color:#1C1A18">' +
+    '<div style="background:#1C1A18;padding:14px 18px;border-bottom:3px solid #974930">' +
+      '<span style="font-size:20px;font-weight:bold;letter-spacing:1px;color:#EAE4DA">AGENCY</span> ' +
+      '<span style="font-size:11px;letter-spacing:3px;color:#C97E78">ROOFING CO.</span></div>' +
+    '<div style="background:#EAE4DA;padding:20px 18px">' +
+      '<div style="font-size:12px;letter-spacing:2px;color:#974930;font-weight:bold">NEW ' + esc_(kind.toUpperCase()) + ' REQUEST · AGENCYROOFINGCO.COM/BOOK</div>' +
+      '<div style="font-size:24px;font-weight:bold;margin:6px 0 12px">' + esc_(name) + '</div>' +
+      '<table style="font-size:14px;border-collapse:collapse;margin-bottom:14px">' +
+        rowsTxt.map(function (r) {
+          return '<tr><td style="padding:3px 14px 3px 0;color:#6B6560;vertical-align:top;white-space:nowrap">' + esc_(r[0]) +
+            '</td><td style="padding:3px 0;color:#1C1A18">' + esc_(r[1]).replace(/\n/g, '<br>') + '</td></tr>';
+        }).join('') + '</table>' +
+      (tel ? btn(tel, 'CALL', true) + btn(sms, 'TEXT', false) : '') + (map ? btn(map, 'MAP', false) : '') + btn(CRM_URL, 'OPEN CRM', false) +
+      '<div style="font-size:13px;color:#6B6560;margin-top:8px">Requested ' + esc_(when_(row.created_at || b.at)) +
+        '. It shows in ARC CRM as a Lead with FOLLOW UP TODAY.</div>' +
+    '</div>' +
+    '<div style="font-size:11px;color:#6B6560;padding:10px 18px;font-style:italic">Built with agency. Driven by obligation.</div></div>';
+  var opts = { htmlBody: html, name: 'ARC CRM' };
+  if (b.email) opts.replyTo = b.email;
+  try {
     GmailApp.sendEmail(TO, subject, lines.join('\n'), Object.assign({ noReply: true }, opts));
   } catch (e) {
     GmailApp.sendEmail(TO, subject, lines.join('\n'), opts);

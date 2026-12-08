@@ -6725,7 +6725,65 @@ async function rsPoll() {
     } else if (currentId) { renderSignStatus(); if (xe) renderEditorSign(); }
   } catch (e) {
     if (rsMissing(e)) RS.setup = true;
-  } finally { RS.busy = false; }
+  } finally { RS.busy = false; setTimeout(bkPoll, 50); }
+}
+
+// ── BOOKING REQUESTS (supabase/book.sql + agencyroofingco.com/book) ─────
+// Customers request an inspection / repair / estimate on the website. The public page can only drop a request into
+// Supabase table arc_book; it can never read anything. This CRM claims each new request once (applied = true, so two
+// devices never both make it), then makes a Lead with FOLLOW UP TODAY, or adds the request to the customer who already
+// has that phone number. Orlando also gets an email for each request (apps-script/SignedAlerts.gs), so nothing is
+// missed even if the CRM stays closed. Uses only existing fields (requests, followUp/followNote, activityLog).
+const BK = { busy: false, setup: false };
+function bkDigits(s) { return String(s || '').replace(/\D/g, '').slice(-10); }
+function bkKind(b) { return b.kind === 'repair' ? 'repair' : b.kind === 'estimate' ? 'estimate' : 'inspection'; }
+function bkApply(r) {
+  const b = r.info || {}, kind = bkKind(b);
+  let when = '';
+  try { when = new Date(r.created_at || b.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+  const note = ['Booking request from agencyroofingco.com/book' + (when ? ' (' + when + ')' : '') + ': roof ' + kind,
+    b.service && 'Needs: ' + b.service, b.timing && 'Best time: ' + b.timing, b.contact && 'Prefers: ' + b.contact,
+    b.heard && 'Found us: ' + b.heard, b.notes && 'Notes: ' + b.notes].filter(Boolean).join('\n');
+  const d = bkDigits(b.phone);
+  let c = d.length === 10 ? customers.find(x => bkDigits(x.phone) === d) : null;
+  if (c) {
+    c.requests = (c.requests ? c.requests + '\n\n' : '') + note;
+    if (!c.email && b.email) c.email = b.email;
+  } else {
+    const city = b.city || 'Albuquerque';
+    c = normalize({ arcNum: genArcNum(), createdAt: Date.now(), updatedAt: Date.now(), stage: 'Lead',
+      first: b.first || '', last: b.last || '', phone: b.phone || '', email: b.email || '',
+      address: b.address || '', city, zip: b.zip || '', requests: note,
+      taxAuto: true, taxRate: ARCSign.cityRate(city).rate });
+    customers.unshift(c);
+    rsLog(c, 'Customer record created from a website booking request');
+  }
+  c.followUp = localISODate();
+  c.followNote = 'Call back: ' + kind + ' request from the website' + (b.timing ? ' (best time: ' + b.timing + ')' : '');
+  rsLog(c, 'Website ' + kind + ' request' + (b.service ? ': ' + b.service : '') + (b.timing ? ' · best time ' + b.timing : ''));
+  c.updatedAt = Date.now();
+  RS.fresh.push({ cid: c.id, name: [b.first, b.last].filter(Boolean).join(' ') || 'a customer', book: kind });
+  return c;
+}
+async function bkPoll() {
+  if (!rsOn() || BK.busy) return;
+  if (ARCSync.status().waiting || !syncCanApply()) return;          // other-device changes or editing first
+  BK.busy = true;
+  try {
+    // Claim them first (only rows still unclaimed come back), so a second device can't make the same Lead
+    const rows = await ARCSync.rest('arc_book?applied=is.false&status=eq.new&order=created_at.asc&limit=20&select=id,info,created_at',
+      { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ applied: true, status: 'applied' }) });
+    BK.setup = false;
+    if (!rows || !rows.length) return;
+    const made = rows.map(r => ({ id: r.id, c: bkApply(r) }));
+    save();
+    if (currentId && customers.some(c => c.id === currentId) && !formDirty) loadDetail();
+    renderList();
+    made.forEach(m => ARCSync.rest('arc_book?id=eq.' + m.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ cid: m.c.id }) }).catch(() => {}));
+    rsBanner();
+  } catch (e) {
+    if (rsMissing(e)) BK.setup = true;                                // book.sql not run yet: nothing to do
+  } finally { BK.busy = false; }
 }
 
 // Confetti from the top of the CRM when a customer's online signature moves a job to Signed (brand colors, ~4 s).
@@ -6777,7 +6835,9 @@ function rsBanner() {
   const f = RS.fresh[RS.fresh.length - 1];
   if (!b || !f) { if (b) b.hidden = true; return; }
   const more = RS.fresh.length > 1 ? ` (+${RS.fresh.length - 1} more)` : '';
-  document.getElementById('rs-msg').innerHTML = `✍ <b>${esc(f.name)}</b> signed ${esc(f.word)} ${esc(f.num)} online${more}.` +
+  document.getElementById('rs-msg').innerHTML = f.book
+    ? `📅 New ${esc(f.book)} request from <b>${esc(f.name)}</b>${more}. Follow up today.`
+    : `✍ <b>${esc(f.name)}</b> signed ${esc(f.word)} ${esc(f.num)} online${more}.` +
     (f.matches ? '' : ' It was edited after you sent it, so check it.');
   b.hidden = false;
 }

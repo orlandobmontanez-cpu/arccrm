@@ -269,6 +269,25 @@ Orlando consults by the hour for some clients (invoiced weekly). Lives inside th
   **payment invoices** (deposit due), billing invoices and receipts (balance due). **Never on proposals, quotes or change orders**
   (Nov 20 2026: he felt a pay box under the total read as "PAY NOW" before the customer had said yes). No QR on credits.
 
+## Website booking requests (Dec 7 2026) — agencyroofingco.com/book → Leads
+
+Orlando asked for a real Book button on his Google Business Profile: customers fill in a request on **agencyroofingco.com/book**
+(website repo `orlandobmontanez-cpu/agencyroofingco`, folder `book/`) and it lands here as a Lead. He chose request → CRM over a
+self-booking calendar: he calls them back to set the time.
+- `supabase/book.sql` (run Dec 7 2026): table **`arc_book`** (`info` jsonb = what they typed: kind inspection|repair|estimate, first,
+  last, phone, email, address, city, zip, service, timing, contact, heard, notes; `applied`, `cid`, `notified_at`). RLS owner-only,
+  `anon` revoked. The public page can only call `arc_book_submit(p jsonb)` (security definer, never returns data): validates, hidden
+  `website` honeypot, must take ≥ 3 s to fill (`ms`), max 4 an hour per IP and 60 a day; owner = the CRM's Supabase user.
+- CRM (`bkPoll`, runs right after every `rsPoll`): **claims** new rows first (PATCH applied=true with return=representation, so two
+  devices never make the same Lead), then `bkApply`: same phone number (last 10 digits) → the request is added to that customer's
+  Customer Requests; otherwise a new Lead (next ARC number, tax from the city). Either way FOLLOW UP TODAY (`followUp` = today,
+  `followNote` "Call back: … request from the website"), activity log line, and the `#rs-banner` shows "📅 New … request". Writes
+  the customer id back (`cid`). Waits while he's editing (`syncCanApply`). Only existing fields; no new storage key.
+- Alerts: `apps-script/SignedAlerts.gs` → `checkBookings_()` (same every-minute trigger, same ARC_KEY) emails each request to
+  orlando.montanez@agencyroofingco.com with CALL / TEXT / MAP buttons and Reply-To = the customer. A booking error never stops signed alerts.
+  If the code changes, paste the new file into the **ARC Signed Alerts** Apps Script project.
+- Tests: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 tests/book-requests.test.py`, `node tests/book-alerts.test.js`.
+
 ## Payment invoice (deposits) — Nov 20 2026. Three steps: Quote → Payment Invoice → Receipt
 
 - **Promises Made** (`c.promises`, text, one per line): field in Scope of Work, and an "Any promises made?" sheet (`#pm-sheet`,
@@ -455,6 +474,7 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
 - Online signing: `python3 tests/online-sign.test.py` (fake Supabase + Gmail; needs html2canvas/jsPDF and the brand fonts served locally
   when cdnjs/Google Fonts are blocked — see the top of the file).
 - Signed alerts (Apps Script with fake Gmail/Drive/Supabase): `node tests/signed-alerts.test.js`.
+- Website booking requests: `python3 tests/book-requests.test.py` and `node tests/book-alerts.test.js`.
 - Referral thank-yous (sheet, banner, duplicates, backups, sync incl. the previous arcsync.js): `node tests/referral-thanks.test.js`.
 - Six-month email wording (no reward amounts): `node tests/six-month-thanks.test.js`.
 - Six-month thank-you email wording + seasonal lines: `node tests/six-month-thanks.test.js`.

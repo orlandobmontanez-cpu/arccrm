@@ -166,10 +166,11 @@
         '<tr><td align="center" style="padding:18px 10px 0;font-family:' + SANS + ';font-size:11px;letter-spacing:1.5px;color:#8A847C">AGENCY ROOFING CO. LLC &middot; ALBUQUERQUE, NM</td></tr>' +
       '</table></td></tr></table></body></html>';
   }
+  // m.file is optional: a text-only message (Job Board quote follow-ups, textOnly) has no attachment part.
   function buildRaw(m) {
-    return fileB64(m.file).then(function (pdf) {
+    return (m.file ? fileB64(m.file) : Promise.resolve('')).then(function (pdf) {
       var bd = 'arc_' + Date.now().toString(36) + Math.random().toString(36).slice(2);
-      var name = (m.file.name || 'document.pdf').replace(/[\r\n"]/g, '');
+      var name = ((m.file && m.file.name) || 'document.pdf').replace(/[\r\n"]/g, '');
       var asciiName = name.replace(/[^\x20-\x7E]/g, '-');
       var text = ['Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', wrap76(b64utf8(m.body))];
       // Plain text + the branded HTML version; a sign-online link in the message becomes the REVIEW & SIGN button
@@ -186,10 +187,11 @@
         wrap76(b64utf8(html)),
         '--' + alt + '--',
         '']) : text;
-      var mime = [
-        'To: ' + m.to].concat(m.cc ? ['Cc: ' + m.cc] : [], m.bcc ? ['Bcc: ' + m.bcc] : [], [
+      var head = ['To: ' + m.to].concat(m.cc ? ['Cc: ' + m.cc] : [], m.bcc ? ['Bcc: ' + m.bcc] : [], [
         'Subject: ' + hdr(m.subject),
-        'MIME-Version: 1.0',
+        'MIME-Version: 1.0']);
+      if (!m.file) return btoa(head.concat(bodyPart).join('\r\n')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      var mime = head.concat([
         'Content-Type: multipart/mixed; boundary="' + bd + '"',
         '',
         '--' + bd], bodyPart, [
@@ -403,7 +405,7 @@
       '<input class="am-f" id="am-subject" type="text" value="' + esc(o.subject || '') + '">' +
       '<label class="am-l" for="am-body">MESSAGE</label>' +
       '<textarea class="am-f" id="am-body">' + esc(o.body || '') + '</textarea>' +
-      '<div class="am-att">📎 <span>' + esc(o.file.name) + '</span><em style="font-style:normal;color:#6B655E">' + kb(o.file.size) + '</em></div>' +
+      (o.file ? '<div class="am-att">📎 <span>' + esc(o.file.name) + '</span><em style="font-style:normal;color:#6B655E">' + kb(o.file.size) + '</em></div>' : '') +
       (o.signUrl ? '<div class="am-att" style="border-style:solid;background:#FDFBF8">✍ <span>Includes a <b>Review &amp; Sign Online</b> button. Their signature comes back to the CRM.</span></div>' : '') +
       '<div class="am-msg" id="am-msg" role="status" aria-live="polite">' + (o.to ? '' : 'No email on file for this customer. Type it above.') + '</div>' +
       '<button type="button" class="am-send" data-am="send" id="am-send">SEND</button>' +
@@ -454,7 +456,7 @@
       close();
       if (o.onSent) o.onSent({ to: addr, cc: cc.join(', '), bcc: bcc, subject: su.value.trim(), id: res && res.id });
       // Then file the same PDF in Drive (never blocks or undoes the send)
-      if (o.drive && (o.drive.key || o.drive.path) && o.onDrive) {
+      if (o.file && o.drive && (o.drive.key || o.drive.path) && o.onDrive) {
         if (!pass.drive) { o.onDrive({ ok: false, why: 'no-permission' }); return; }
         saveToDrive(pass.token, o.file, o.drive).then(function (f) { o.onDrive({ ok: true, name: f.name, link: f.link, folder: o.drive.folder || o.drive.path.map(function (x) { return x.name; }).join(' › ') }); },
           function (e) { if (window.console && e && e.detail) console.warn('ARCMail Drive', e.detail); o.onDrive({ ok: false, why: e && e.message }); });
@@ -471,7 +473,8 @@
   window.ARCMail = {
     get enabled() { return !!CLIENT_ID; },
     preload: function () { if (CLIENT_ID) loadGis().catch(function () {}); },
-    compose: function (o) { if (!o || !o.file) return; open(o); },
+    // Documents always carry their PDF. textOnly: true = a plain message with no attachment (Job Board follow-ups).
+    compose: function (o) { if (!o || (!o.file && !o.textOnly)) return; open(o); },
     isOpen: function () { return !!cur; },
     // ── Google Drive for job costing (pages call these) ──
     // Is there a Google pass with Drive permission for this tab already? (no tap needed)
@@ -490,6 +493,7 @@
         : r.why === 'drive-off' ? 'Not saved to Drive: turn on the Google Drive API in Google Cloud.'
         : r.why === 'offline' ? 'Not saved to Drive: no connection.' : 'Couldn’t save to Drive this time. The email was sent.';
     },
-    _setClientId: function (id) { CLIENT_ID = id; tokenClient = null; }   // tests only
+    _setClientId: function (id) { CLIENT_ID = id; tokenClient = null; },   // tests only
+    _buildRaw: buildRaw   // tests only
   };
 })();

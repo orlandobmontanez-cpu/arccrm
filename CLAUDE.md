@@ -291,7 +291,14 @@ one has **Already approved** and **Lost** too.
 - Wording (Voss, his voice, no "Happy Holidays", no "just checking in", no exclamation marks, no dashes): day 3 label + "What questions
   can I answer for you?", day 7 accusation audit + "Would it be a bad idea…", day 14 "Have you set the project aside for now?".
   Subject = the pvMail subject (no "Re:"). Don't change wording without asking him.
-- Not automatic in the background: the board works it out when he opens it. A daily "drafts ready" email would need Apps Script.
+- The board works the list out when he opens it. The morning email (below) does the same work in the background.
+- **Morning email** (Dec 10 2026, his ask: "a morning state of the union"): `apps-script/QuotesMorning.gs` = Apps Script project
+  **ARC Quotes Morning** in orlando.montanez@agencyroofingco.com's Google account, daily ~7 AM Albuquerque time. It calls
+  `arc_quotes_waiting(p_key)` (`supabase/quotes-morning.sql`, read only, same ARC_KEY as Signed Alerts; signatures come back as a
+  yes/no only), runs a **verbatim copy of the QW block** (keep it identical to board.html's; the test fails otherwise), and emails
+  **only OWNER_EMAIL** when a follow-up is ready or a sent quote has no sent date. Quiet days send nothing. It never emails,
+  texts or changes anything for a customer. `sendTest` sends today's summary even when quiet; `stop` turns it off.
+  Test: `node tests/quotes-morning.test.js`.
 - `arcmail.js`: `compose()` now also takes `textOnly: true` (no PDF part; plain multipart/alternative message, no Drive filing).
 
 ## Website booking requests (Dec 7 2026) — agencyroofingco.com/book → Leads
@@ -503,6 +510,7 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
 - Referral thank-yous (sheet, banner, duplicates, backups, sync incl. the previous arcsync.js): `node tests/referral-thanks.test.js`.
 - Six-month email wording (no reward amounts): `node tests/six-month-thanks.test.js`.
 - Quotes waiting list logic, draft wording and the text-only email: `node tests/quotes-waiting.test.js` (plain Node).
+- Quotes morning email (QW copy matches board.html, only ever emails him): `node tests/quotes-morning.test.js`.
 - Six-month thank-you email wording + seasonal lines: `node tests/six-month-thanks.test.js`.
 - Run the flows you touched end to end, check there are zero JavaScript errors, and print-render each affected document to confirm it is still one page.
 - Tell Orlando in one line what changed and what to tap on his phone to check it.

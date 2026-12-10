@@ -5,11 +5,11 @@ Owner and only user: **Orlando Montanez**. He runs it from **Safari on his iPhon
 
 - Live site: https://orlandobmontanez-cpu.github.io/arccrm/ (GitHub Pages, deploys from `main` in about 60 seconds)
 - The live app is `index.html` (must keep that exact name). `receipt.html` is the receipt page. `board.html` is the **Job Board**
-  (Today: follow-ups due, installs today, proposals with no follow-up; schedule; close rate; pricing check; pipeline;
+  (Today: follow-ups due, installs today, proposals with no follow-up; Quotes waiting (see below); schedule; close rate; pricing check; pipeline;
   accepted/declined; success map). Tapping a job opens a sheet to mark Accepted/Declined/Reopen, set the install date and a
   follow-up date + note, add either to Google Calendar, and call/text/email. It writes **only** `stage`, `scheddate`,
-  `activityLog`, `updatedAt` on the `arc_v3` record and `followUp` / `followNote` in `arc_ext[id]` + `arc_follow` (`update()` in board.html) —
-  never any other field. The CRM re-reads storage on `pageshow` (back/forward cache) and `storage` events so it never saves
+  `activityLog`, `updatedAt` on the `arc_v3` record, `quotes[i].status` / `quotes[i].updatedAt` (Quotes waiting only), and
+  `followUp` / `followNote` in `arc_ext[id]` + `arc_follow` (`update()` in board.html) — never any other field. The CRM re-reads storage on `pageshow` (back/forward cache) and `storage` events so it never saves
   stale data over board edits. It loads Leaflet 1.9.4 from cdnjs and OpenStreetMap tiles for the map (Orlando asked for a real
   street map); everything else on it works offline. ZIP centers for the 870/871/875 areas are bundled in the page.
   Close rate = Signed + In Production + Closed ÷ (those + Declined). Amounts are before tax: (materials+labor+other)×(1+margin) − discount.
@@ -269,6 +269,31 @@ Orlando consults by the hour for some clients (invoiced weekly). Lives inside th
   **payment invoices** (deposit due), billing invoices and receipts (balance due). **Never on proposals, quotes or change orders**
   (Nov 20 2026: he felt a pay box under the total read as "PAY NOW" before the customer had said yes). No QR on credits.
 
+## Quotes waiting (Dec 10 2026) — Job Board, his design
+
+Orlando's ask: every proposal/quote that went out and isn't signed, oldest first, with day 3 / day 7 / day 14 follow-ups drafted
+for him, and **nothing goes to a customer until he approves it**. He gets approvals by text a lot (the CRM can't see texts), so each
+one has **Already approved** and **Lost** too.
+- Section `#sec-quotes` under Today. Pure logic in the `QW` module between `/* QUOTES-WAITING:BEGIN */` and `/* QUOTES-WAITING:END */`
+  in board.html (no DOM; tested by `tests/quotes-waiting.test.js`). **No new stored fields:** everything is read from the activity log.
+  - Sent date = newest `Proposal|Quote <num> emailed…`, `…opened in Mail…` or `…sign-online link texted` line, or the board's own
+    `Quote sent date set: <num> went out YYYY-MM-DD (Job Board)`. Main proposal fallback: `Stage moved (back) to Proposed`. A Proposed
+    job with a price and no such line shows **SENT DATE?** with a date box. Re-sending starts the count over.
+  - Follow-ups done = `Quote follow-up · <num> · day 3|7|14 · <how>` lines dated on/after the sent date. Don't reword these lines.
+  - Pill: neutral under 3 days, yellow 3–6, red 7+. Due = the latest of day 3/7/14 reached and not done (a skipped day 3 isn't shown
+    after day 7). After the day 14 touch it moves to a closed **Gone cold** drawer.
+  - Listed: main proposal while stage is Lead/Inspected/Proposed and unsigned; extra quotes not Accepted/Declined/signed with status
+    Sent or a send line. Signed/Declined/Closed customers never show. Today's "No follow-up set" skips proposals listed here.
+- Sheet: drafted subject + message (editable; edits survive a sync refresh), tactic note, **SEND IT** → `ARCMail.compose({ textOnly: true })`
+  review panel → **Send** (Gmail). Only `onSent` logs the touch. "Use the Mail app instead" / no CLIENT_ID → mailto + log line.
+  Quiet links: **Text it instead** (sms: with the short text) and **I already followed up**. **Already approved** (two taps): main →
+  stage Signed; extra quote → status Accepted (stage unchanged). **Lost** (two taps): main → Declined + follow-up cleared; quote → Declined.
+- Wording (Voss, his voice, no "Happy Holidays", no "just checking in", no exclamation marks, no dashes): day 3 label + "What questions
+  can I answer for you?", day 7 accusation audit + "Would it be a bad idea…", day 14 "Have you set the project aside for now?".
+  Subject = the pvMail subject (no "Re:"). Don't change wording without asking him.
+- Not automatic in the background: the board works it out when he opens it. A daily "drafts ready" email would need Apps Script.
+- `arcmail.js`: `compose()` now also takes `textOnly: true` (no PDF part; plain multipart/alternative message, no Drive filing).
+
 ## Website booking requests (Dec 7 2026) — agencyroofingco.com/book → Leads
 
 Orlando asked for a real Book button on his Google Business Profile: customers fill in a request on **agencyroofingco.com/book**
@@ -477,6 +502,7 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
 - Website booking requests: `python3 tests/book-requests.test.py` and `node tests/book-alerts.test.js`.
 - Referral thank-yous (sheet, banner, duplicates, backups, sync incl. the previous arcsync.js): `node tests/referral-thanks.test.js`.
 - Six-month email wording (no reward amounts): `node tests/six-month-thanks.test.js`.
+- Quotes waiting list logic, draft wording and the text-only email: `node tests/quotes-waiting.test.js` (plain Node).
 - Six-month thank-you email wording + seasonal lines: `node tests/six-month-thanks.test.js`.
 - Run the flows you touched end to end, check there are zero JavaScript errors, and print-render each affected document to confirm it is still one page.
 - Tell Orlando in one line what changed and what to tap on his phone to check it.

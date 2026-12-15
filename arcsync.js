@@ -203,7 +203,10 @@
     }).then(function (r) {
       if (r.status === 401 && !retried) return refresh().then(function () { return api(path, opts, true); });
       if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 160)); });
-      return r.status === 204 || r.status === 201 ? null : r.json();
+      // Supabase can answer an upsert with 200 and an empty body (return=minimal). Safari's r.json() throws
+      // "The string did not match the expected pattern." on empty text, so read text and parse only when there is some.
+      if (r.status === 204) return null;
+      return r.text().then(function (t) { return t && t.trim() ? JSON.parse(t) : null; });
     });
   }
 

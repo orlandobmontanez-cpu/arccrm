@@ -501,6 +501,9 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
 - Signed alerts (Apps Script with fake Gmail/Drive/Supabase): `node tests/signed-alerts.test.js`.
 - Website booking requests: `python3 tests/book-requests.test.py` and `node tests/book-alerts.test.js`.
 - Referral thank-yous (sheet, banner, duplicates, backups, sync incl. the previous arcsync.js): `node tests/referral-thanks.test.js`.
+- Sync replies with an empty body (Dec 14 2026: Supabase answers upserts with 200 + empty body; Safari's `r.json()` threw "The string did not
+  match the expected pattern." and changes stuck as waiting). `api()` reads text and parses only when there is some: `node tests/sync-empty-200.test.js`.
+  Pages load `arcsync.js?v=<date>`; bump it when arcsync.js changes so Safari doesn't run a cached copy.
 - Six-month email wording (no reward amounts): `node tests/six-month-thanks.test.js`.
 - Quotes waiting list logic, draft wording and the text-only email: `node tests/quotes-waiting.test.js` (plain Node).
 - Six-month thank-you email wording + seasonal lines: `node tests/six-month-thanks.test.js`.

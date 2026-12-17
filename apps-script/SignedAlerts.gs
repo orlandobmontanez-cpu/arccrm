@@ -122,7 +122,7 @@ function sendAlert_(row, file, driveErr) {
       btn(open, 'OPEN IN CRM', true) + (file ? btn(file.getUrl(), 'VIEW IN DRIVE', false) : '') +
       '<p style="font-size:13px;line-height:1.5;color:#3A3734;margin:12px 0 0">' + esc_(note) + ' The CRM moves it to Signed and countersigns the next time it’s open.</p>' +
     '</div>' +
-    '<div style="font-size:11px;color:#6B6560;padding:10px 18px;font-style:italic">Built with agency. Driven by obligation.</div></div>';
+    '<div style="font-size:11px;color:#6B6560;padding:10px 18px;font-style:italic">flat roof specialists · albuquerque</div></div>';
   var opts = { htmlBody: html, name: 'ARC CRM' };
   if (row.pdf) opts.attachments = [Utilities.newBlob(Utilities.base64Decode(row.pdf), 'application/pdf', info.pdfName || ('ARC ' + row.num + ' - Signed.pdf'))];
   try {
@@ -178,13 +178,13 @@ function sendBooking_(row) {
 }
 
 // Branded alert email: same approved shell as the Six-Month Thanks email (lockup PNG on stone, ink tagline band,
-// white card, Anton / Bebas Neue / Lora / Inter). color-scheme light keeps iPhone Mail dark mode from inverting it.
+// white card, Anton / Helvetica / Lora / Inter). color-scheme light keeps iPhone Mail dark mode from inverting it.
 var SITE = 'https://orlandobmontanez-cpu.github.io/arccrm/';
 function bookingHtml_(v) {
   var SANS = "Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif";
   var SERIF = "Lora,Georgia,'Times New Roman',serif";
   var ANTON = "Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif";
-  var BEBAS = "'Bebas Neue','Arial Narrow',Arial,sans-serif";
+  var BEBAS = "'Helvetica Neue',Helvetica,Arial,Arimo,sans-serif"; // labels: Helvetica per the locked master (was Bebas Neue)
   var INK = '#1C1A18', COPPER = '#974930', MID = '#C97E78', HI = '#F0C8C2', STONE = '#EAE4DA', MUTED = '#5E5852', CARD = '#FDFCFA', LINE = '#E3DCD1';
   var px = 'padding-left:30px;padding-right:30px';
   var pill = function (href, label, primary) {
@@ -207,7 +207,7 @@ function bookingHtml_(v) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
     '<title>New ' + esc_(v.kind) + ' request</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet">' +
     '<style>:root{color-scheme:light only}@media (max-width:620px){.px{padding-left:22px !important;padding-right:22px !important}.nm{font-size:38px !important;line-height:42px !important}}</style></head>' +
     '<body style="margin:0;padding:0;background:' + STONE + '">' +
     '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:' + STONE + '">' + esc_(v.name) + ' wants a roof ' + esc_(v.kind) + '. Tap to call or text.</div>' +
@@ -215,9 +215,9 @@ function bookingHtml_(v) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">' +
     '<tr><td align="center" style="padding:30px 24px 22px"><img src="' + SITE + 'email/agency-lockup.png" width="200" alt="AGENCY ROOFING CO." ' +
       'style="display:block;border:0;width:200px;max-width:60%;height:auto;font-family:' + ANTON + ';font-size:26px;letter-spacing:2px;color:' + INK + '"></td></tr>' +
-    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:13px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">Built with agency. Driven by obligation.</td></tr>' +
+    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:13px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">flat roof specialists · albuquerque</td></tr>' +
     '<tr><td style="background:' + CARD + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-      '<tr><td class="px" style="padding-top:30px;' + px + ';font-family:' + BEBAS + ';font-size:15px;line-height:18px;letter-spacing:3px;color:' + COPPER + '">NEW ' + esc_(v.kind.toUpperCase()) + ' REQUEST' +
+      '<tr><td class="px" style="padding-top:30px;' + px + ';font-family:' + BEBAS + ';font-size:13px;line-height:18px;letter-spacing:3px;color:' + COPPER + '">NEW ' + esc_(v.kind.toUpperCase()) + ' REQUEST' +
         (v.urgent ? ' &nbsp;<span style="background:' + HI + ';color:' + INK + ';border-radius:999px;padding:3px 10px 2px;letter-spacing:2px">POSSIBLE LEAK</span>' : '') + '</td></tr>' +
       '<tr><td class="px" style="padding-top:8px;' + px + '"><div class="nm" style="font-family:' + ANTON + ';font-size:44px;line-height:48px;text-transform:uppercase;color:' + INK + '">' + esc_(v.name) + '</div>' +
         '<div style="font-family:' + SERIF + ';font-style:italic;font-size:16px;line-height:24px;color:' + MUTED + ';padding-top:6px">Requested ' + esc_(v.when) + ' on agencyroofingco.com</div></td></tr>' +
@@ -226,7 +226,7 @@ function bookingHtml_(v) {
       '<tr><td class="px" style="padding-top:14px;padding-bottom:8px;' + px + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + detail + '</table></td></tr>' +
       '<tr><td class="px" style="padding-top:8px;padding-bottom:30px;' + px + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + INK + ';border-radius:14px"><tr>' +
         '<td style="padding:20px 22px;font-family:' + SANS + ';font-size:14px;line-height:21px;color:' + STONE + '">' +
-          '<div style="font-family:' + BEBAS + ';font-size:14px;letter-spacing:3px;color:' + MID + '">IN ARC CRM</div>' +
+          '<div style="font-family:' + BEBAS + ';font-size:12px;letter-spacing:3px;color:' + MID + '">IN ARC CRM</div>' +
           '<div style="padding-top:4px">Added as a Lead with <b style="color:' + HI + '">FOLLOW UP TODAY</b>.</div></td>' +
         '<td align="right" style="padding:20px 22px 20px 0"><a href="' + esc_(CRM_URL) + '" style="display:inline-block;background:' + HI + ';border-radius:999px;padding:11px 18px;font-family:' + BEBAS +
           ';font-size:15px;line-height:16px;letter-spacing:3px;color:' + INK + ';text-decoration:none;white-space:nowrap">OPEN CRM</a></td></tr></table></td></tr>' +

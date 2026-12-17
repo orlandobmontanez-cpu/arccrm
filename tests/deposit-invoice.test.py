@@ -83,7 +83,7 @@ try:
         pg.screenshot(path="/tmp/dep-4-receipt.png")
         pg.click("#pv-close"); pg.wait_for_timeout(300)
         pg.click("#dp-close"); pg.wait_for_timeout(300)
-        assert "Paid" in pg.inner_text("#dep-list")
+        assert "paid" in pg.inner_text("#dep-list").lower()
 
         ext = json.loads(pg.evaluate("localStorage.getItem('arc_ext')"))["c_test"]
         d = ext["deposits"][0]
@@ -104,7 +104,7 @@ try:
         pg.locator(".dp-pst").first.select_option("bounced"); pg.wait_for_timeout(300)
         assert pg.inner_text("#dp-pdf") == "PREVIEW INVOICE"
         pg.click("#dp-close"); pg.wait_for_timeout(200)
-        assert "Partly paid" in pg.inner_text("#dep-list")
+        assert "partly paid" in pg.inner_text("#dep-list").lower()
         b.close()
 finally:
     srv.terminate()

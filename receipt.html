@@ -14,14 +14,14 @@
 <meta name="theme-color" content="#EAE4DA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap">
 <style>
 /* ── Agency Roofing Co. locked palette ── */
 :root{
   --stone:#EAE4DA; --stone-soft:#F4F0E9; --ink:#1C1A18; --ink-2:#4A4541; --ink-3:#8A827A;
   --copper:#974930; --mid:#C97E78; --hi:#F0C8C2; --paper:#FFFFFF; --rule:#D9D1C5;
   --anton:"Anton","Impact","Arial Narrow Bold",sans-serif;
-  --bebas:"Bebas Neue","Oswald","Arial Narrow",sans-serif;
+  --bebas:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;
   --lora:"Lora",Georgia,"Times New Roman",serif;
   --inter:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
   color-scheme: light;
@@ -43,7 +43,7 @@ button,input,textarea,select{font:inherit;color:inherit}
   border-bottom:1px solid #3A3531;
 }
 .bar-in{max-width:8.5in; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
-.bar-title{font-family:var(--bebas); letter-spacing:.14em; color:var(--stone); font-size:18px; margin-right:auto}
+.bar-title{font-family:var(--bebas);text-transform:uppercase;font-weight:500; letter-spacing:0.101em; color:var(--stone); font-size:14.5px; margin-right:auto}
 .btn{
   min-height:48px; padding:0 18px; border-radius:6px; border:1px solid #4A4541;
   background:transparent; color:var(--stone); font-weight:600; font-size:14px; cursor:pointer;
@@ -80,7 +80,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .doc .meta .f{text-align:right; width:9.5em; font-weight:600}
 .status{
   display:inline-block; margin-top:10px; padding:4px 10px; border:1.5px solid var(--copper);
-  color:var(--copper); font-family:var(--bebas); letter-spacing:.2em; font-size:15px; border-radius:3px;
+  color:var(--copper); font-family:var(--bebas);text-transform:uppercase;font-weight:500; letter-spacing:0.144em; font-size:12px; border-radius:3px;
 }
 .status.due{border-color:var(--ink); color:var(--ink)}
 
@@ -98,7 +98,7 @@ div.f[contenteditable]:empty::before{content:attr(data-ph); color:#B9B0A6}
 
 /* Party blocks */
 .parties{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; padding-top:16px; border-top:1px solid var(--ink)}
-.lbl{font-family:var(--bebas); letter-spacing:.2em; font-size:13px; color:var(--copper); margin-bottom:6px}
+.lbl{font-family:var(--bebas);text-transform:uppercase;font-weight:500; letter-spacing:0.144em; font-size:10.5px; color:var(--copper); margin-bottom:6px}
 .party{display:flex; flex-direction:column; gap:1px; font-size:13px; line-height:1.45}
 .party .strong{font-weight:600}
 .from{color:var(--ink-2)}
@@ -107,7 +107,7 @@ div.f[contenteditable]:empty::before{content:attr(data-ph); color:#B9B0A6}
 /* Line items */
 .items{width:100%; border-collapse:collapse; font-size:13px}
 .items thead th{
-  font-family:var(--bebas); font-weight:400; letter-spacing:.18em; font-size:13px; color:var(--stone-soft);
+  font-family:var(--bebas);text-transform:uppercase; font-weight:400; letter-spacing:0.13em; font-size:10.5px; color:var(--stone-soft);
   background:var(--ink); padding:8px 10px; text-align:left;
 }
 .items thead th.num{text-align:right}
@@ -144,7 +144,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
 .totals .inl{display:flex; align-items:center; gap:4px}
 .totals .inl .f{width:4.2em; text-align:right}
 .totals .v .f{width:6.5em; text-align:right}
-.totals .grand{border-top:1.5px solid var(--ink); padding-top:8px; margin-top:2px; font-family:var(--bebas); font-size:19px; letter-spacing:.1em}
+.totals .grand{border-top:1.5px solid var(--ink); padding-top:8px; margin-top:2px; font-family:var(--bebas);text-transform:uppercase;font-weight:500; font-size:15px; letter-spacing:0.072em}
 .totals .grand.v{font-family:var(--anton); font-size:20px; letter-spacing:.02em; letter-spacing:0}
 .totals .paid{color:var(--copper); font-weight:600}
 .totals .bal-k{font-weight:700; color:var(--ink)}
@@ -161,7 +161,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
 .w-head{font-family:var(--anton); font-size:22px; letter-spacing:.03em; line-height:1.05; color:var(--ink)}
 .w-head span{color:var(--copper)}
 .w-dates{display:flex; flex-wrap:wrap; gap:4px 18px; margin:6px 0 8px; font-size:12px}
-.w-dates b{font-family:var(--bebas); letter-spacing:.14em; font-weight:400; color:var(--copper); font-size:13px; margin-right:4px}
+.w-dates b{font-family:var(--bebas);text-transform:uppercase; letter-spacing:0.101em; font-weight:400; color:var(--copper); font-size:10.5px; margin-right:4px}
 .w-dates input.f{width:9em; font-weight:600; display:inline-block}
 .w-dates > span{display:inline-flex; align-items:baseline}
 .w-body{font-size:11.2px; line-height:1.5; color:var(--ink-2)}
@@ -196,7 +196,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
 .paybox-r{display:grid; grid-template-columns:52px 1fr; gap:10px; align-items:center; margin-top:8px; padding:6px 8px; border:1px solid var(--mid); border-radius:3px}
 .paybox-r[hidden]{display:none}
 .paybox-r svg{width:52px; height:52px; display:block}
-.paybox-r .pt{font-family:var(--bebas); letter-spacing:.16em; color:var(--copper); font-size:13px}
+.paybox-r .pt{font-family:var(--bebas);text-transform:uppercase;font-weight:500; letter-spacing:0.115em; color:var(--copper); font-size:10.5px}
 .paybox-r .pl{font-size:12px; font-weight:600}
 .paybox-r .pn{font-size:10px; color:var(--ink-2); line-height:1.4}
 .paybox-r .pu{font-size:9.5px; color:var(--copper); word-break:break-all}
@@ -280,7 +280,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
   .items th.num,.items td.num{display:none!important}
   .totals .ed{display:none!important}
   .totals .out{display:block!important}
-  .totals .k.grand.out{font-size:16px; letter-spacing:.08em; white-space:nowrap}
+  .totals .k.grand.out{font-size:13px; letter-spacing:0.058em; white-space:nowrap}
   .lic-wrap:has(input:placeholder-shown){display:none}
   .about-r{padding:12px 16px}
 }
@@ -342,7 +342,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
       <div class="wm">
         <div class="agency">AGENCY</div>
         <div class="roofing">ROOFING CO.</div>
-        <div class="tag">Built with agency. Driven by obligation.</div>
+        <div class="tag">flat roof specialists · albuquerque</div>
       </div>
     </div>
     <div class="doc">
@@ -445,9 +445,9 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
       <path d="M60 4 L108.5 32 L108.5 88 L60 116 L11.5 88 L11.5 32 Z" fill="#EAE4DA"/>
       <path d="M60 4 L108.5 32 L108.5 88 L60 116 L11.5 88 L11.5 32 Z" fill="none" stroke="#1C1A18" stroke-width="2"/>
       <path d="M60 12 L101.5 36 L101.5 84 L60 108 L18.5 84 L18.5 36 Z" fill="none" stroke="#C97E78" stroke-width="1.3"/>
-      <text x="60" y="42" textLength="58" lengthAdjust="spacingAndGlyphs" font-family="Bebas Neue, Oswald, sans-serif" font-size="9" fill="#974930" text-anchor="middle">WORKMANSHIP</text>
+      <text x="60" y="42" textLength="58" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Helvetica, Arial, Arimo, sans-serif" font-size="9" fill="#974930" text-anchor="middle">WORKMANSHIP</text>
       <text x="60" y="78" font-family="Anton, Impact, sans-serif" font-size="40" fill="#1C1A18" text-anchor="middle">5</text>
-      <text x="60" y="86" font-family="Bebas Neue, Oswald, sans-serif" font-size="11" letter-spacing="2.5" fill="#974930" text-anchor="middle">YEAR</text>
+      <text x="60" y="86" font-family="Helvetica Neue, Helvetica, Arial, Arimo, sans-serif" font-size="11" letter-spacing="2.5" fill="#974930" text-anchor="middle">YEAR</text>
       <line x1="44" y1="92" x2="76" y2="92" stroke="#1C1A18" stroke-width="1" opacity=".35"/>
     </svg>
     <div>
@@ -504,7 +504,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '#sg.on{display:flex}',
     '#sg *{box-sizing:border-box}',
     '.sg-head{background:' + C.ink + ';color:' + C.stone + ';padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:2px solid ' + C.copper + ';flex-shrink:0;display:flex;align-items:center;gap:12px}',
-    '.sg-kick{font-family:"Bebas Neue",Oswald,sans-serif;font-size:12px;letter-spacing:.18em;color:' + C.mid + ';display:block}',
+    '.sg-kick{font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:9.5px;letter-spacing:0.13em;color:' + C.mid + ';display:block}',
     '.sg-num{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em;display:block;line-height:1.1}',
     '.sg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}',
     '.sg-in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}',
@@ -515,7 +515,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.sg-amt-l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + C.copper + '}',
     '.sg-amt-v{font-family:Anton,Impact,sans-serif;font-size:22px;color:' + C.copper + '}',
     '.sg-list{margin:8px 0 0;padding:0 0 0 16px;font-size:12.5px;line-height:1.5;color:' + C.ink2 + '}',
-    '.sg-lbl{font-family:"Bebas Neue",Oswald,sans-serif;font-size:14px;letter-spacing:.16em;color:' + C.copper + ';display:flex;justify-content:space-between;align-items:center}',
+    '.sg-lbl{font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:11px;letter-spacing:0.115em;color:' + C.copper + ';display:flex;justify-content:space-between;align-items:center}',
     '.sg-name{width:100%;min-height:48px;border:1px solid ' + C.line + ';border-radius:6px;background:' + C.paper + ';font:500 16px Inter,-apple-system,sans-serif;padding:10px 12px;color:' + C.ink + ';-webkit-appearance:none}',
     '.sg-name:focus{outline:none;border-color:' + C.mid + ';box-shadow:0 0 0 2px rgba(201,126,120,.15)}',
     '.sg-pad{position:relative;height:clamp(160px,27vh,260px);background:#fff;border:1.5px solid ' + C.line + ';border-radius:8px;overflow:hidden;touch-action:none}',
@@ -525,14 +525,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.sg-x{position:absolute;left:18px;bottom:calc(28% + 6px);font:600 18px Inter,sans-serif;color:' + C.copper + ';pointer-events:none}',
     '.sg-ph{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#B9B0A6;pointer-events:none}',
     '.sg-pad.inked .sg-ph{display:none}',
-    '.sg-clear{min-height:40px;padding:0 14px;border:1px solid ' + C.line + ';background:' + C.paper + ';border-radius:5px;font-family:"Bebas Neue",Oswald,sans-serif;font-size:13px;letter-spacing:.12em;color:' + C.ink2 + ';cursor:pointer}',
+    '.sg-clear{min-height:40px;padding:0 14px;border:1px solid ' + C.line + ';background:' + C.paper + ';border-radius:5px;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:10.5px;letter-spacing:0.086em;color:' + C.ink2 + ';cursor:pointer}',
     '.sg-check{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 12px;background:' + C.paper + ';border:1px solid ' + C.line + ';border-radius:6px;cursor:pointer;font-size:12.5px;line-height:1.5;color:' + C.ink2 + '}',
     '#sg label.sg-check{text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px;color:' + C.ink2 + '}',
     '#sg label.sg-lbl{text-transform:none}',
     '.sg-check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:' + C.copper + '}',
     '.sg-foot{flex-shrink:0;background:' + C.paper + ';border-top:1px solid ' + C.line + ';padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}',
     '.sg-foot-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:8px}',
-    '.sg-btn{min-height:52px;border-radius:6px;border:none;font-family:"Bebas Neue",Oswald,sans-serif;font-size:17px;letter-spacing:.12em;cursor:pointer}',
+    '.sg-btn{min-height:52px;border-radius:6px;border:none;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:13.5px;letter-spacing:0.086em;cursor:pointer}',
     '.sg-btn.sec{background:' + C.stone + ';color:' + C.ink + '}',
     '.sg-btn.pri{background:' + C.copper + ';color:#fff}',
     '.sg-btn.pri:disabled{background:' + C.line + ';color:' + C.muted + ';cursor:not-allowed}',
@@ -544,7 +544,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.sg-done img{max-width:260px;max-height:80px;margin-top:6px}',
     '.sg-acts{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;margin-top:8px}',
     '.sg-notice{font-size:12.5px;line-height:1.55;color:' + C.ink2 + '}',
-    '.sg-notice b{display:block;font-family:"Bebas Neue",Oswald,sans-serif;font-weight:400;font-size:15px;letter-spacing:.16em;color:' + C.copper + ';margin-bottom:6px}',
+    '.sg-notice b{display:block;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:400;font-size:12px;letter-spacing:0.115em;color:' + C.copper + ';margin-bottom:6px}',
     '.sg-notice p{margin:0 0 8px}',
     '.sg-notice p:last-child{margin:0}',
     '@media (min-width:700px){.sg-body{padding:24px}}'
@@ -1138,7 +1138,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function buildPdf(){
     var run = ++pdfRun;
     loadLibs().then(function(){
-      return Promise.all(['400 12px Inter','600 12px Inter','700 12px Inter','12px Anton','12px "Bebas Neue"','italic 12px Lora'].map(function(f){
+      return Promise.all(['400 12px Inter','600 12px Inter','700 12px Inter','12px Anton','12px Arimo','italic 12px Lora'].map(function(f){
         return document.fonts ? document.fonts.load(f).catch(function(){}) : null; }));
     }).then(function(){
       var css = printCss();
@@ -1217,7 +1217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ARCMail.compose({ kind: 'Receipt', to: email, file: pdfFile,
         subject: full + ', your Agency Roofing Co. receipt for ' + addr + (rno ? ' \u00b7 ' + rno : ''),
         body: 'Hi ' + first + ',\n\nAttached is your receipt' + (rno ? ' (' + rno + ')' : '') + ' for ' + addr + '. Thank you for your business.\n\n' + gn + '\n\n' +
-          'If you have any questions, reply to this email or call me directly.\n\nBuilt with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n(505) 900-1711',
+          'If you have any questions, reply to this email or call me directly.\n\nflat roof specialists · albuquerque\n\nOrlando\nAgency Roofing Co.\n(505) 900-1711',
         drive: CUST && CUST.id ? { key: CUST.id, folder: ([CUST.last, CUST.first].filter(Boolean).join(', ') || 'Customer') + (CUST.arcNum ? ' \u00b7 ' + CUST.arcNum : '') } : null,
         onSent: function(r){ toast('Sent to ' + r.to + '. A copy is in your Gmail Sent folder.'); logSent(r.to, rno); },
         onDrive: function(r){

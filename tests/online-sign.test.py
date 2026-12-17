@@ -186,7 +186,7 @@ with sync_playwright() as p:
     cp.wait_for_selector('#go-sign:visible')
     cp.wait_for_timeout(2500)
     ok('Hi Pat' in cp.inner_text('main') and 'ARC-00015' in cp.inner_text('main'), 'customer page greets Pat with the quote number')
-    ok('About This Repair' in cp.inner_text('main'), 'customer page shows About This Repair')
+    ok('about this repair' in cp.inner_text('main').lower(), 'customer page shows About This Repair')
     cp.screenshot(path='/tmp/c1-review.png', full_page=True)
     cp.screenshot(path='/tmp/c1-top.png')
     ok(cp.evaluate("Object.keys(localStorage).length") == 0, 'sign page wrote nothing to storage')

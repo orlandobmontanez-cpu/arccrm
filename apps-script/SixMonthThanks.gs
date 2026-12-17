@@ -133,7 +133,7 @@ function build_(r, today) {
     'GOOD NEIGHBORS', 'Good neighbors. Good roofs.', '', ask, '', thanks, '',
     'See how it works: ' + PROGRAM_URL, '',
     'With gratitude,', 'Orlando', '', 'Orlando Montanez, Owner', 'Agency Roofing Co.', PHONE,
-    OWNER_EMAIL, 'agencyroofingco.com', '', 'Built with agency. Driven by obligation.',
+    OWNER_EMAIL, 'agencyroofingco.com', '', 'flat roof specialists · albuquerque',
     'Agency Roofing Co. LLC · Albuquerque, New Mexico · Flat Roof Specialists', '', optout].join('\n');
 
   return { subject: subject, text: text, html: html_({ hello: hello, seasonal: seasonal, p1: p1, p2a: p2a, promise: promise,
@@ -144,7 +144,7 @@ function html_(v) {
   var SANS = "Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif";
   var SERIF = "Lora,Georgia,'Times New Roman',serif";
   var ANTON = "Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif";
-  var BEBAS = "'Bebas Neue','Arial Narrow',Arial,sans-serif";
+  var BEBAS = "'Helvetica Neue',Helvetica,Arial,Arimo,sans-serif"; // labels: Helvetica per the locked master (was Bebas Neue)
   var INK = '#1C1A18', COPPER = '#974930', MID = '#C97E78', HI = '#F0C8C2', STONE = '#EAE4DA', MUTED = '#5E5852';
   var tel = 'tel:+15059001711';
   var phoneLink = '<a href="' + tel + '" style="color:' + COPPER + ';text-decoration:none;font-weight:bold">' + PHONE + '</a>';
@@ -152,7 +152,7 @@ function html_(v) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
     '<title>Thank you from Agency Roofing Co.</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet">' +
     '<style>@media (max-width:620px){.px{padding-left:22px !important;padding-right:22px !important}.h1{font-size:30px !important;line-height:36px !important}.gn{padding:26px 20px !important}}</style></head>' +
     '<body style="margin:0;padding:0;background:' + STONE + '">' +
     '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:' + STONE + '">Six months since we finished your roof. Thank you for trusting us with your home.</div>' +
@@ -162,7 +162,7 @@ function html_(v) {
     '<tr><td align="center" style="padding:34px 24px 26px"><img src="' + SITE + 'email/agency-lockup.png" width="230" alt="AGENCY ROOFING CO." ' +
       'style="display:block;border:0;width:230px;max-width:70%;height:auto;font-family:' + ANTON + ';font-size:28px;letter-spacing:2px;color:' + INK + '"></td></tr>' +
     // Tagline band
-    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:14px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">Built with agency. Driven by obligation.</td></tr>' +
+    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:14px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">flat roof specialists · albuquerque</td></tr>' +
     // Letter
     '<tr><td style="background:#FDFCFA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
       '<tr><td class="px" style="padding-top:36px;' + px + '"><div class="h1" style="font-family:' + SERIF + ';font-style:italic;font-size:34px;line-height:40px;color:' + INK + '">' + esc_(v.hello) + '</div></td></tr>' +
@@ -176,7 +176,7 @@ function html_(v) {
       // Good Neighbors card (ink, rose gold)
       '<tr><td class="px" style="' + px + ';padding-bottom:32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + INK + ';border-radius:14px">' +
         '<tr><td class="gn" style="padding:30px 28px">' +
-          '<div style="font-family:' + BEBAS + ';font-size:15px;line-height:18px;letter-spacing:3px;color:' + MID + '">GOOD NEIGHBORS</div>' +
+          '<div style="font-family:' + BEBAS + ';font-size:13px;line-height:18px;letter-spacing:3px;color:' + MID + '">GOOD NEIGHBORS</div>' +
           '<div style="font-family:' + SERIF + ';font-style:italic;font-size:23px;line-height:30px;color:' + STONE + ';padding-top:8px">Good neighbors. Good roofs.</div>' +
           '<div style="font-family:' + SANS + ';font-size:15px;line-height:24px;color:' + STONE + ';padding-top:12px">' + esc_(v.ask) + '</div>' +
           '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;border-top:1px solid #3A3532"><tr>' +

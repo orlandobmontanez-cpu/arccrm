@@ -131,7 +131,7 @@
       'style="display:block;border:0;width:300px;max-width:100%;height:auto;font-family:' + SANS + ';font-size:13px;font-weight:600;letter-spacing:2.4px;color:#1C1A18;text-align:center;line-height:52px"></a></td>' +
       '</tr></table><p style="margin:0 0 22px;font-family:' + SANS + ';font-size:12.5px;line-height:1.5;color:#8A847C">Or <a href="' + url +
       '" style="color:#8A847C;text-decoration:underline">open it in your browser</a>.</p>';
-    var TAG = 'built with agency. driven by obligation.';
+    var TAG = 'flat roof specialists · albuquerque';
     var paras = String(text).replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
     var last = paras.length - 1;
     var html = paras.map(function (p, idx) {
@@ -152,14 +152,14 @@
     }).join('');
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
-      '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Lora:ital@1&display=swap" rel="stylesheet"></head>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet"></head>' +
       '<body style="margin:0;padding:0;background:#EAE4DA">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAE4DA"><tr><td align="center" style="padding:28px 14px 30px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">' +
         '<tr><td style="padding:0 6px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
           '<td style="vertical-align:middle;padding-right:12px"><img src="' + ARC_SITE + 'apple-touch-icon.png" width="44" height="44" alt="" style="display:block;border:0;width:44px;height:44px"></td>' +
           '<td style="vertical-align:middle"><div style="font-family:Anton,\'Arial Narrow\',\'Helvetica Neue\',Arial,sans-serif;font-size:24px;line-height:1;letter-spacing:1px;color:#1C1A18;font-weight:700">AGENCY</div>' +
-          '<div style="font-family:\'Bebas Neue\',\'Arial Narrow\',Arial,sans-serif;font-size:11px;line-height:1;letter-spacing:4px;color:#974930;margin-top:4px;font-weight:600">ROOFING CO.</div></td>' +
+          '<div style="font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:9.5px;line-height:1;letter-spacing:4px;color:#974930;margin-top:5px;font-weight:400">ROOFING CO.</div></td>' +
         '</tr></table></td></tr>' +
         '<tr><td style="background:#FDFCFA;border-radius:16px;border:1px solid #E3DCD1;padding:30px 26px 26px;font-family:' + SANS + ';font-size:15.5px;line-height:1.65;color:#2B2826">' +
           html + '</td></tr>' +
@@ -354,9 +354,9 @@
     '#am-sheet *{box-sizing:border-box}' +
     '.am-grab{width:40px;height:4px;border-radius:2px;background:#D3C9BB;margin:4px auto 10px}' +
     '.am-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}' +
-    '.am-top b{flex:1;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;letter-spacing:.12em}' +
+    '.am-top b{flex:1;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:400;font-size:17.5px;letter-spacing:0.086em}' +
     '.am-x{min-width:48px;min-height:48px;border:1px solid #D3C9BB;background:#FDFBF8;border-radius:10px;font-size:20px;color:#1C1A18;cursor:pointer}' +
-    '.am-l{display:block;font-family:"Bebas Neue",sans-serif;letter-spacing:.14em;font-size:13px;color:#974930;margin:10px 0 4px}' +
+    '.am-l{display:block;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:0.101em;font-size:10.5px;color:#974930;margin:10px 0 4px}' +
     '.am-f{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid #D3C9BB;border-radius:10px;background:#FDFBF8;font:inherit;font-size:16px;color:#1C1A18;-webkit-appearance:none;appearance:none}' +
     'textarea.am-f{min-height:190px;line-height:1.45;resize:vertical}' +
     '.am-f.bad{border-color:#8A2E26;background:#F8E9E7}' +
@@ -364,7 +364,7 @@
     '.am-att span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.am-msg{font-size:13px;line-height:1.45;margin-top:10px;color:#3A3734}' +
     '.am-msg.err{color:#8A2E26;font-weight:600}' +
-    '.am-send{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:10px;background:#974930;color:#FDFBF8;font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.14em;cursor:pointer}' +
+    '.am-send{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:10px;background:#974930;color:#FDFBF8;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:16px;letter-spacing:0.101em;cursor:pointer}' +
     '.am-send:disabled{opacity:.6}' +
     '.am-alt{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:#6B655E;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}' +
     '.am-from{font-size:12px;color:#6B655E;margin-top:2px}' +

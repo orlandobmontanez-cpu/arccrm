@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <!--
   Customer signing page for ARC CRM. Opened from the link in a proposal / quote / change order email
   (sign.html#<token>) or from the QR code on Orlando's phone.
@@ -28,14 +28,14 @@
   .top-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
   .top svg { width: 46px; height: 46px; flex: none; }
   .wm-a { font-family: Anton, Impact, sans-serif; font-size: 24px; line-height: 1; letter-spacing: .02em; display: block; color: var(--ink); }
-  .wm-r { font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: .22em; color: var(--copper); display: block; margin-top: 2px; }
+  .wm-r { font-family: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase; font-size: 13px; letter-spacing: .22em; color: var(--copper); display: block; margin-top: 2px; }
   .top-tag { margin-left: auto; font-family: Lora, Georgia, serif; font-style: italic; font-size: 12px; color: var(--ink2); text-align: right; max-width: 11em; line-height: 1.35; }
   main { max-width: 720px; margin: 0 auto; padding: 18px 16px calc(110px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
-  .kick { font-family: "Bebas Neue", sans-serif; font-size: 15px; letter-spacing: .18em; color: var(--copper); }
+  .kick { font-family: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500; font-size: 12px; letter-spacing: 0.13em; color: var(--copper); }
   h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin: 2px 0 0; letter-spacing: .01em; }
   .lead { font-size: 16px; line-height: 1.55; color: var(--ink2); margin: 6px 0 0; }
   .card { background: var(--paper); border: 1px solid rgba(151,73,48,.35); border-radius: 8px; padding: 16px; }
-  .card h2 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .16em; color: var(--copper); margin: 0 0 8px; }
+  .card h2 { font-family: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase; font-weight: 400; font-size: 13.5px; letter-spacing: 0.115em; color: var(--copper); margin: 0 0 8px; }
   .addr { font-size: 15px; color: var(--ink2); margin: 0 0 10px; line-height: 1.4; }
   .scope { margin: 0; padding: 0 0 0 20px; font-size: 16px; line-height: 1.55; color: var(--ink); }
   .scope li + li { margin-top: 6px; }
@@ -51,7 +51,7 @@
   .doc-stage { transform-origin: 0 0; }
   .doc-stage iframe { display: block; border: 0; width: 816px; height: 1056px; background: var(--stone); }
   .row-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 8px; border: 0; font-family: "Bebas Neue", sans-serif; font-size: 19px; letter-spacing: .14em; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 8px; border: 0; font-family: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500; font-size: 15px; letter-spacing: 0.101em; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .btn.pri { background: var(--copper); color: #fff; }
   .btn.sec { background: var(--stone); color: var(--ink); border: 1px solid var(--line); }
   .btn.small { min-height: 48px; font-size: 16px; flex: 1; }
@@ -99,7 +99,7 @@
         <line x1="69" y1="74.5" x2="69" y2="77.5" stroke="#C97E78" stroke-width="0.8" opacity="0.65"/>
       </svg>
     <div><span class="wm-a">AGENCY</span><span class="wm-r">ROOFING CO.</span></div>
-    <div class="top-tag">Built with agency. Driven by obligation.</div>
+    <div class="top-tag">flat roof specialists · albuquerque</div>
   </div>
 </header>
 
@@ -128,7 +128,7 @@
     '#sg.on{display:flex}',
     '#sg *{box-sizing:border-box}',
     '.sg-head{background:' + C.ink + ';color:' + C.stone + ';padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:2px solid ' + C.copper + ';flex-shrink:0;display:flex;align-items:center;gap:12px}',
-    '.sg-kick{font-family:"Bebas Neue",Oswald,sans-serif;font-size:12px;letter-spacing:.18em;color:' + C.mid + ';display:block}',
+    '.sg-kick{font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:9.5px;letter-spacing:0.13em;color:' + C.mid + ';display:block}',
     '.sg-num{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em;display:block;line-height:1.1}',
     '.sg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}',
     '.sg-in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}',
@@ -139,7 +139,7 @@
     '.sg-amt-l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + C.copper + '}',
     '.sg-amt-v{font-family:Anton,Impact,sans-serif;font-size:22px;color:' + C.copper + '}',
     '.sg-list{margin:8px 0 0;padding:0 0 0 16px;font-size:12.5px;line-height:1.5;color:' + C.ink2 + '}',
-    '.sg-lbl{font-family:"Bebas Neue",Oswald,sans-serif;font-size:14px;letter-spacing:.16em;color:' + C.copper + ';display:flex;justify-content:space-between;align-items:center}',
+    '.sg-lbl{font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:11px;letter-spacing:0.115em;color:' + C.copper + ';display:flex;justify-content:space-between;align-items:center}',
     '.sg-name{width:100%;min-height:48px;border:1px solid ' + C.line + ';border-radius:6px;background:' + C.paper + ';font:500 16px Inter,-apple-system,sans-serif;padding:10px 12px;color:' + C.ink + ';-webkit-appearance:none}',
     '.sg-name:focus{outline:none;border-color:' + C.mid + ';box-shadow:0 0 0 2px rgba(201,126,120,.15)}',
     '.sg-pad{position:relative;height:clamp(160px,27vh,260px);background:#fff;border:1.5px solid ' + C.line + ';border-radius:8px;overflow:hidden;touch-action:none}',
@@ -149,14 +149,14 @@
     '.sg-x{position:absolute;left:18px;bottom:calc(28% + 6px);font:600 18px Inter,sans-serif;color:' + C.copper + ';pointer-events:none}',
     '.sg-ph{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#B9B0A6;pointer-events:none}',
     '.sg-pad.inked .sg-ph{display:none}',
-    '.sg-clear{min-height:40px;padding:0 14px;border:1px solid ' + C.line + ';background:' + C.paper + ';border-radius:5px;font-family:"Bebas Neue",Oswald,sans-serif;font-size:13px;letter-spacing:.12em;color:' + C.ink2 + ';cursor:pointer}',
+    '.sg-clear{min-height:40px;padding:0 14px;border:1px solid ' + C.line + ';background:' + C.paper + ';border-radius:5px;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:10.5px;letter-spacing:0.086em;color:' + C.ink2 + ';cursor:pointer}',
     '.sg-check{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 12px;background:' + C.paper + ';border:1px solid ' + C.line + ';border-radius:6px;cursor:pointer;font-size:12.5px;line-height:1.5;color:' + C.ink2 + '}',
     '#sg label.sg-check{text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px;color:' + C.ink2 + '}',
     '#sg label.sg-lbl{text-transform:none}',
     '.sg-check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:' + C.copper + '}',
     '.sg-foot{flex-shrink:0;background:' + C.paper + ';border-top:1px solid ' + C.line + ';padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}',
     '.sg-foot-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:8px}',
-    '.sg-btn{min-height:52px;border-radius:6px;border:none;font-family:"Bebas Neue",Oswald,sans-serif;font-size:17px;letter-spacing:.12em;cursor:pointer}',
+    '.sg-btn{min-height:52px;border-radius:6px;border:none;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:500;font-size:13.5px;letter-spacing:0.086em;cursor:pointer}',
     '.sg-btn.sec{background:' + C.stone + ';color:' + C.ink + '}',
     '.sg-btn.pri{background:' + C.copper + ';color:#fff}',
     '.sg-btn.pri:disabled{background:' + C.line + ';color:' + C.muted + ';cursor:not-allowed}',
@@ -168,7 +168,7 @@
     '.sg-done img{max-width:260px;max-height:80px;margin-top:6px}',
     '.sg-acts{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;margin-top:8px}',
     '.sg-notice{font-size:12.5px;line-height:1.55;color:' + C.ink2 + '}',
-    '.sg-notice b{display:block;font-family:"Bebas Neue",Oswald,sans-serif;font-weight:400;font-size:15px;letter-spacing:.16em;color:' + C.copper + ';margin-bottom:6px}',
+    '.sg-notice b{display:block;font-family:"Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;text-transform:uppercase;font-weight:400;font-size:12px;letter-spacing:0.115em;color:' + C.copper + ';margin-bottom:6px}',
     '.sg-notice p{margin:0 0 8px}',
     '.sg-notice p:last-child{margin:0}',
     '@media (min-width:700px){.sg-body{padding:24px}}'
@@ -603,7 +603,7 @@
       pdfDone = function (win) {
         clearTimeout(timer);
         loadPdfLibs().then(function () {
-          return Promise.all(['400 12px Inter', '500 12px Inter', '600 12px Inter', '700 12px Inter', '12px Anton', '12px "Bebas Neue"']
+          return Promise.all(['400 12px Inter', '500 12px Inter', '600 12px Inter', '700 12px Inter', '12px Anton', '12px Arimo']
             .map(function (f) { return document.fonts ? document.fonts.load(f).catch(function () {}) : null; }));
         }).then(function () {
           var pages = Array.prototype.slice.call(win.document.querySelectorAll('.page'));

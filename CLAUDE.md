@@ -404,6 +404,15 @@ documents and PDFs are untouched) and one `PREMIUM LAYER` `<script>` at the end 
 - Not built, his call still open: "Dusk" dark variant (he said leave it for now).
 - When adding screens or buttons, style them inside the layer and keep to these rules.
 
+## Mac fit (Dec 17 2026)
+
+- He said the CRM looked smaller on his Mac than on his iPhone. `MAC FIT` block at the end of the main `<style>` in `index.html`
+  + a small script right after it: at 1024px+ wide the whole page is scaled with `html { zoom: var(--dz) }`, `--dz` = 1 to 1.3 from the
+  window size (`window.ARC_ZOOM`), and the list column is 360px. Phone (≤ 700px) and documents/PDFs (own iframe) are untouched.
+- Under zoom, full-height boxes there use `position: fixed; inset: 0` / `height: auto`, never 100vh/100dvh (some browsers scale vh by
+  zoom). The signature pad's `pt()` corrects for browsers whose getBoundingClientRect ignores zoom (WebKit bug 77998). Keep both if
+  adding full-screen sheets or canvases. `board.html` is not scaled yet (Leaflet map + zoom untested).
+
 ## Inspections screen (Nov 22 2026 polish)
 
 - `renderInspections`: three counts on top (OVERDUE / NEXT 30 DAYS / LATER), the list shows only inspections due within 30 days

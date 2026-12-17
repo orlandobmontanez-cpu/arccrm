@@ -1583,7 +1583,36 @@
   .rf-foot .xe-del { grid-column: auto; order: 0; }
   .rf-foot #rf-del[hidden] { display: none; }
   .ci-ta { width: 100%; min-height: 110px; font-size: 16px; padding: 10px 12px; border: 1px solid var(--stone-dark); border-radius: 12px; background: #F8F5EF; box-sizing: border-box; text-align: left; font-family: 'Inter', sans-serif; }
+
+  /* ══ MAC FIT (Dec 17 2026) ══════════════════════════════════════════════
+     A Mac shows each CSS pixel physically smaller (and farther away) than the iPhone, so the CRM looked
+     small. On wide screens the whole app is scaled up (--dz, set by the script below, 1 to 1.3, by window
+     size) and the list column is wider. Phone (≤ 700px) and printed documents are untouched.
+     Full-height boxes use inset:0 instead of 100vh/100dvh here, because some browsers scale vh by zoom. */
+  @media screen and (min-width: 1024px) {
+    html { zoom: var(--dz, 1); }
+    body { min-height: 0; }
+    :root { --sidebar-w: 360px; }
+    #app { position: fixed; inset: 0; height: auto; }
+    #sidebar { height: auto; }
+    #x-editor, .x-sheet, html #sg { height: auto; }
+  }
 </style>
+<script>
+  // MAC FIT: pick the desktop scale from the window size (see the MAC FIT CSS block).
+  (function () {
+    var de = document.documentElement;
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var z = w < 1024 ? 1 : Math.max(1, Math.min(1.3, w / 1150, h / 660));
+      z = Math.floor(z * 20) / 20;
+      window.ARC_ZOOM = z;
+      de.style.setProperty('--dz', String(z));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
 <script src="arcsync.js?v=20261214"></script>
 <script src="arcmail.js"></script>
 </head>
@@ -2404,7 +2433,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     pad.classList.toggle('inked', strokes.length > 0);
     validate();
   }
-  function pt(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function pt(e) {
+    // MAC FIT: with the page zoomed, some browsers give the box in unzoomed pixels while the pointer is in
+    // screen pixels. s = 1 when they match, the zoom when they don't; the point comes back in box units.
+    var r = canvas.getBoundingClientRect(), z = window.ARC_ZOOM || 1, s = 1;
+    if (z !== 1 && canvas.offsetWidth) { var k = r.width / canvas.offsetWidth; s = Math.abs(k - z) < Math.abs(k - 1) ? 1 : z; }
+    return { x: (e.clientX - r.left * s) / s, y: (e.clientY - r.top * s) / s };
+  }
   function down(e) { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} cur = [pt(e)]; strokes.push(cur); redraw(); }
   function move(e) {
     if (!cur) return; e.preventDefault();

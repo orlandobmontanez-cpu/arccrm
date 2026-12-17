@@ -351,8 +351,9 @@ self-booking calendar: he calls them back to set the time.
 - Fonts: AGENCY in **Anton**; ROOFING CO. in **Helvetica** (stack `'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif`; Arimo from
   Google Fonts is the Arial-metric fallback for non-Apple devices), letter-spaced caps, copper; tagline in **Lora Italic** #9A938A; body in **Inter**.
   Labels and buttons that used Bebas Neue now use the same Helvetica stack in caps (weight 500). Bebas Neue is retired; never bring it back.
-- Tagline: "flat roof specialists · albuquerque" (lowercase, middle dot). It replaced "Built with agency. Driven by obligation." everywhere
-  (app, documents, emails, Apps Script, good-neighbors). Never use the old slogan.
+- Tagline: "Built with agency. Driven by obligation." (app, documents, emails, Apps Script, good-neighbors). It stays: Orlando
+  confirmed Dec 17 2026 after it was briefly swapped. "flat roof specialists · albuquerque" is only the descriptor line inside the
+  master lockup artwork, never a replacement for the tagline.
 - Shield mark: Ink outer hexagon (Stone on Ink), Mid inner hexagon, faint compass ticks, three-tone copper A with crossbar and apex bead,
   **thin Ink base line with Mid end ticks** (not a thick copper bar). Clear space = half the shield height. Approved grounds: Ink (primary),
   Stone, white. Never rotate it, recolor the A, or use the bead alone. Always paired with the wordmark on documents; full color; no background box behind it.

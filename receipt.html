@@ -342,7 +342,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
       <div class="wm">
         <div class="agency">AGENCY</div>
         <div class="roofing">ROOFING CO.</div>
-        <div class="tag">flat roof specialists · albuquerque</div>
+        <div class="tag">Built with agency. Driven by obligation.</div>
       </div>
     </div>
     <div class="doc">
@@ -1217,7 +1217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ARCMail.compose({ kind: 'Receipt', to: email, file: pdfFile,
         subject: full + ', your Agency Roofing Co. receipt for ' + addr + (rno ? ' \u00b7 ' + rno : ''),
         body: 'Hi ' + first + ',\n\nAttached is your receipt' + (rno ? ' (' + rno + ')' : '') + ' for ' + addr + '. Thank you for your business.\n\n' + gn + '\n\n' +
-          'If you have any questions, reply to this email or call me directly.\n\nflat roof specialists · albuquerque\n\nOrlando\nAgency Roofing Co.\n(505) 900-1711',
+          'If you have any questions, reply to this email or call me directly.\n\nBuilt with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n(505) 900-1711',
         drive: CUST && CUST.id ? { key: CUST.id, folder: ([CUST.last, CUST.first].filter(Boolean).join(', ') || 'Customer') + (CUST.arcNum ? ' \u00b7 ' + CUST.arcNum : '') } : null,
         onSent: function(r){ toast('Sent to ' + r.to + '. A copy is in your Gmail Sent folder.'); logSent(r.to, rno); },
         onDrive: function(r){

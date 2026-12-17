@@ -133,7 +133,7 @@ function build_(r, today) {
     'GOOD NEIGHBORS', 'Good neighbors. Good roofs.', '', ask, '', thanks, '',
     'See how it works: ' + PROGRAM_URL, '',
     'With gratitude,', 'Orlando', '', 'Orlando Montanez, Owner', 'Agency Roofing Co.', PHONE,
-    OWNER_EMAIL, 'agencyroofingco.com', '', 'flat roof specialists · albuquerque',
+    OWNER_EMAIL, 'agencyroofingco.com', '', 'Built with agency. Driven by obligation.',
     'Agency Roofing Co. LLC · Albuquerque, New Mexico · Flat Roof Specialists', '', optout].join('\n');
 
   return { subject: subject, text: text, html: html_({ hello: hello, seasonal: seasonal, p1: p1, p2a: p2a, promise: promise,
@@ -162,7 +162,7 @@ function html_(v) {
     '<tr><td align="center" style="padding:34px 24px 26px"><img src="' + SITE + 'email/agency-lockup.png" width="230" alt="AGENCY ROOFING CO." ' +
       'style="display:block;border:0;width:230px;max-width:70%;height:auto;font-family:' + ANTON + ';font-size:28px;letter-spacing:2px;color:' + INK + '"></td></tr>' +
     // Tagline band
-    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:14px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">flat roof specialists · albuquerque</td></tr>' +
+    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:14px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">Built with agency. Driven by obligation.</td></tr>' +
     // Letter
     '<tr><td style="background:#FDFCFA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
       '<tr><td class="px" style="padding-top:36px;' + px + '"><div class="h1" style="font-family:' + SERIF + ';font-style:italic;font-size:34px;line-height:40px;color:' + INK + '">' + esc_(v.hello) + '</div></td></tr>' +

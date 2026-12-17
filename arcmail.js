@@ -131,7 +131,7 @@
       'style="display:block;border:0;width:300px;max-width:100%;height:auto;font-family:' + SANS + ';font-size:13px;font-weight:600;letter-spacing:2.4px;color:#1C1A18;text-align:center;line-height:52px"></a></td>' +
       '</tr></table><p style="margin:0 0 22px;font-family:' + SANS + ';font-size:12.5px;line-height:1.5;color:#8A847C">Or <a href="' + url +
       '" style="color:#8A847C;text-decoration:underline">open it in your browser</a>.</p>';
-    var TAG = 'flat roof specialists · albuquerque';
+    var TAG = 'built with agency. driven by obligation.';
     var paras = String(text).replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
     var last = paras.length - 1;
     var html = paras.map(function (p, idx) {

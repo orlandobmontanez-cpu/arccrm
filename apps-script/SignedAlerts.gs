@@ -122,7 +122,7 @@ function sendAlert_(row, file, driveErr) {
       btn(open, 'OPEN IN CRM', true) + (file ? btn(file.getUrl(), 'VIEW IN DRIVE', false) : '') +
       '<p style="font-size:13px;line-height:1.5;color:#3A3734;margin:12px 0 0">' + esc_(note) + ' The CRM moves it to Signed and countersigns the next time it’s open.</p>' +
     '</div>' +
-    '<div style="font-size:11px;color:#6B6560;padding:10px 18px;font-style:italic">flat roof specialists · albuquerque</div></div>';
+    '<div style="font-size:11px;color:#6B6560;padding:10px 18px;font-style:italic">Built with agency. Driven by obligation.</div></div>';
   var opts = { htmlBody: html, name: 'ARC CRM' };
   if (row.pdf) opts.attachments = [Utilities.newBlob(Utilities.base64Decode(row.pdf), 'application/pdf', info.pdfName || ('ARC ' + row.num + ' - Signed.pdf'))];
   try {
@@ -215,7 +215,7 @@ function bookingHtml_(v) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">' +
     '<tr><td align="center" style="padding:30px 24px 22px"><img src="' + SITE + 'email/agency-lockup.png" width="200" alt="AGENCY ROOFING CO." ' +
       'style="display:block;border:0;width:200px;max-width:60%;height:auto;font-family:' + ANTON + ';font-size:26px;letter-spacing:2px;color:' + INK + '"></td></tr>' +
-    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:13px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">flat roof specialists · albuquerque</td></tr>' +
+    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:13px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">Built with agency. Driven by obligation.</td></tr>' +
     '<tr><td style="background:' + CARD + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
       '<tr><td class="px" style="padding-top:30px;' + px + ';font-family:' + BEBAS + ';font-size:13px;line-height:18px;letter-spacing:3px;color:' + COPPER + '">NEW ' + esc_(v.kind.toUpperCase()) + ' REQUEST' +
         (v.urgent ? ' &nbsp;<span style="background:' + HI + ';color:' + INK + ';border-radius:999px;padding:3px 10px 2px;letter-spacing:2px">POSSIBLE LEAK</span>' : '') + '</td></tr>' +

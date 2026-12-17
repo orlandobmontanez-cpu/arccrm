@@ -1644,7 +1644,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
       </button>
       </div>
-      <div class="brand-tag">flat roof specialists · albuquerque</div>
+      <div class="brand-tag">Built with agency. Driven by obligation.</div>
     </div>
 
     <div id="list-sheet">
@@ -3425,7 +3425,7 @@ const ARC_DOC_CSS = `<style>
 const POPPY_SVG = `<svg class="poppy" viewBox="0 0 60 100" aria-hidden="true"><g fill="none" stroke="#1C1A18" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 C31 50 27 70 32 98"/><path d="M30.5 62 C38 57 43 51 45 43"/><path d="M45 43 C41 39 42 32 46 30 C50 32 50 39 45 43 Z"/><path d="M30 30 C20 31 11 25 12 16 C13 9 21 8 25 13 C26 7 34 5 37 11 C42 8 49 12 48 19 C47 27 39 31 30 30 Z"/><path d="M25 13 C27 18 28 23 30 27"/><path d="M37 11 C35 17 33 22 31 27"/></g><circle cx="30" cy="26.5" r="2.6" fill="#1C1A18"/></svg>`;
 
 const ARC_DOC_FOOT = `<div class="pfoot">
-    <div class="pfoot-left">flat roof specialists · albuquerque</div>
+    <div class="pfoot-left">Built with agency.&nbsp;&nbsp;Driven by obligation.</div>
     <div class="pfoot-right">Flat Roof Specialists <span class="sep">&bull;</span> Albuquerque, New Mexico</div>
   </div>`;
 
@@ -6069,7 +6069,7 @@ function previewInvoice() {
           (v.time.length ? ' The hours log for the period is included on it.' : '') + '\n\n' +
           'Amount due: ' + fmt(k.bal) + '\nDue by: ' + due + ' (' + termOf(v.terms)[1] + ')\n\n' +
           'Checks can be made payable to Agency Roofing Co. LLC' + (payLinkFor(co) ? ', or pay online: ' + payLinkFor(co) : '') + '. Please include the invoice number with your payment.\n\n' +
-          'Thank you for the work. Let me know if you have any questions.\n\nflat roof specialists · albuquerque\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
+          'Thank you for the work. Let me know if you have any questions.\n\nBuilt with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
     },
     onSent: function (r) {
       var cur = billing.inv[v.id]; if (!cur) return;
@@ -6095,7 +6095,7 @@ function previewReceipt(pid) {
         subject: 'Agency Roofing Co. receipt ' + rno + ' · ' + fmt(p.amount) + ' received' + (bal <= 0.004 ? ' · ' + v.num + ' paid in full' : ''),
         body: 'Hi ' + billGreet(co) + ',\n\nThank you for your payment of ' + fmt(p.amount) + ' on ' + longDate(p.date) + ' (' + p.method + (p.ref ? ' #' + p.ref : '') + ') for invoice ' + v.num + '.\n\n' +
           (bal <= 0.004 ? 'Invoice ' + v.num + ' is now paid in full. ' : 'Remaining balance: ' + fmt(bal) + ', due by ' + longDate(v.due || v.date) + '. ') + 'Your receipt (' + rno + ') is attached.\n\n' +
-          'flat roof specialists · albuquerque\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
+          'Built with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
     },
     onSent: function (r) {
       var cur = billing.inv[v.id]; if (!cur) return;
@@ -7759,7 +7759,7 @@ ${pvSignUrl()}
 
 Once you sign, I'll countersign, send you a copy, and get you on the schedule.` : `When you're ready to move forward, let me know and we'll get you on the schedule.`}
 
-flat roof specialists · albuquerque
+Built with agency. Driven by obligation.
 
 Orlando
 Agency Roofing Co.
@@ -8236,7 +8236,7 @@ function previewDeposit() {
           ? 'Thank you. We received your deposit of ' + fmt(k.paid) + ' for ' + depForLabel(c, d) + ', and your place on our schedule is secured. Your deposit receipt (' + d.num + ') is attached. The remaining balance is due upon completion.'
           : 'Thank you for choosing Agency Roofing Co. Attached is your payment invoice (' + d.num + ') for the ' + (+d.pct.toFixed(1)) + '% deposit on ' + depForLabel(c, d) + '. The deposit of ' + fmt(k.bal) + ' secures your place on our schedule.\n\n' +
             'You can pay by check (payable to Agency Roofing Co. LLC), in person, ' + (link ? 'or online here: ' + link : 'or by card or bank transfer') + '. Please include ' + d.num + ' with your payment.') +
-          '\n\nIf you have any questions, call or text me anytime.\n\nflat roof specialists · albuquerque\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
+          '\n\nIf you have any questions, call or text me anytime.\n\nBuilt with agency. Driven by obligation.\n\nOrlando\nAgency Roofing Co.\n' + ARC_PHONE };
     },
     onSent: function (r) {
       var cc = customers.find(function (x) { return x.id === c.id; }); if (!cc) return;

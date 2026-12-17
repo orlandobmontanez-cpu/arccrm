@@ -144,6 +144,11 @@ Owner and only user: **Orlando Montanez**. He runs it from **Safari on his iPhon
   Folders are found by `appProperties.arc` tags, never by name: `root` = **Agency Roofing**, `customers` = **Customers**,
   `c:<id>` = **Last, First · ARC-00007**, `cx:<id>` = **Receipts & Invoices**. The sheet is tagged `expenses-sheet`.
 - Every emailed proposal/quote/change order/receipt PDF is also filed in the customer folder (same name replaces the old copy).
+- **Save PDF and the Mail-app email file it too (Dec 17 2026, his ask):** proposal, quote, change order, payment invoice, billing
+  invoice/receipt previews (`pvFileDrive`) and `receipt.html` (`fileToDrive`) call `ARCMail.fileDoc(file, drive)` in the same tap as the
+  share sheet, in the background, when this tab already has a Drive pass. Without one, **SAVE A COPY TO GOOGLE DRIVE** appears
+  (`#pv-drive` / `#btnDrive`): Google's window needs its own tap. Same name + folder as a Gmail send, so it replaces, never duplicates.
+  Logged "… saved to Google Drive". Test: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 tests/drive-filing.test.py`.
 - Job Costing (customer record, after Change Orders): quoted Materials/Labor/Other (proposal + approved change orders) vs actual
   expenses, contract before tax, profit + margin. Internal only, never on a customer document.
   Add receipt: tap 1 connects Google if needed (pop-up must be in a tap), tap 2 opens the file picker. The scan uploads to

@@ -205,6 +205,8 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
 .bar-pdf{display:flex; gap:8px}
 .btn:disabled{opacity:.55; cursor:default}
 .pdfstat{max-width:8.5in; margin:-14px auto 12px; color:#B9B0A6; font-size:12px; min-height:16px}
+.driverow{max-width:8.5in; margin:-4px auto 14px}
+.driverow .btn{width:100%; min-height:48px}
 @media screen and (max-width:560px){
   .bar-title{display:none}
   .bar-in{gap:6px}
@@ -307,6 +309,7 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
 </div>
 <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
 <div class="pdfstat noprint" id="pdfStat" role="status" aria-live="polite"></div>
+<div class="driverow noprint" id="driveRow" hidden><button class="btn" id="btnDrive" type="button">Save a copy to Google Drive</button></div>
 <div class="signote noprint" id="sigNote" hidden></div>
 
 <main class="sheet" id="sheet">
@@ -1195,8 +1198,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     toast('PDF downloaded \u2014 attach it to the email.');
     setTimeout(function(){ location.href = 'mailto:' + encodeURI(mail.to || '') + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body); }, 400);
   }
+  /* Save PDF and the Mail-app send also file the PDF in the customer's Google Drive folder (same name as a
+     Gmail send, so a later send replaces it). Needs this tab's Drive pass; without one, a button asks for it
+     (Google's window must open from its own tap, not the share-sheet tap). */
+  var driveFiled = null;
+  function driveTarget(){ return CUST && CUST.id ? { key: CUST.id, folder: ([CUST.last, CUST.first].filter(Boolean).join(', ') || 'Customer') + (CUST.arcNum ? ' \u00b7 ' + CUST.arcNum : '') } : null; }
+  function fileToDrive(){
+    var d = driveTarget(), f = pdfFile;
+    if (!d || !f || driveFiled === f || !(window.ARCMail && ARCMail.enabled && ARCMail.fileDoc)) return;
+    if (!ARCMail.hasDrivePass) { $('driveRow').hidden = false; return; }
+    $('driveRow').hidden = true; driveFiled = f;
+    var rno = $('rNo').value.trim();
+    ARCMail.fileDoc(f, d).then(function(r){
+      $('pdfStat').textContent = 'Saved to Google Drive \u203a Customers \u203a ' + r.folder + '.';
+      logMsg('Receipt ' + (rno || '') + ' saved to Google Drive');
+    }, function(e){
+      driveFiled = null;
+      var why = e && e.message;
+      $('pdfStat').textContent = ARCMail.driveNote({ ok: false, why: why }, 'Your PDF is still saved on your phone.');
+      if (why === 'expired' || why === 'no-pass') $('driveRow').hidden = false;
+    });
+  }
+  $('btnDrive').addEventListener('click', function(){
+    if (!pdfFile || !window.ARCMail) return;
+    if (!ARCMail.ready()) { ARCMail.preload(); toast('Google is still loading. Tap again in a second.'); return; }
+    var b = $('btnDrive'); b.disabled = true;
+    ARCMail.connectInTap().then(function(p){
+      b.disabled = false;
+      if (!p.drive) { toast(ARCMail.driveNote({ ok: false, why: 'no-permission' })); return; }
+      fileToDrive();
+    }, function(e){ b.disabled = false; toast(e && e.message === 'blocked' ? 'Safari blocked the Google window. Tap again.' : 'Not connected to Google. Tap to try again.'); });
+  });
   $('btnPdf').addEventListener('click', function(){
     if (!pdfFile) { toast('PDF is still updating \u2014 tap again in a second.'); return; }
+    fileToDrive();
     if (canShare(pdfFile)) { navigator.share({ files: [pdfFile] }).catch(function(err){ if (err && err.name !== 'AbortError') fallback(pdfFile); }); return; }
     fallback(pdfFile);
   });
@@ -1229,6 +1264,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     mailApp();
     function mailApp(){
+    fileToDrive();
     /* Same tap: copy the customer's email + message, then share the PDF alone
        (any title/text in the share makes iOS "Save to Files" add a stray .txt) */
     if (navigator.clipboard && navigator.clipboard.writeText) {

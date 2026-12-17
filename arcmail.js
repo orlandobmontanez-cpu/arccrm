@@ -487,11 +487,19 @@
     readText: function (id) { var t = cached(); if (!t || !t.d) return Promise.reject(new Error('no-pass')); return readText(t.t, id); },
     describe: function (id, meta) { var t = cached(); if (!t || !t.d) return Promise.reject(new Error('no-pass')); return describe(t.t, id, meta); },
     trash: function (id) { var t = cached(); if (!t || !t.d) return Promise.reject(new Error('no-pass')); return trash(t.t, id); },
+    // File a document PDF in Drive without emailing it (Save PDF, Mail-app email). Uses this tab's Drive pass.
+    // d = { key, folder } (customer folder) or { path }. Resolves { ok, name, link, folder }.
+    fileDoc: function (file, d) {
+      var t = cached(); if (!t || !t.d) return Promise.reject(new Error('no-pass'));
+      return saveToDrive(t.t, file, d).then(function (f) {
+        return { ok: true, name: f.name, link: f.link, folder: d.folder || d.path.map(function (x) { return x.name; }).join(' \u203a ') };
+      }, function (e) { if (e && e.message === 'expired') forget(); throw e; });
+    },
     writeSheet: function (csv) { var t = cached(); if (!t || !t.d) return Promise.reject(new Error('no-pass')); return writeSheet(t.t, csv); },
-    driveNote: function (r) {   // one line for a toast when Drive filing didn't work
+    driveNote: function (r, tail) {   // one line for a toast when Drive filing didn't work
       return r.why === 'no-permission' ? 'Not saved to Drive: Google Drive permission wasn’t allowed.'
         : r.why === 'drive-off' ? 'Not saved to Drive: turn on the Google Drive API in Google Cloud.'
-        : r.why === 'offline' ? 'Not saved to Drive: no connection.' : 'Couldn’t save to Drive this time. The email was sent.';
+        : r.why === 'offline' ? 'Not saved to Drive: no connection.' : 'Couldn’t save to Drive this time. ' + (tail || 'The email was sent.');
     },
     _setClientId: function (id) { CLIENT_ID = id; tokenClient = null; },   // tests only
     _buildRaw: buildRaw   // tests only

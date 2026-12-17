@@ -2270,6 +2270,7 @@
   <div class="xe-foot">
     <div class="pv-status" id="pv-status" role="status" aria-live="polite"></div>
     <div class="pv-link-row" id="pv-link-row" hidden><button class="proposal-btn proposal-btn-secondary" id="pv-link" type="button">SIGN ON THEIR PHONE</button></div>
+    <div class="pv-link-row" id="pv-drive-row" hidden><button class="proposal-btn proposal-btn-secondary" id="pv-drive" type="button">SAVE A COPY TO GOOGLE DRIVE</button></div>
     <div class="xe-foot-in pv-foot-in">
       <button class="proposal-btn proposal-btn-secondary" id="pv-save" type="button" disabled>SAVE PDF</button>
       <button class="proposal-btn proposal-btn-primary" id="pv-send" type="button" disabled>SEND QUOTE</button>
@@ -7645,6 +7646,7 @@ function openPreview(o) {
     });
   }
   renderPvLink();
+  document.getElementById('pv-drive-row').hidden = true;
   document.getElementById('pv-kind').textContent = o.word.toUpperCase() + ' PREVIEW';
   document.getElementById('pv-num').textContent = o.num;
   const send = document.getElementById('pv-send'), saveB = document.getElementById('pv-save');
@@ -7821,13 +7823,9 @@ function pvSend() {
         showToast('SENT TO ' + r.to.toUpperCase());
       },
       onDrive: r => {
-        const c = customers.find(x => x.id === cust.id);
-        if (r.ok && c) {
-          c.activityLog = c.activityLog || [];
-          c.activityLog.unshift({ ts: new Date().toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit', hour12:true }), msg: word + ' ' + num + ' saved to Google Drive' });
-          save(); if (currentId === c.id) renderActivityLog();
-          setPvStatus('Emailed and saved to Google Drive › Customers › ' + r.folder + '.');
-        } else if (!r.ok) setPvStatus(ARCMail.driveNote(r));
+        logDriveSaved(cust.id, word, num, r);
+        if (r.ok) setPvStatus('Emailed and saved to Google Drive › Customers › ' + r.folder + '.');
+        else setPvStatus(ARCMail.driveNote(r));
       },
       fallback: pvSendMailApp });
     return;
@@ -7835,15 +7833,70 @@ function pvSend() {
   pvSendMailApp();
 }
 
+function logDriveSaved(cid, word, num, r) {
+  const c = customers.find(x => x.id === cid);
+  if (!r.ok || !c) return;
+  c.activityLog = c.activityLog || [];
+  c.activityLog.unshift({ ts: new Date().toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit', hour12:true }), msg: word + ' ' + num + ' saved to Google Drive' });
+  save(); if (currentId === c.id) renderActivityLog();
+}
+
+// Save PDF and the Mail-app email also file the PDF in Google Drive (same folder and name as a Gmail send,
+// so a later send replaces it). With a Drive pass in this tab it runs in the background during the same tap;
+// without one, SAVE A COPY TO GOOGLE DRIVE appears (Google's sign-in window has to open from its own tap).
+function pvDriveTarget() {
+  if (!pv) return null;
+  if (pv.ext) return pv.ext.drive || null;
+  const c = pv.cust;
+  return c && c.id ? { key: c.id, folder: driveFolderName(c) } : null;
+}
+function pvFileDrive() {
+  if (!pv || !pv.file || !(window.ARCMail && ARCMail.enabled && ARCMail.fileDoc)) return;
+  const d = pvDriveTarget();
+  if (!d || pv.filed === pv.file) return;
+  const row = document.getElementById('pv-drive-row');
+  if (!ARCMail.hasDrivePass) { row.hidden = false; return; }
+  row.hidden = true;
+  const tok = pv.token, file = pv.file, x = pv.ext, cid = pv.cust && pv.cust.id, word = pv.word, num = pv.num;
+  pv.filed = file;
+  const done = r => {
+    if (x) { if (x.onDrive) x.onDrive(r); } else logDriveSaved(cid, word, num, r);
+    if (!pv || pv.token !== tok) return;
+    if (r.ok) { pv.driveOk = true; setPvStatus((pv.mailReady ? 'In Mail, tap ⊕ above the keyboard → Attach File → Recents. ' : '') + 'Saved to Google Drive › ' + (x ? '' : 'Customers › ') + r.folder + '.'); }
+    else {
+      pv.filed = null;
+      setPvStatus(ARCMail.driveNote(r, 'Your PDF is still saved on your phone.'), true);
+      if (r.why === 'expired' || r.why === 'no-pass') row.hidden = false;
+    }
+  };
+  setPvStatus('Saving a copy to Google Drive…');
+  ARCMail.fileDoc(file, d).then(done, e => done({ ok: false, why: e && e.message }));
+}
+function pvDriveTap() {
+  if (!pv || !pv.file) return;
+  const b = document.getElementById('pv-drive');
+  if (!ARCMail.ready()) { ARCMail.preload(); setPvStatus('Google is still loading. Tap again in a second.'); return; }
+  b.disabled = true;
+  ARCMail.connectInTap().then(p => {
+    b.disabled = false;
+    if (!p.drive) { setPvStatus(ARCMail.driveNote({ ok: false, why: 'no-permission' }), true); return; }
+    pvFileDrive();
+  }, e => {
+    b.disabled = false;
+    setPvStatus(e && e.message === 'blocked' ? 'Safari blocked the Google window. Tap again.' : 'Not connected to Google. Tap to try again.', true);
+  });
+}
+
 function pvSendMailApp() {
   if (!pv || !pv.file) { showToast('PDF IS STILL BUILDING…'); return; }
   if (pv.mailReady) { openMail(); return; }
+  pvFileDrive();
   const ready = () => {
     pv.mailReady = true;
     const b = document.getElementById('pv-send');
     b.textContent = 'OPEN EMAIL';
     b.classList.add('pv-mail-ready');
-    setPvStatus('PDF saved. In Mail, tap ⊕ above the keyboard → Attach File → Recents.');
+    setPvStatus('PDF saved' + (pv.driveOk ? ' and filed in Google Drive' : '') + '. In Mail, tap ⊕ above the keyboard → Attach File → Recents.');
     openMail();
   };
   if (canShareFile(pv.file)) {
@@ -7858,6 +7911,7 @@ function pvSendMailApp() {
 
 function pvSave() {
   if (!pv || !pv.file) { showToast('PDF IS STILL BUILDING…'); return; }
+  pvFileDrive();
   if (canShareFile(pv.file)) {
     navigator.share({ files: [pv.file] }).catch(err => { if (err && err.name !== 'AbortError') pdfFallback(pv.file); });
     return;
@@ -7883,6 +7937,7 @@ function closePreview() {
   });
   document.getElementById('pv-send').addEventListener('click', pvSend);
   document.getElementById('pv-save').addEventListener('click', pvSave);
+  document.getElementById('pv-drive').addEventListener('click', pvDriveTap);
   document.getElementById('btn-generate').addEventListener('click', e => { e.preventDefault(); const c = getCurrent(); if (!c) return; saveCustomer(false); askPromises('proposal', !!validSig(c, proposalContent(c)), () => generateProposal()); });
 })();
 

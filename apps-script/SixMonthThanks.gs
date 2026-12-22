@@ -25,7 +25,7 @@
 var SB_URL = 'https://xndcntpxhzfaqtmzcuje.supabase.co';
 var SB_KEY = 'sb_publishable_KuUPSNQGagKSNL2_GDLbZw_eEPwlTWc';
 var OWNER_EMAIL = 'orlando.montanez@agencyroofingco.com';
-var PHONE = '505-900-1711';
+var PHONE = '505-273-8880';
 var SITE = 'https://orlandobmontanez-cpu.github.io/arccrm/';
 var TZ = 'America/Denver';
 var MAX_PER_DAY = 10;
@@ -146,7 +146,7 @@ function html_(v) {
   var ANTON = "Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif";
   var BEBAS = "'Helvetica Neue',Helvetica,Arial,Arimo,sans-serif"; // labels: Helvetica per the locked master (was Bebas Neue)
   var INK = '#1C1A18', COPPER = '#974930', MID = '#C97E78', HI = '#F0C8C2', STONE = '#EAE4DA', MUTED = '#5E5852';
-  var tel = 'tel:+15059001711';
+  var tel = 'tel:+15052738880';
   var phoneLink = '<a href="' + tel + '" style="color:' + COPPER + ';text-decoration:none;font-weight:bold">' + PHONE + '</a>';
   var px = 'padding-left:32px;padding-right:32px';
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +

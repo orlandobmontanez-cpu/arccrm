@@ -359,6 +359,9 @@ self-booking calendar: he calls them back to set the time.
 - Tagline: "Built with agency. Driven by obligation." (app, documents, emails, Apps Script, good-neighbors). It stays: Orlando
   confirmed Dec 17 2026 after it was briefly swapped. "flat roof specialists · albuquerque" is only the descriptor line inside the
   master lockup artwork, never a replacement for the tagline.
+- Business phone: **(505) 273-8880** (Google Voice, `tel:+15052738880`) on everything customer-facing: app, documents, emails,
+  Apps Script, good-neighbors, website, posts and ads. Orlando set it Dec 22 2026. Texts to it land in his Agency Gmail under
+  "Customer Texts". Never use his personal cell (505-900-1711) anywhere customer-facing.
 - Shield mark: Ink outer hexagon (Stone on Ink), Mid inner hexagon, faint compass ticks, three-tone copper A with crossbar and apex bead,
   **thin Ink base line with Mid end ticks** (not a thick copper bar). Clear space = half the shield height. Approved grounds: Ink (primary),
   Stone, white. Never rotate it, recolor the A, or use the bead alone. Always paired with the wordmark on documents; full color; no background box behind it.

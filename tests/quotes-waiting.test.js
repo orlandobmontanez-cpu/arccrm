@@ -90,7 +90,7 @@ const BAD = /holiday|just checking in|touching base|!|—|–(?! Orlando)|\bdead
 [3, 7, 14].forEach(d => {
   const dr = QW.draft(base, job('Proposed', []).c, d);
   const words = dr.body.split(/\s+/).length, tw = dr.text.split(/\s+/).length;
-  ok('day ' + d + ' email: first name, signature, no pushy words', /^Hi Pat,/.test(dr.body) && /Orlando\nAgency Roofing Co\.\n\(505\) 900-1711$/.test(dr.body) && !BAD.test(dr.body), words + ' words');
+  ok('day ' + d + ' email: first name, signature, no pushy words', /^Hi Pat,/.test(dr.body) && /Orlando\nAgency Roofing Co\.\n\(505\) 273-8880$/.test(dr.body) && !BAD.test(dr.body), words + ' words');
   ok('day ' + d + ' email under 120 words', words <= 120, String(words));
   ok('day ' + d + ' text under 40 words and signed', tw < 40 && /– Orlando, Agency Roofing Co\.$/.test(dr.text) && !/holiday|!/i.test(dr.text), tw + ' words');
   ok('day ' + d + ' subject names the proposal and number', dr.subject === 'Pat Sample, your Agency Roofing Co. proposal for 123 Sample St NW · ARC-00001', dr.subject);

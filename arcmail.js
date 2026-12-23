@@ -285,13 +285,13 @@
       .then(function (f) { return { id: f.id, name: f.name, link: f.webViewLink }; });
   }
 
-  // Scanned receipts / supplier invoices: …/<customer>/Receipts & Invoices/<file>
+  // Scanned receipts / supplier invoices: …/<customer>/Receipts & Invoices/<file>. d.paper = other paperwork: …/<customer>/Paperwork/<file>
   function uploadScan(token, file, d) {
     var type = file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : 'image/jpeg');
     return custFolder(token, d)
-      .then(function (dir) { return folder(token, 'cx:' + d.key, 'Receipts & Invoices', dir); })
+      .then(function (dir) { return d.paper ? folder(token, 'cp:' + d.key, 'Paperwork', dir) : folder(token, 'cx:' + d.key, 'Receipts & Invoices', dir); })
       .then(function (dir) {
-        var meta = { name: file.name || ('Scan ' + new Date().toISOString().slice(0, 10)), parents: [dir], mimeType: type, appProperties: { arcCost: d.key } };
+        var meta = { name: file.name || ('Scan ' + new Date().toISOString().slice(0, 10)), parents: [dir], mimeType: type, appProperties: d.paper ? { arcPaper: d.key } : { arcCost: d.key } };
         var bd = 'arcs_' + Date.now().toString(36);
         var body = new Blob(['--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + bd + '\r\nContent-Type: ' + type + '\r\n\r\n', file, '\r\n--' + bd + '--'],
           { type: 'multipart/related; boundary=' + bd });

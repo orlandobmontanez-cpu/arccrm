@@ -31,6 +31,7 @@ const ok = (n, c, x) => { R.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x 
   const refs = () => page.evaluate(() => JSON.parse(localStorage.getItem('arc_refs') || '{"recs":{}}').recs);
   const openCust = async name => {
     if (await S('#mobile-back').isVisible()) { await S('#mobile-back').click(); await page.waitForTimeout(450); }
+    await page.evaluate(() => document.querySelectorAll('.lg-d').forEach(d => { d.open = true; }));   // Closed and Declined are drawers
     await page.locator('.customer-card', { hasText: name }).first().click(); await page.waitForTimeout(650);
   };
 
@@ -42,7 +43,7 @@ const ok = (n, c, x) => { R.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x 
 
     // ── Log a referral on the lead, linked to the existing customer who made it ──
     await openCust('Jo Example');
-    await S('#section-referrals').scrollIntoViewIfNeeded();
+    await page.evaluate(() => goSection('section-referrals'));
     ok('section on the customer file', await S('#section-referrals').isVisible() && (await S('#rf-in').innerText()).includes('No referral logged'));
     await S('#rf-add').click(); await page.waitForTimeout(300);
     ok('no gift preselected, status To thank', (await page.evaluate(() => document.querySelector('#rf-tier .on'))) === null &&
@@ -75,7 +76,7 @@ const ok = (n, c, x) => { R.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x 
 
     // ── Price or stage changes never touch the thank-you ──
     const before = JSON.stringify(Object.values(await refs())[0]);
-    await S('#f-materials').fill('25000'); await S('#btn-next').click(); await page.waitForTimeout(400);
+    await page.evaluate(() => goSection('section-pricing')); await S('#f-materials').fill('25000'); await S('#btn-next').click(); await page.waitForTimeout(400);
     await page.locator('.pip-btn-save').first().click(); await page.waitForTimeout(300);
     ok('changing price and stage leaves the record unchanged (no gift suggested)', JSON.stringify(Object.values(await refs())[0]) === before);
 
@@ -101,7 +102,7 @@ const ok = (n, c, x) => { R.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x 
 
     // ── A declined lead can still get a completed thank-you ──
     await openCust('Sam Placeholder');
-    await page.evaluate(() => { const c = getCurrent(); c.stage = 'Declined'; save(); renderPipeline(); });
+    await page.evaluate(() => { const c = getCurrent(); c.stage = 'Declined'; save(); renderPipeline(); goSection('section-referrals'); });
     await S('#rf-add').click(); await page.waitForTimeout(250);
     await S('#rf-by').fill('Chris Neighbor'); await S('#rf-contact').fill('chris@example.com');
     await S('#rf-status [data-v="note"]').click();
@@ -110,7 +111,7 @@ const ok = (n, c, x) => { R.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x 
     ok('declined lead: thank-you completed (not a customer referrer)', decl && decl.status === 'note' && decl.by === '' && decl.byName === 'Chris Neighbor' && decl.tier === 'note');
 
     // ── The referrer's file lists their introductions ──
-    await openCust('Pat Sample');
+    await openCust('Pat Sample'); await page.evaluate(() => goSection('section-referrals'));
     ok("referrer's file lists the introductions they made", (await S('#rf-out').innerText()).includes('Jo Example'));
 
     // ── Nothing on a customer-facing document ──

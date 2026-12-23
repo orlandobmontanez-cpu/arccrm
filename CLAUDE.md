@@ -379,7 +379,7 @@ documents and PDFs are untouched) and one `PREMIUM LAYER` `<script>` at the end 
   top-right button (`#btn-menu`). The old ⬇ ⬆ icon buttons are still in the page but hidden.
 - Customer rows show the before-tax price (`priceOf(c, 0).sub`) and a stage pill (`sp-<stage>`); rows carry `data-id`.
 - Customer file: name in Anton caps, `#pipeline` moved **inside `#form-area`** so it scrolls with the form (the name + SAVE stay
-  pinned). Pipeline is a six-step bar (`.pip-seg`); Declined is shown as a state, not a step. NEXT reads "NEXT: SIGNED →".
+  pinned). Pipeline is a six-part bar (`.pip-seg`); Declined is shown as a state, not a step. See "Job steps" below for the rest.
   Form sections are white cards. Emoji were removed from button labels (text unchanged otherwise).
 - **Topographic lines:** one faint top-right corner per screen: the customer list header, the customer file, and every dark pop-up header (`.xe-head::before`, Invoices, Hours, documents). Never more than that one corner. The Job Board keeps its own contour card. **Sandia ridge:** only on the Job Board
   greeting card. Do not add either anywhere else (he finds more too busy). Buttons stay flat copper, no metal sheen.
@@ -515,6 +515,27 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
   example.com). He has real customers; a public slip is a real privacy problem.
 - **Backups are not password-locked, by his choice** (Nov 16 2026: a password would slow him down). Don't add one without asking.
 - Supabase tables use row-level security (owner = auth.uid()); the key in the code is the publishable one. Keep it that way.
+
+## Job steps (Dec 23 2026) — his ask: "a better flow of where things are and what steps they are listed in"
+
+- **Customer file** = the stage card (`#pipeline`: stage name, bar, one plain sentence saying what's next, one copper button that goes
+  there), then drawers (`.st[data-step]`) in job order: Follow-up · **1 Customer & roof** · **2 Quote & proposal** (scope, pricing,
+  proposal, additional quotes) · **3 Deposit & install date** · **4 On the job** (job costing, change orders, other paperwork) ·
+  **5 Receipt & close out** (receipt, maintenance) · Relationship & referrals · Activity log. Each header shows what's inside
+  (`renderSteps`). One open at a time; the current stage's step opens by itself (`STAGE_STEP`), a sync reload keeps his place (`stepFor`).
+- `nextStep(c)` is the single source for "what's next" on the file and the customer list. New section → put it inside a step, never loose.
+  To jump to a section call `goSection('<id>')` (sections are hidden while their step is closed, so `scrollIntoView` alone does nothing).
+- Stored stage names are unchanged. The stage button says the action (MARK INSPECTED, START THE JOB, CLOSE THE JOB…, `STAGE_VERB`).
+- **Customer list:** due follow-ups first, then a group per stage in job order; Closed and Declined are drawers. Search or a chip = one plain list.
+- **Leaving keeps edits** (`keepEdits`): back, opening another customer, or switching apps saves what was typed. Before, it was lost, and
+  the leftover `formDirty` held up sync and booking requests. Buttons that change the form without typing must set `formDirty`.
+- **Declined → reopen** (`stageBefore`) returns to the stage it was declined from (activity log, else Proposed), never Closed: Closed
+  would date it `closedAt` and set up a check-in call and the six-month email.
+- **Scans:** ADD SCANS on the customers screen (`#scan-sheet`) → pick the customer → Google or the file picker opens in that same tap.
+  Several receipts at once are checked one after another (`scanQ`, SAVE, NEXT / SKIP). **Other paperwork** goes to the customer's Drive
+  folder › Paperwork (`uploadScan` with `d.paper`, tag `cp:<id>`); the CRM keeps only an activity log line. OPEN GENIUS SCAN uses
+  `geniusscan://` (phones only). A web app can't be in the iPhone share sheet, so scans come in through Files / Google Drive.
+- Pages load `arcmail.js?v=<date>`; bump it when arcmail.js changes. Test: `python3 tests/job-steps.test.py`.
 
 ## Testing before every push
 

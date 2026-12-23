@@ -25,7 +25,7 @@ try:
         pg.goto("http://localhost:8766/index.html?open=c_test"); pg.wait_for_timeout(1200)
 
         # 1) Proposal preview asks "Any promises made?" once
-        pg.click("#btn-generate"); pg.wait_for_timeout(300)
+        pg.evaluate("goSection('section-proposal')"); pg.click("#btn-generate"); pg.wait_for_timeout(300)
         assert pg.locator("#pm-sheet.active").count() == 1, "promises prompt should open"
         pg.fill("#pm-text", "Crew parks on the street\nProtect the rose bed")
         pg.screenshot(path="/tmp/dep-0-promises.png")
@@ -35,12 +35,12 @@ try:
         assert doc.locator(".paybox").count() == 0, "no pay QR on a proposal"
         pg.click("#pv-close"); pg.wait_for_timeout(300)
         assert pg.input_value("#f-promises").startswith("Crew parks")
-        pg.click("#btn-generate"); pg.wait_for_timeout(600)
+        pg.evaluate("goSection('section-proposal')"); pg.click("#btn-generate"); pg.wait_for_timeout(600)
         assert pg.locator("#pm-sheet.active").count() == 0, "asked only once per visit"
         pg.click("#pv-close"); pg.wait_for_timeout(300)
 
         # 2) Payment invoice: slider, then a typed amount
-        pg.click("#btn-new-dep"); pg.wait_for_timeout(400)
+        pg.evaluate("goSection('section-deposit')"); pg.click("#btn-new-dep"); pg.wait_for_timeout(400)
         assert pg.locator("#dp-sheet.active").count() == 1
         total = pg.evaluate("priceOf(getCurrent(), mainRate(getCurrent())).total")
         assert abs(float(pg.input_value("#dp-amount")) - round(total * 0.5, 2)) < 0.01, "defaults to 50%"
@@ -100,7 +100,7 @@ try:
 
         # 5) Bounced check: no longer counts
         pg.goto("http://localhost:8766/index.html?open=c_test"); pg.wait_for_timeout(1000)
-        pg.locator("[data-dep]").first.click(); pg.wait_for_timeout(300)
+        pg.evaluate("goSection('section-deposit')"); pg.locator("[data-dep]").first.click(); pg.wait_for_timeout(300)
         pg.locator(".dp-pst").first.select_option("bounced"); pg.wait_for_timeout(300)
         assert pg.inner_text("#dp-pdf") == "PREVIEW INVOICE"
         pg.click("#dp-close"); pg.wait_for_timeout(200)

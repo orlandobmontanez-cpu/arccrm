@@ -581,6 +581,9 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
 
 - `forms/insurance-repair-agreement.pdf` is the blank insurance repair agreement, served publicly at
   https://orlandobmontanez-cpu.github.io/arccrm/forms/insurance-repair-agreement.pdf so DocuSign can pull it (remoteUrl).
+- Both files are built by `tools/make-insurance-agreement.py` (Dec 24 2026: matched to the documents, white page + black header). It takes the
+  letterhead and colors from `index.html` and measures the tab positions off the page, so rerun it after a letterhead change and never edit
+  the PDF or the positions by hand. The clauses are legal text: never reword them unless Orlando asks.
 - `forms/insurance-repair-agreement.docusign.json` holds the tab layout (points, top-left origin). Always give text tabs
   an explicit `width`/`height` from that file; without them DocuSign shrinks them to a tiny square over the label.
 - Send: Gerald-style envelope = customer signer (routing 1: text tabs on page 1, signHere + dateSigned on the Homeowner

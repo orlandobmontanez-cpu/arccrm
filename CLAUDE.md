@@ -381,7 +381,12 @@ documents and PDFs are untouched) and one `PREMIUM LAYER` `<script>` at the end 
 - Customer file: name in Anton caps, `#pipeline` moved **inside `#form-area`** so it scrolls with the form (the name + SAVE stay
   pinned). Pipeline is a six-part bar (`.pip-seg`); Declined is shown as a state, not a step. See "Job steps" below for the rest.
   Form sections are white cards. Emoji were removed from button labels (text unchanged otherwise).
-- **Topographic lines:** one faint top-right corner per screen: the customer list header, the customer file, and every dark pop-up header (`.xe-head::before`, Invoices, Hours, documents). Never more than that one corner. The Job Board keeps its own contour card. **Sandia ridge:** only on the Job Board
+- **Topographic lines (Dec 24 2026):** contour lines of the real Sandia Crest, simplified (`.arc-topo`, same drawing as the website header).
+  Tone on tone: polished stone with a rose gold reflection on stone, polished black on dark headers and the Job Board card. The third
+  brand finish, rose gold, is the website header. One top-right corner per screen: the customer list header, the customer file, every
+  dark pop-up header, the Job Board card. Never more than that one corner, and keep it a quiet accent (no sparkles).
+  The light moves with tilt or scroll from a small script at the end of index.html and board.html (stores nothing, idle at rest, off
+  under Reduce Motion; on iPhone tap an empty spot on the right of a header to allow tilt). **Sandia ridge:** only on the Job Board
   greeting card. Do not add either anywhere else (he finds more too busy). Buttons stay flat copper, no metal sheen.
 - **Motion** (flowing water: quick start, soft settle, `cubic-bezier(.22,1,.36,1)`, about half a second):
   phone only, the customer file glides in from the right over the list (`#main` is always `display:flex` now and slides with

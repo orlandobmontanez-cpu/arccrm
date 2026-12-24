@@ -123,10 +123,11 @@ Owner and only user: **Orlando Montanez**. He runs it from **Safari on his iPhon
   No client secret or refresh token anywhere. If `CLIENT_ID` is empty, `ARCMail.enabled` is false and the Mail-app flow runs.
 - Message = RFC 822 multipart/mixed built by hand (base64 body + PDF, RFC 2047 folded subject) → `users/me/messages/send` `{ raw }`.
   The body is multipart/alternative: the plain text plus a branded HTML copy (`htmlBody`, Nov 18 2026 — he found the old one
-  "very on your face"): stone page, small shield + AGENCY / ROOFING CO. header, off-white card, calm 15.5px type, the tagline in
+  "very on your face"; Dec 24 2026: matched to the documents): stone page, white card under the black letterhead
+  (`email/agency-header.png`, drawn from the documents' own logo + Sandias by `tools/make-email-header.py`), calm 16px type, the tagline in
   Lora italic, the sign-off under a hairline with the phone as a tap-to-call link. If the message contains the `signUrl`, that line
   becomes a quiet rose-gold **REVIEW & SIGN ONLINE** button (`email/sign-button.gif`, built by `tools/make-sign-button.py`; a glint crosses it right to left every ~3 s, alt text on a rose-gold pill if images are off) with "Or open it in your browser" under it (no raw link shown). Same words as
-  the plain text; never add or change wording here.
+  the plain text; never add or change wording here. One exception: the Good Neighbors link shows as a **SEE HOW IT WORKS** button.
 - "Use the Mail app instead" in the sheet runs the older flow below. Sends are logged in the customer's activity log
   (the receipt page writes the log entry straight into `arc_v3`).
 - **One inbox only:** everything goes to and from orlando.montanez@agencyroofingco.com (Orlando's choice, Nov 2026). Never route
@@ -484,8 +485,8 @@ private, discretionary call recorded in the CRM (Referral Thank-Yous), never pub
   (thanks, one question, the promise line, a dark Good Neighbors card with the handwritten-thank-you line and one **SEE HOW IT WORKS** button).
   The full program (tiers, steps, fine print, call/email buttons) lives on `good-neighbors.html`, a standalone public page
   (noindex, no CRM scripts, no localStorage). Keep the email under ~230 words.
-- Header = `email/agency-lockup.png` (master SVG lockup rendered on stone, shield set a bit closer to AGENCY) + ink band with the
-  tagline in Lora italic. Email clients can't show SVG, so keep the PNG. Brand: Stone #EAE4DA, Ink #1C1A18, Copper #974930,
+- Header = `email/agency-header.png` (the documents' black letterhead, Dec 24 2026); tagline in Lora italic under the card.
+  `email/agency-lockup.png` stays: already-sent emails and the booking alert to Orlando still load it. Email clients can't show SVG, so keep the PNG. Brand: Stone #EAE4DA, Ink #1C1A18, Copper #974930,
   Mid #C97E78, Highlight #F0C8C2.
 - CRM: **Six-month thank-you email** checkbox in the Relationship section (on by default). Off = `noThanksMail: true` (in `normalize`,
   `extOf`/`applyExt`, so it lives in `arc_ext` and syncs). He unticks it when a customer replies "no thanks". The line under it shows

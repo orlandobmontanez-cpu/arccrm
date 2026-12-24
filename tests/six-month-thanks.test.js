@@ -29,7 +29,7 @@ assert.strictEqual(m.subject, 'Pat, thank you for trusting us');
 assert.match(m.text, /finished your roof at 123 Sample St NW\. Thank you/);
 assert.match(m.text, /See how it works: https:\/\/orlandobmontanez-cpu\.github\.io\/arccrm\/good-neighbors\.html/);
 assert.match(m.html, /SEE HOW IT WORKS/);
-assert.match(m.html, /email\/agency-lockup\.png/);
+assert.match(m.html, /email\/agency-header\.png/);
 assert.ok(m.text.split(/\s+/).length < 230, 'email got long again: ' + m.text.split(/\s+/).length + ' words');
 // Good Neighbors: a handwritten thank-you, never money or reward amounts (Dec 2026)
 assert.match(m.text, /handwritten thank-you from me, whether or not they hire us/);

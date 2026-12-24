@@ -153,18 +153,16 @@ function html_(v) {
     '<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
     '<title>Thank you from Agency Roofing Co.</title>' +
     '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet">' +
-    '<style>@media (max-width:620px){.px{padding-left:22px !important;padding-right:22px !important}.h1{font-size:30px !important;line-height:36px !important}.gn{padding:26px 20px !important}}</style></head>' +
+    '<style>@media (max-width:620px){.px{padding-left:22px !important;padding-right:22px !important}.h1{font-size:30px !important;line-height:36px !important}.gn{padding:26px 18px !important}.gh{font-size:21px !important}}</style></head>' +
     '<body style="margin:0;padding:0;background:' + STONE + '">' +
     '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:' + STONE + '">Six months since we finished your roof. Thank you for trusting us with your home.</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + STONE + '"><tr><td align="center" style="padding:0 0 30px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + STONE + '"><tr><td align="center" style="padding:20px 12px 30px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">' +
-    // Logo: the approved lockup (shield, AGENCY, ROOFING CO.) as a PNG on stone (email/agency-lockup.png)
-    '<tr><td align="center" style="padding:34px 24px 26px"><img src="' + SITE + 'email/agency-lockup.png" width="230" alt="AGENCY ROOFING CO." ' +
-      'style="display:block;border:0;width:230px;max-width:70%;height:auto;font-family:' + ANTON + ';font-size:28px;letter-spacing:2px;color:' + INK + '"></td></tr>' +
-    // Tagline band
-    '<tr><td align="center" style="background:' + INK + ';border-bottom:3px solid ' + COPPER + ';padding:14px 20px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:20px;color:' + HI + '">Built with agency. Driven by obligation.</td></tr>' +
+    // Black letterhead, same as the documents (email/agency-header.png). Images off: AGENCY ROOFING CO. in stone on the black band.
+    '<tr><td style="background:' + INK + ';border-radius:6px 6px 0 0"><img src="' + SITE + 'email/agency-header.png" width="600" alt="AGENCY ROOFING CO." ' +
+      'style="display:block;border:0;width:100%;height:auto;border-radius:6px 6px 0 0;font-family:' + ANTON + ';font-size:24px;line-height:80px;letter-spacing:1px;color:' + STONE + ';text-align:center"></td></tr>' +
     // Letter
-    '<tr><td style="background:#FDFCFA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+    '<tr><td style="background:#FDFCFA;border:1px solid #E3DCD1;border-top:0;border-radius:0 0 6px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
       '<tr><td class="px" style="padding-top:36px;' + px + '"><div class="h1" style="font-family:' + SERIF + ';font-style:italic;font-size:34px;line-height:40px;color:' + INK + '">' + esc_(v.hello) + '</div></td></tr>' +
       '<tr><td class="px" style="padding-top:16px;' + px + ';font-family:' + SANS + ';font-size:16px;line-height:26px;color:' + INK + '">' +
         '<p style="margin:0 0 16px;font-family:' + SERIF + ';font-style:italic;font-size:17px;color:' + COPPER + '">' + esc_(v.seasonal) + '</p>' +
@@ -174,10 +172,10 @@ function html_(v) {
         '<td width="3" style="background:' + MID + ';font-size:0;line-height:0">&nbsp;</td>' +
         '<td style="padding:4px 0 4px 18px;font-family:' + SERIF + ';font-style:italic;font-size:18px;line-height:28px;color:' + COPPER + '">' + esc_(v.promise) + '</td></tr></table></td></tr>' +
       // Good Neighbors card (ink, rose gold)
-      '<tr><td class="px" style="' + px + ';padding-bottom:32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + INK + ';border-radius:14px">' +
+      '<tr><td class="px" style="' + px + ';padding-bottom:32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + INK + ';border-radius:6px">' +
         '<tr><td class="gn" style="padding:30px 28px">' +
           '<div style="font-family:' + BEBAS + ';font-size:13px;line-height:18px;letter-spacing:3px;color:' + MID + '">GOOD NEIGHBORS</div>' +
-          '<div style="font-family:' + SERIF + ';font-style:italic;font-size:23px;line-height:30px;color:' + STONE + ';padding-top:8px">Good neighbors. Good roofs.</div>' +
+          '<div class="gh" style="font-family:' + SERIF + ';font-style:italic;font-size:23px;line-height:30px;color:' + STONE + ';padding-top:8px">Good neighbors. Good roofs.</div>' +
           '<div style="font-family:' + SANS + ';font-size:15px;line-height:24px;color:' + STONE + ';padding-top:12px">' + esc_(v.ask) + '</div>' +
           '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;border-top:1px solid #3A3532"><tr>' +
             '<td style="padding-top:18px;font-family:' + SERIF + ';font-style:italic;font-size:17px;line-height:26px;color:' + HI + '">' + esc_(v.thanks) + '</td></tr></table>' +
@@ -196,7 +194,8 @@ function html_(v) {
           '<a href="https://agencyroofingco.com" style="color:' + COPPER + ';text-decoration:none">agencyroofingco.com</a></td></tr></table></td></tr>' +
     '</table></td></tr>' +
     // Footer
-    '<tr><td align="center" style="border-top:3px solid ' + COPPER + ';padding:22px 18px 0">' +
+    '<tr><td align="center" style="padding:20px 18px 0">' +
+      '<div style="font-family:' + SERIF + ';font-style:italic;font-size:16px;line-height:24px;color:' + COPPER + ';padding-bottom:8px">Built with agency. Driven by obligation.</div>' +
       '<div style="font-family:' + SANS + ';font-size:11px;line-height:17px;letter-spacing:1px;color:' + MUTED + '">Agency Roofing Co. LLC &middot; Albuquerque, New Mexico &middot; Flat Roof Specialists</div>' +
       '<div style="font-family:' + SANS + ';font-size:11px;line-height:17px;color:' + MUTED + ';padding-top:8px">' + esc_(v.optout) + '</div></td></tr>' +
     '</table></td></tr></table></body></html>';

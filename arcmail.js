@@ -110,7 +110,7 @@
     });
   }
   // HTML version of the message, in the Agency look: same words as the plain text (Orlando's wording, unchanged),
-  // set on a stone page in a quiet card. The sign-online link becomes a small ink REVIEW & SIGN ONLINE button with a
+  // a white card under the black letterhead the documents carry. The sign-online link becomes a rose-gold REVIEW & SIGN ONLINE button with a
   // short "open it in your browser" text link under it (no long raw link). The tagline and the sign-off get their own styling.
   var ARC_SITE = 'https://orlandobmontanez-cpu.github.io/arccrm/';
   function htmlBody(text, signUrl) {
@@ -118,7 +118,8 @@
     var A = 'color:#974930;text-decoration:none;border-bottom:1px solid rgba(151,73,48,.35)';
     function link(x) {
       return e(x).replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" style="' + A + '">' + u + '</a>'; })
-        .replace(/\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}/g, function (ph) { return '<a href="tel:' + ph.replace(/\D/g, '') + '" style="' + A + '">' + ph + '</a>'; });
+        .replace(/\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}/g, function (ph) { return '<a href="tel:' + ph.replace(/\D/g, '') + '" style="' + A + '">' + ph + '</a>'; })
+        .replace(/\b(ARC|INV)-\d[\w-]*/g, '<span style="white-space:nowrap">$&</span>');   // a document number never splits over two lines
     }
     var SANS = "-apple-system,BlinkMacSystemFont,'Helvetica Neue',Inter,Helvetica,Arial,sans-serif";
     var SERIF = "Lora,Georgia,'Times New Roman',serif";
@@ -132,6 +133,11 @@
       '</tr></table><p style="margin:0 0 22px;font-family:' + SANS + ';font-size:12.5px;line-height:1.5;color:#8A847C">Or <a href="' + url +
       '" style="color:#8A847C;text-decoration:underline">open it in your browser</a>.</p>';
     var TAG = 'built with agency. driven by obligation.';
+    // The Good Neighbors link on a receipt shows as a small button with the six-month email's words, not a long web address
+    var GN = ARC_SITE + 'good-neighbors.html';
+    var gnButton = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 24px"><tr>' +
+      '<td align="center" style="border:1px solid #C97E78;border-radius:999px"><a href="' + GN + '" style="display:inline-block;padding:11px 22px;font-family:' + SANS +
+      ';font-size:12.5px;line-height:18px;font-weight:600;letter-spacing:2px;color:#974930;text-decoration:none">SEE HOW IT WORKS</a></td></tr></table>';
     var paras = String(text).replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
     var last = paras.length - 1;
     var html = paras.map(function (p, idx) {
@@ -140,8 +146,10 @@
         var rest = lines.filter(function (l) { return l.trim() !== signUrl; });
         return (rest.length ? '<p style="margin:0 0 4px">' + rest.map(link).join('<br>') + '</p>' : '') + button;
       }
+      if (lines.length > 1 && lines[lines.length - 1].trim() === GN)
+        return '<p style="margin:0 0 12px">' + lines.slice(0, -1).map(link).join('<br>') + '</p>' + gnButton;
       if (p.trim().toLowerCase() === TAG)
-        return '<p style="margin:26px 0 22px;font-family:' + SERIF + ';font-style:italic;font-size:15px;line-height:1.5;color:#5E5852">' + e(p.trim()) + '</p>';
+        return '<p style="margin:26px 0 22px;font-family:' + SERIF + ';font-style:italic;font-size:17px;line-height:1.5;color:#974930">' + e(p.trim()) + '</p>';
       if (idx === last && lines.length > 1 && lines.length <= 5) {
         return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-top:1px solid #E3DCD1;margin-top:6px"><tr><td style="padding-top:16px">' +
           '<div style="font-family:' + SANS + ';font-size:15px;font-weight:600;color:#1C1A18;line-height:1.4">' + link(lines[0]) + '</div>' +
@@ -154,16 +162,14 @@
       '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">' +
       '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Lora:ital@1&display=swap" rel="stylesheet"></head>' +
       '<body style="margin:0;padding:0;background:#EAE4DA">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAE4DA"><tr><td align="center" style="padding:28px 14px 30px">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">' +
-        '<tr><td style="padding:0 6px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
-          '<td style="vertical-align:middle;padding-right:12px"><img src="' + ARC_SITE + 'apple-touch-icon.png" width="44" height="44" alt="" style="display:block;border:0;width:44px;height:44px"></td>' +
-          '<td style="vertical-align:middle"><div style="font-family:Anton,\'Arial Narrow\',\'Helvetica Neue\',Arial,sans-serif;font-size:24px;line-height:1;letter-spacing:1px;color:#1C1A18;font-weight:700">AGENCY</div>' +
-          '<div style="font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:9.5px;line-height:1;letter-spacing:4px;color:#974930;margin-top:5px;font-weight:400">ROOFING CO.</div></td>' +
-        '</tr></table></td></tr>' +
-        '<tr><td style="background:#FDFCFA;border-radius:16px;border:1px solid #E3DCD1;padding:30px 26px 26px;font-family:' + SANS + ';font-size:15.5px;line-height:1.65;color:#2B2826">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAE4DA"><tr><td align="center" style="padding:20px 12px 30px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">' +
+        // Black letterhead, same as the documents (email/agency-header.png, tools/make-email-header.py). Images off: AGENCY ROOFING CO. in stone on the black band.
+        '<tr><td style="background:#1C1A18;border-radius:6px 6px 0 0"><img src="' + ARC_SITE + 'email/agency-header.png" width="600" alt="AGENCY ROOFING CO." ' +
+          'style="display:block;border:0;width:100%;height:auto;border-radius:6px 6px 0 0;font-family:Anton,Impact,\'Arial Narrow\',Arial,sans-serif;font-size:24px;line-height:80px;letter-spacing:1px;color:#EAE4DA;text-align:center"></td></tr>' +
+        '<tr><td style="background:#FDFCFA;border-radius:0 0 6px 6px;border:1px solid #E3DCD1;border-top:0;padding:32px 28px 28px;font-family:' + SANS + ';font-size:16px;line-height:1.65;color:#1C1A18">' +
           html + '</td></tr>' +
-        '<tr><td align="center" style="padding:18px 10px 0;font-family:' + SANS + ';font-size:11px;letter-spacing:1.5px;color:#8A847C">AGENCY ROOFING CO. LLC &middot; ALBUQUERQUE, NM</td></tr>' +
+        '<tr><td align="center" style="padding:18px 10px 0;font-family:' + SANS + ';font-size:11px;letter-spacing:1.5px;color:#5E5852">AGENCY ROOFING CO. LLC &middot; ALBUQUERQUE, NM</td></tr>' +
       '</table></td></tr></table></body></html>';
   }
   // m.file is optional: a text-only message (Job Board quote follow-ups, textOnly) has no attachment part.

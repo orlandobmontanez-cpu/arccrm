@@ -224,8 +224,13 @@ Orlando consults by the hour for some clients (invoiced weekly). Lives inside th
 ## Documents (proposal, quote, change order, receipt)
 
 - Proposal, quote and change order share one style: `ARC_DOC_CSS` + `ARC_DOC_HEAD` + `docShell()` in `index.html`. Change it there, not per document.
-  Layout is locked: stone page edge to edge, 1.2pt Ink rule 0.25in in + 0.6pt #C97E78 rule inside it, content 0.6in in,
-  signatures + footer pinned to the bottom, poppy bottom-right above the footer rule.
+  Layout (Orlando's pick, Dec 24 2026: "that black header is more confident"): white page, 1.2pt Ink rule 0.25in in + 0.6pt #C97E78 rule
+  inside it, Ink letterhead band with the calm Sandias in rose gold (`ARC_DOC_TOPO`, page 1 only), info strip and price card in #F4F0E8,
+  total in an Ink bar, content 0.6in in, signatures + footer pinned to the bottom, poppy bottom-right above the footer rule.
+  Only two black areas per page: the letterhead and the total. `receipt.html` carries the same look in its own CSS; keep the two in step.
+  html2canvas draws SVG masks wrong, offsets a positioned `<svg>` root, and freezes `::before` at the phone's size: position a wrapper
+  `div`, fade with stop-opacity, and check the saved PDF, not only the preview.
+- Type size: `ARC_DOC_PAGINATE` starts at `html.roomy` (larger), then standard, then the steps below. Adding height to `tight` can push signed jobs to page 2.
 - Every document must print on **one US Letter page**. Check with a print render after any change. If content truly overflows,
   `ARC_DOC_PAGINATE` first tries About This Repair in the scope column, then `html.tight` (slightly smaller spacing), then moves whole blocks/bullets to page 2 (never splits a line item, the pricing card or signatures).
 - Documents open in the inline preview (`openPreview`), which builds the PDF in the background so **Email** and **Save PDF** work in one tap.

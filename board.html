@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#EAE4DA">
+<meta name="theme-color" content="#141211">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
@@ -272,6 +272,65 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
       ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     }
+  }
+  /* ══ MIDNIGHT LOOK (Dec 26 2026) ═══════════════════════════════════════
+     Orlando loved the Sandias wallpaper and found the CRM too copper. Same brand colors, turned around: warm black ground,
+     light text, rose gold lines, and rose gold kept for the one thing to tap next. Colors only: no feature, wording or data
+     changes. Screen only, and customer documents live in their own frames, so nothing a customer sees changes.
+     How it works: the light and dark color names swap here; panels that were already dark get their own colors back below. */
+  @media screen {
+    :root { color-scheme: dark; --gold: linear-gradient(180deg, #F6DDD3 0%, #E9BFB1 52%, #D9A393 100%); --hair: rgba(240,200,190,.13); --on-gold: #21130F;
+      --glow-bg: radial-gradient(120% 70% at 100% 0, rgba(126,62,52,.30), transparent 62%), radial-gradient(110% 60% at 0 100%, rgba(126,62,52,.24), transparent 60%), #141211;
+      --stone: #171412; --stone-dark: #3A3330; --stone-light: #181513; --ink: #F2EAE2; --ink-soft: #D9CFC6; --ink-muted: #A99F96; --white: #211C1A;
+      --copper: #E6B5A6; --mut: #B3A99F; --stone-2: #2C2623; --won: #93CDA3; --won-bg: #21352A; --lost: #F0A196; --lost-bg: #3A211E; --mid: #C98B80;
+      --shadow: 0 14px 30px rgba(0,0,0,.28); --lift: 0 14px 30px rgba(0,0,0,.28); }
+    html, body { background: #141211; }
+    .arc-topo, .arc-topo.black { --metal: linear-gradient(108deg, #6E3022 0%, #A9604F 11%, #E9BBAE 17%, #B06A58 23%, #6B3024 36%, #96503F 45%, #FFE7DF 50%, #D79A8A 54%, #74382A 66%, #A86452 78%, #EFC5B8 83%, #8E4938 89%, #6E3022 100%); --shade: #000; --glow: #FFE9E1; --sun: rgba(240,190,175,.55); }
+    ::selection { background: rgba(230,181,166,.35); }
+    /* The light crosses the lines on its own every 18 s, like the Mac screen saver; tilt and scroll still move the glow */
+    .arc-topo i:nth-child(2) { background-size: 300% 100%; animation: arcDrift 18s linear infinite; }
+    @keyframes arcDrift { from { background-position: 150% 0; } to { background-position: 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .arc-topo i:nth-child(2) { animation: none; } }
+    /* The shield on dark uses the approved stone outline */
+    .shield-mark [stroke="#1C1A18"], .empty-shield [stroke="#1C1A18"], .shield [stroke="#1C1A18"] { stroke: #EAE4DA; }
+    .shield-mark [fill="#1C1A18"], .empty-shield [fill="#1C1A18"], .shield [fill="#1C1A18"] { fill: #EAE4DA; }
+
+    body { background: transparent; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--glow-bg); }
+    header { background: rgba(20,18,17,.86); }
+    .lockup .wm span { color: #D9A294; } .back { color: var(--ink-soft); }
+    .hero { background: radial-gradient(120% 120% at 100% 0, #4A2620 0%, rgba(42,26,22,.6) 45%, transparent 75%), #1B1614; border: 1px solid var(--hair); padding-bottom: 30px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .hero .ridge { display: none; }
+    .hero > .arc-topo { width: min(62%, 380px); height: 100%; opacity: .8; -webkit-mask: linear-gradient(to right, transparent 15%, #000 85%); mask: linear-gradient(to right, transparent 15%, #000 85%); }
+    .hero p { color: #D9CFC6; }
+    .stat, .job, .card, .kpi, .read, .blk, .empty, .btn, .seg button, .period button, .x, .fld { border-color: var(--hair); }
+    .stat { color: var(--ink); } .stat .l, .sub, .day.today { color: var(--ink-soft); }
+    .sub .n, .btn.copper, .p-over, .p-prod { background: var(--gold); color: var(--on-gold); border-color: transparent; }
+    .p-today, .p-wait { background: rgba(230,181,166,.18); color: #F0C8C2; }
+    .p-sched, .p-ask { color: #1A1614; }
+    .p-warn { background: #40341A; color: #F3D9A0; } .p-late { background: #F0A196; color: #2A100C; }
+    .kpi.main { background: linear-gradient(160deg, #3A2520, #261C19); border-color: rgba(230,181,166,.28); }
+    .kpi.main .l { color: #D9A294; } .kpi.main .v { color: #F2EAE2; } .kpi.main .s { color: #B3A99F; }
+    .btn.won { background: #2F5E40; border-color: #3D7552; color: #EFF8F1; }
+    .fld { background: #151210; }
+    .meter { background: #141110; } .meter i { background: linear-gradient(90deg, #C98B80, #F0C8BC); }
+    .sheet { background: #1B1715; border-top: 1px solid var(--hair); } .grab { background: rgba(240,200,190,.28); }
+    .scrim { background: rgba(0,0,0,.6); }
+    .row4 .btn { font-size: 11.5px; letter-spacing: .02em; }
+    #map { background: #1B1715; }
+    #map .leaflet-tile-pane { filter: grayscale(1) invert(1) sepia(.35) brightness(.8) contrast(.92); }
+    /* Email review panel (arcmail.js, shared with the board). The email itself is unchanged. */
+    body #am-sheet { background: #1B1715; color: #F2EAE2; border-top: 1px solid var(--hair); }
+    body #am-sheet .am-grab { background: rgba(240,200,190,.28); }
+    body #am-sheet .am-x, body #am-sheet .am-f { background: #151210; border-color: rgba(240,200,190,.17); color: #F2EAE2; }
+    body #am-sheet .am-f.bad { background: #3A211E; border-color: #F0A196; }
+    body #am-sheet .am-l, body #am-sheet .am-msg, body #am-sheet .am-me { color: #D9CFC6; }
+    body #am-sheet .am-msg.err { color: #F0A196; }
+    body #am-sheet .am-att { background: #211C1A !important; border-color: rgba(240,200,190,.22); color: #D9CFC6; }
+    body #am-sheet .am-att em, body #am-sheet .am-l span, body #am-sheet .am-me span, body #am-sheet .am-from, body #am-sheet .am-alt { color: #B3A99F !important; }
+    body #am-sheet .am-send { background: var(--gold); color: var(--on-gold); }
+    body #am-sheet .am-me input { accent-color: #E6B5A6; }
+    @media (prefers-reduced-motion: reduce) { .arc-sweep { animation: none !important; } }
   }
 </style>
 <script src="arcsync.js?v=20261214"></script>

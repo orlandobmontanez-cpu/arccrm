@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="ARC CRM">
-<meta name="theme-color" content="#EAE4DA">
+<meta name="theme-color" content="#141211">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap">
@@ -352,6 +352,13 @@ select.f{appearance:none; -webkit-appearance:none; cursor:pointer}
   .sheet.crowded .warranty{padding:8px 14px}
   .sheet.crowded .terms .agree{font-size:11px}
   .sheet.crowded > .band{height:91px}
+}
+
+/* Midnight look (Dec 26 2026): the toolbar only. The receipt itself is unchanged. */
+@media screen{
+  body{background:#141211}
+  .bar{background:rgba(20,18,17,.94); border-bottom-color:rgba(240,200,190,.16)}
+  .btn.primary,.btn.primary:hover{background:linear-gradient(180deg,#F6DDD3 0%,#E9BFB1 52%,#D9A393 100%); border-color:transparent; color:#21130F}
 }
 </style>
 <script src="arcsync.js?v=20261214"></script>

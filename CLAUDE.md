@@ -372,6 +372,19 @@ self-booking calendar: he calls them back to set the time.
   **thin Ink base line with Mid end ticks** (not a thick copper bar). Clear space = half the shield height. Approved grounds: Ink (primary),
   Stone, white. Never rotate it, recolor the A, or use the bead alone. Always paired with the wordmark on documents; full color; no background box behind it.
 
+## Midnight look (Dec 26 2026): the current look, colors only
+Orlando loved the Sandias wallpaper and found the CRM too copper, so the CRM turned dark: warm black ground (#141211) with a soft rose glow,
+rose gold Sandias lines, light text. It is one `MIDNIGHT LOOK` CSS block at the very end of the main `<style>` in `index.html` and `board.html`
+(plus the toolbar of `receipt.html`), all inside `@media screen`. Delete the blocks to get the stone look back. Where it disagrees with the
+older look notes below, this section wins.
+- It swaps the color variables (`--stone`, `--ink`, `--white`... trade places) and gives already dark panels (`#list-sheet`, `.xe-head`...) their
+  original values back. **New CSS must use the variables**, never a typed-in light color, or it will glare on the dark ground.
+- `--gold` (polished rose gold, dark text `--on-gold`) is for the ONE main action on a screen, the current step and things that need attention.
+  Second buttons are quiet outlines. No flat #974930 fills.
+- Light crosses the `.arc-topo` lines every 18 s by itself; tilt and scroll still move the glow. On the Mac the empty screen shows the large
+  Sandias (`.arc-sweep`). Both stop under Reduce Motion.
+- Stays light on purpose: `#sg` (customers sign on it, it keeps the original colors) and every customer document and email.
+
 ## Premium look + motion layer (Nov 13 2026) — restyle only, no feature or data changes
 
 Orlando approved a design canvas and a motion demo, then asked for them built. The whole thing is a **layer on top**:

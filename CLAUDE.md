@@ -215,6 +215,11 @@ Orlando consults by the hour for some clients (invoiced weekly). Lives inside th
 - **BUILD INVOICE** (two taps) moves every finished entry onto a new Draft invoice (`inv.time`), one line
   "<hrLabel>, <date range> (<hours> hours)" with qty 1 and rate = the total, tax from `co.hrTax`. The tracker is then fresh.
   **The reset is tied to building the invoice, not to the calendar**, so late sends and forgotten entries never split or double-bill.
+- **Hours stay editable while the invoice is a Draft with no payments** (Dec 30 2026, his ask; `invHoursOpen`, `ih*` functions): inside the
+  draft, tap an entry to change it or take it off (back to the tracker), **+ ADD HOURS**, or under NOT ON THIS INVOICE YET add a finished
+  tracker entry (+ ADD) or COMBINE another hours-only draft for the same company (two taps; that draft is deleted, its number stays used).
+  `invSetHours` re-prices the hours line at the rate the draft was built at and updates its hours/date range; number, invoice date and due
+  date never move. Sent invoices stay locked. No new fields. Test: `python3 tests/draft-hours.test.py`.
 - Deleting that draft puts its hours back on the tracker (never lost). The company form never overwrites `co.time`.
 - The invoice document for a time invoice shows Description + Amount only (no Qty/Rate columns) and an **Hours Log** table
   (`hoursLog`). Still one Letter page.

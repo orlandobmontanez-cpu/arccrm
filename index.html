@@ -5646,7 +5646,7 @@ function renderExpenseForm(busyMsg) {
   exCheck();
 }
 function itemRow(i, n, dis) {
-  return '<div class="ex-item" data-i="' + n + '"><input class="d" type="text" value="' + esc(i.d) + '" placeholder="What was bought" aria-label="Item description"' + (dis || '') + '>' +
+  return '<div class="ex-item" data-i="' + n + '"><input class="d" type="text" autocapitalize="sentences" value="' + esc(i.d) + '" placeholder="What was bought" aria-label="Item description"' + (dis || '') + '>' +
     '<span class="ql">QTY</span><input class="n q" type="text" inputmode="decimal" value="' + esc(i.q) + '" aria-label="Quantity"' + (dis || '') + '>' +
     '<span class="pl">AMOUNT $</span><input class="n p" type="text" inputmode="decimal" value="' + (i.p ? i.p.toFixed(2) : '') + '" placeholder="0.00" aria-label="Amount"' + (dis || '') + '>' +
     '<button type="button" class="rm" aria-label="Remove item"' + (dis || '') + '>×</button></div>';
@@ -6242,7 +6242,7 @@ function timeHtml(co) {
       '<div class="tm-2">' + tf('tm-a', 'START', d.a, 'now-a') + tf('tm-b', 'FINISH', d.b, 'now-b') + '</div>' +
       '<div class="tm-live" id="tm-live"></div>' +
       '<div class="ex-f"><label for="tm-who">CUSTOMERS · PASTE THE TEXT OR TYPE</label>' +
-        '<textarea id="tm-who" class="tm-paste" rows="4" autocapitalize="words" autocorrect="on" spellcheck="true" placeholder="Paste the list they texted you, or type who you saw. One home per line.">' + esc(d.who) + '</textarea>' +
+        '<textarea id="tm-who" class="tm-paste" rows="4" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="Paste the list they texted you, or type who you saw. One home per line.">' + esc(d.who) + '</textarea>' +
         '<div class="tm-pv" id="tm-pv"></div>' +
         '<div class="tm-qk"><button type="button" class="tm-now" data-b="who-training">TRAINING</button><button type="button" class="tm-now" data-b="who-clear">CLEAR</button></div></div>' +
       bf('tm-note', 'REASON / NOTE (OPTIONAL, PRINTS ON THE HOURS LOG)', d.note, 'type="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="Site visits, ride-along, crew training"') +
@@ -6352,7 +6352,7 @@ function openInvoice(id) {
   renderBilling();
 }
 function billItemRow(i, n) {
-  return '<div class="ex-item bi-item" data-i="' + n + '"><input class="d" type="text" value="' + esc(i.d) + '" placeholder="Service: e.g. TPO install, 24 squares" aria-label="Description">' +
+  return '<div class="ex-item bi-item" data-i="' + n + '"><input class="d" type="text" autocapitalize="sentences" value="' + esc(i.d) + '" placeholder="Service: e.g. TPO install, 24 squares" aria-label="Description">' +
     '<span class="ql">QTY</span><input class="n q" type="text" inputmode="decimal" value="' + esc(i.q) + '" aria-label="Quantity">' +
     '<span class="pl">RATE $</span><input class="n p" type="text" inputmode="decimal" value="' + (i.rate ? i.rate.toFixed(2) : '') + '" placeholder="0.00" aria-label="Rate">' +
     '<button type="button" class="rm" aria-label="Remove line">×</button><span class="bi-amt"></span></div>';

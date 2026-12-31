@@ -351,6 +351,8 @@ self-booking calendar: he calls them back to set the time.
 
 - Use `addEventListener`, not new inline `onclick` handlers.
 - Do not depend on `window.open` — documents open in the inline preview (`openPreview`).
+- Anything he describes work in uses `autocapitalize="sentences"`, never `"words"` (Dec 30 2026: he doesn't want "And" or "Soffit" mid-sentence).
+  `"words"` is only for fields that hold just a person's name.
 - Use `100dvh` for full-height screens; `env(safe-area-inset-*)` on fixed bars.
 - No `alert` / `confirm` / `prompt`; use in-page modals or two-tap confirm buttons.
 

@@ -814,6 +814,14 @@
   #hs-new[hidden] { display: none; }
   .tm-line { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(28,26,24,0.08); color: var(--ink-soft); }
   .tm-line b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .ih-row { width: 100%; min-height: 48px; align-items: center; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--stone-dark); font: inherit; font-size: 13px; cursor: pointer; }
+  .ih-row i { font-style: normal; font-weight: 500; font-size: 10px; letter-spacing: 0.1em; color: var(--copper); margin-left: 8px; }
+  .ih-form { border: 1px solid var(--copper); border-radius: 14px; padding: 14px 12px; margin: 10px 0; }
+  .ih-add { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 8px; padding: 8px 14px; text-align: left; cursor: pointer;
+    background: transparent; border: 1px solid var(--stone-dark); border-radius: 12px; font: inherit; font-size: 14px; color: var(--ink); }
+  .ih-add small { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .ih-add b { flex: none; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; color: var(--copper); }
+  .ih-add.armed { border-color: var(--copper); }
   #inv-sheet input.bad { border-color: var(--danger); }
   .b-void.b-restore.armed { background: var(--copper); color: var(--white); }
   #inv-foot:empty { display: none; }
@@ -5999,6 +6007,7 @@ function openInvoices() {
   renderBilling();
 }
 function closeInvoices() {
+  if (bv.view === 'inv' && ihBusy()) return;
   if (bv.view === 'inv') commitInvoice();                       // drafts keep whatever was typed, company or not
   else if (bv.view === 'co' && document.getElementById('co-name') && document.getElementById('co-name').value.trim()) { if (!saveCompany()) return; }
   document.getElementById('inv-sheet').classList.remove('active');
@@ -6324,11 +6333,113 @@ function timeBuild() {
   openInvoice(v.id);
   showToast(v.num + ' BUILT · TRACKER IS FRESH');
 }
+// ── Hours on a draft invoice: add, change or take off entries until it is sent ──
+function invHoursOpen(v) { return v.status === 'Draft' && !v.payments.length && v.time.length > 0; }
+// Other unsent drafts for the same company that hold nothing but tracked hours
+function hourDrafts(v) {
+  return invList().filter(function (x) { return x.id !== v.id && x.coId === v.coId && invHoursOpen(x) && x.items.length <= 1 && !x.note; }).sort(function (a, b) { return a.seq - b.seq; });
+}
+function hoursLine(label, list) { return label + ', ' + timeRange(list) + ' (' + hrsTxt(timeSum(list).min) + ' hours)'; }
+// Puts a new set of hours on the draft and re-prices its hours line. Wording or extra lines he typed are kept.
+// Returns false when it can't tell which line holds the hours (the amounts are then left alone).
+function invSetHours(v, list) {
+  var co = billing.co[v.coId], label = (co && co.hrLabel) || 'Consulting services';
+  var was = timeSort(v.time), oldMin = timeSum(was).min, now = timeSort(normTime(list)), min = timeSum(now).min, re = /\([\d.]+ hours\)/;
+  v.time = now;
+  if (v.job.slice(-(timeRange(was).length + 3)) === ' · ' + timeRange(was)) v.job = v.job.slice(0, -timeRange(was).length) + timeRange(now);
+  var hits = v.items.filter(function (i) { return re.test(i.d); }), it = hits.length === 1 ? hits[0] : v.items.length === 1 ? v.items[0] : null;
+  if (!it) return false;
+  var amt = cents(it.q * it.rate), rate = co && co.rate > 0 ? co.rate : 0;
+  // the draft keeps the rate it was built at, even if the company's rate changed since
+  if (oldMin > 0 && amt > 0 && (!rate || timeAmt(oldMin, rate) !== amt)) rate = amt / (oldMin / 60);
+  if (!(rate > 0)) return false;
+  if (it.d === hoursLine(label, was)) it.d = hoursLine(label, now);
+  else it.d = it.d.replace(timeRange(was), timeRange(now)).replace(re, '(' + hrsTxt(min) + ' hours)');
+  it.q = 1; it.rate = timeAmt(min, rate);
+  return true;
+}
+function invHoursDone(v, list, msg) {
+  var ok = invSetHours(v, list);
+  invLog(v, msg + ' · now ' + hrsTxt(timeSum(v.time).min) + ' hours, ' + fmt(invCalc(v).total));
+  bv.hEdit = null; bv.hDraft = null;
+  if (!commitInvoice(true)) return;
+  v = bv.draft; hoursRender(); showToast(ok ? v.num + ' · ' + hrsTxt(timeSum(v.time).min) + ' HRS · ' + fmt(invCalc(v).total) : 'HOURS CHANGED · CHECK THE AMOUNTS');
+}
+function hoursRender(id) {
+  var body = document.getElementById('inv-body'); renderBilling();
+  var el = document.getElementById(id || 'ih-box'); if (el && body) el.scrollIntoView({ block: id ? 'center' : 'start' });
+}
+function ihRead() {
+  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  return { date: /^\d{4}-\d{2}-\d{2}$/.test(g('ih-date')) ? g('ih-date') : '', a: hhmm(g('ih-a')), b: hhmm(g('ih-b')), who: g('ih-who'), note: g('ih-note') };
+}
+function ihLive() {
+  var el = document.getElementById('ih-live'); if (!el) return;
+  var m = timeMin(ihRead()); el.textContent = m > 0 ? 'This entry: ' + hrsTxt(m) + ' hours' : '';
+}
+function ihSave() {
+  invRead(); var v = bv.draft, d = ihRead(), bad = !d.date ? 'ih-date' : !d.a ? 'ih-a' : !(timeMin(d) > 0) ? 'ih-b' : '';
+  if (bad) { var el = document.getElementById(bad); el.classList.add('bad'); el.focus(); showToast(bad === 'ih-date' ? 'CHOOSE A DATE' : bad === 'ih-a' ? 'ADD A START TIME' : 'ADD A FINISH TIME'); return; }
+  d.who = stopLines(d.who).join('\n');
+  var id = bv.hEdit;
+  if (id === 'new') { d.id = billId('t'); d.at = Date.now(); invHoursDone(v, v.time.concat([d]), 'Added ' + hrsTxt(timeMin(d)) + ' hours (' + dayDate(d.date) + ')'); }
+  else invHoursDone(v, v.time.map(function (t) { return t.id === id ? { id: t.id, date: d.date, a: d.a, b: d.b, who: d.who, note: d.note, at: t.at } : t; }), 'Changed hours (' + dayDate(d.date) + ')');
+}
+// Off this invoice, back on the tracker: hours are never lost
+function ihOff() {
+  invRead(); var v = bv.draft, co = billing.co[v.coId], t = v.time.find(function (x) { return x.id === bv.hEdit; });
+  if (!t || !co) return;
+  co.time = normTime(co.time.concat([t])); co.upd = Date.now();
+  invHoursDone(v, v.time.filter(function (x) { return x.id !== t.id; }), 'Moved ' + hrsTxt(timeMin(t)) + ' hours back to the tracker');
+}
+function ihPull(tid) {
+  invRead(); var v = bv.draft, co = billing.co[v.coId], t = co && co.time.find(function (x) { return x.id === tid; });
+  if (!t || !(timeMin(t) > 0)) return;
+  co.time = co.time.filter(function (x) { return x.id !== tid; }); co.upd = Date.now();
+  invHoursDone(v, v.time.concat([t]), 'Added ' + hrsTxt(timeMin(t)) + ' hours from the tracker');
+}
+function ihMerge(id) {
+  invRead(); var v = bv.draft, o = hourDrafts(v).find(function (x) { return x.id === id; });
+  if (!o) return;
+  delete billing.inv[o.id];
+  invHoursDone(v, v.time.concat(o.time), 'Added ' + hrsTxt(timeSum(o.time).min) + ' hours from ' + o.num + ' (that draft was deleted)');
+}
+// An hours form left open is never dropped quietly
+function ihBusy() {
+  if (!document.getElementById('ih-form')) return false;
+  showToast('SAVE OR CANCEL THE HOURS FIRST'); document.getElementById('ih-form').scrollIntoView({ block: 'center' }); return true;
+}
+function ihForm(v) {
+  var d = bv.hDraft || { date: localISODate(), a: '', b: '', who: '', note: '' }, isNew = bv.hEdit === 'new';
+  return '<div class="ih-form" id="ih-form"><div class="tm-set-t">' + (isNew ? 'ADD HOURS' : 'EDIT HOURS') + '</div>' + bf('ih-date', 'DATE', d.date, 'type="date"') +
+    '<div class="tm-2">' + bf('ih-a', 'START', d.a, 'type="time"') + bf('ih-b', 'FINISH', d.b, 'type="time"') + '</div><div class="tm-live" id="ih-live"></div>' +
+    '<div class="ex-f"><label for="ih-who">CUSTOMERS · PASTE THE TEXT OR TYPE</label><textarea id="ih-who" rows="3" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="One home per line">' + esc(d.who) + '</textarea></div>' +
+    bf('ih-note', 'REASON / NOTE (OPTIONAL, PRINTS ON THE HOURS LOG)', d.note, 'type="text" autocapitalize="sentences" autocorrect="on" spellcheck="true"') +
+    '<div class="bf-2"><button type="button" class="proposal-btn proposal-btn-secondary" data-b="ih-cancel">CANCEL</button><button type="button" class="proposal-btn proposal-btn-primary" data-b="ih-save">SAVE HOURS</button></div>' +
+    (!isNew && v.time.length > 1 ? '<button type="button" class="b-void" data-b="ih-off">TAKE OFF THIS INVOICE (BACK TO THE TRACKER)</button>' : '') + '</div>';
+}
 function invTimeHtml(v) {
   if (!v.time.length) return '';
-  return '<div class="tm-inv"><div class="tm-set-t">HOURS ON THIS INVOICE · ' + hrsTxt(timeSum(v.time).min) + '</div>' + timeSort(v.time).map(function (t) {
-    return '<div class="tm-line"><span>' + esc(dayDate(t.date)) + ' · ' + esc(clock12(t.a)) + ' – ' + esc(clock12(t.b)) + (t.who ? ' · ' + esc(String(t.who).split('\n').map(function (x) { return x.split(' (')[0].split(' · ')[0]; }).join(', ')) : '') + '</span><b>' + hrsTxt(timeMin(t)) + '</b></div>';
-  }).join('') + '<p class="xsec-note" style="margin:8px 0 0;">The hours log prints on the invoice.' + (v.status === 'Draft' && !v.payments.length ? ' To change hours, delete this draft: they go back to the tracker.' : '') + '</p></div>';
+  var open = invHoursOpen(v), co = billing.co[v.coId];
+  var row = function (t) {
+    var who = t.who ? ' · ' + esc(String(t.who).split('\n').map(function (x) { return x.split(' (')[0].split(' · ')[0]; }).join(', ')) : '';
+    var txt = '<span>' + esc(dayDate(t.date)) + ' · ' + esc(clock12(t.a)) + ' – ' + esc(clock12(t.b)) + who + '</span><b>' + hrsTxt(timeMin(t)) + (open ? ' <i>EDIT</i>' : '') + '</b>';
+    if (!open) return '<div class="tm-line">' + txt + '</div>';
+    return bv.hEdit === t.id ? ihForm(v) : '<button type="button" class="tm-line ih-row" data-hedit="' + esc(t.id) + '">' + txt + '</button>';
+  };
+  var h = '<div class="tm-inv" id="ih-box"><div class="tm-set-t">HOURS ON THIS INVOICE · ' + hrsTxt(timeSum(v.time).min) + '</div>' + timeSort(v.time).map(row).join('');
+  if (open) {
+    h += bv.hEdit === 'new' ? ihForm(v) : '<button type="button" class="ex-add" data-b="ih-new">+ ADD HOURS</button>';
+    var wait = co ? timeSort(co.time.filter(function (t) { return timeMin(t) > 0; })) : [], drafts = hourDrafts(v);
+    if (!bv.hEdit && (wait.length || drafts.length)) {
+      h += '<div class="tm-set-t" style="margin-top:16px;">NOT ON THIS INVOICE YET</div>' + wait.map(function (t) {
+        return '<button type="button" class="ih-add" data-hpull="' + esc(t.id) + '"><span>' + esc(dayDate(t.date)) + ' · ' + hrsTxt(timeMin(t)) + ' hrs<small>On the tracker</small></span><b>+ ADD</b></button>';
+      }).join('') + drafts.map(function (o) {
+        return '<button type="button" class="ih-add" data-hmerge="' + esc(o.id) + '"><span>' + esc(o.num) + ' · ' + hrsTxt(timeSum(o.time).min) + ' hrs<small>Draft, ' + esc(timeRange(o.time)) + '. Moves here and that draft is deleted.</small></span><b>COMBINE</b></button>';
+      }).join('');
+    }
+  }
+  return h + '<p class="xsec-note" style="margin:8px 0 0;">The hours log prints on the invoice.' + (open ? ' The total follows the hours.' : '') + '</p></div>';
 }
 
 // ── Invoice editor ──
@@ -6341,13 +6452,13 @@ function newInvoice(coId) {
   v.num = 'INV-' + v.seq;
   invLog(v, 'Invoice ' + v.num + ' created');
   billing.inv[v.id] = v; saveBilling();   // the number is used up the moment it's handed out
-  bv.view = 'inv'; bv.invId = v.id; bv.draft = normInvoice(JSON.parse(JSON.stringify(v))); bv.draft.items = v.items.slice(); bv.payOpen = false; bv.del = false;
+  bv.view = 'inv'; bv.invId = v.id; bv.draft = normInvoice(JSON.parse(JSON.stringify(v))); bv.draft.items = v.items.slice(); bv.payOpen = false; bv.del = false; bv.hEdit = null; bv.hDraft = null;
   renderBilling();
   var s = document.getElementById(coId ? 'bi-job' : 'bi-co'); if (s) s.focus();
 }
 function openInvoice(id) {
   var v = billing.inv[id]; if (!v) return;
-  bv.view = 'inv'; bv.invId = id; bv.draft = normInvoice(JSON.parse(JSON.stringify(v))); bv.payOpen = false; bv.del = false;
+  bv.view = 'inv'; bv.invId = id; bv.draft = normInvoice(JSON.parse(JSON.stringify(v))); bv.payOpen = false; bv.del = false; bv.hEdit = null; bv.hDraft = null;
   if (!bv.draft.items.length) bv.draft.items = [{ d: '', q: 1, rate: 0 }];
   renderBilling();
 }
@@ -6409,6 +6520,7 @@ function invRead() {
   v.po = g('bi-po'); v.job = g('bi-job'); v.note = g('bi-note');
   v.taxOn = document.getElementById('bi-taxon').checked; v.taxCity = g('bi-taxcity');
   v.taxRate = null;
+  if (document.getElementById('ih-form')) bv.hDraft = ihRead();   // typed hours survive a redraw
   v.items = [].map.call(document.querySelectorAll('#bi-items .bi-item'), function (r) {
     return { d: r.querySelector('.d').value.trim(), q: parseFloat(r.querySelector('.q').value) || 1, rate: num2(r.querySelector('.p').value) };
   });
@@ -6439,8 +6551,8 @@ function invValid(forSend) {
   }
   return true;
 }
-function commitInvoice() {
-  var v = invRead();
+function commitInvoice(fromDraft) {   // fromDraft: bv.draft was just changed in code, so don't read the older form over it
+  var v = fromDraft === true ? bv.draft : invRead();
   v.items = v.items.filter(function (i) { return i.d || i.rate; });
   var old = billing.inv[v.id];
   if (old && JSON.stringify(normInvoice(old)) === JSON.stringify(normInvoice(v))) return true;
@@ -6663,6 +6775,19 @@ function previewReceipt(pid) {
     var tmc = t.closest('[data-time]'); if (tmc) { openTime(tmc.dataset.time); return; }
     var te = t.closest('[data-tedit]');
     if (te) { var tco = billing.co[bv.coId], tt = tco && tco.time.find(function (x) { return x.id === te.dataset.tedit; }); if (tt) { bv.tEdit = tt.id; bv.tDraft = { date: tt.date, a: tt.a, b: tt.b, who: tt.who, note: tt.note }; renderBilling(); var tf2 = document.getElementById('tm-form'); if (tf2) tf2.scrollIntoView({ block: 'start' }); } return; }
+    var he = t.closest('[data-hedit]');
+    if (he) {
+      if (ihBusy()) return;
+      invRead(); var ht = bv.draft.time.find(function (x) { return x.id === he.dataset.hedit; });
+      if (ht) { bv.hEdit = ht.id; bv.hDraft = { date: ht.date, a: ht.a, b: ht.b, who: ht.who, note: ht.note }; hoursRender('ih-form'); ihLive(); }
+      return;
+    }
+    var hp = t.closest('[data-hpull]'); if (hp) { ihPull(hp.dataset.hpull); return; }
+    var hm = t.closest('[data-hmerge]');
+    if (hm) {
+      if (hm.dataset.armed !== '1') { hm.dataset.armed = '1'; hm.querySelector('b').textContent = 'TAP AGAIN'; hm.classList.add('armed'); return; }
+      ihMerge(hm.dataset.hmerge); return;
+    }
     var r = t.closest('[data-inv]'); if (r) { bv.from = bv.view === 'time' ? 'time' : 'list'; openInvoice(r.dataset.inv); return; }
     var c = t.closest('[data-co]'); if (c) { bv.view = 'co'; bv.from = 'cos'; bv.draft = normCompany(JSON.parse(JSON.stringify(billing.co[c.dataset.co]))); renderBilling(); return; }
     var rc = t.closest('[data-pay]'); if (rc) { if (!billing.co[bv.draft.coId] || !invValid(false)) { showToast('CHOOSE A COMPANY FIRST'); return; } previewReceipt(rc.dataset.pay); return; }
@@ -6679,7 +6804,12 @@ function previewReceipt(pid) {
     if (t.closest('#bi-additem')) { var bx = document.getElementById('bi-items'); bx.insertAdjacentHTML('beforeend', billItemRow({ d: '', q: 1, rate: 0 }, bx.children.length)); bx.lastElementChild.querySelector('.d').focus(); return; }
     var b = t.closest('[data-b]'); if (!b) return;
     var a = b.dataset.b;
-    if (a === 'now-a' || a === 'now-b') { var nw = new Date(), ni = document.getElementById(a === 'now-a' ? 'tm-a' : 'tm-b'); ni.value = String(nw.getHours()).padStart(2, '0') + ':' + String(nw.getMinutes()).padStart(2, '0'); ni.classList.remove('bad'); timeLive(); }
+    if ((a === 'saveinv' || a === 'previnv' || a === 'payopen' || a === 'editco' || a === 'newco-inv') && bv.view === 'inv' && ihBusy()) return;
+    if (a === 'ih-new') { invRead(); bv.hEdit = 'new'; bv.hDraft = null; hoursRender('ih-form'); }
+    else if (a === 'ih-cancel') { invRead(); bv.hEdit = null; bv.hDraft = null; hoursRender(); }
+    else if (a === 'ih-save') ihSave();
+    else if (a === 'ih-off') ihOff();
+    else if (a === 'now-a' || a === 'now-b') { var nw = new Date(), ni = document.getElementById(a === 'now-a' ? 'tm-a' : 'tm-b'); ni.value = String(nw.getHours()).padStart(2, '0') + ':' + String(nw.getMinutes()).padStart(2, '0'); ni.classList.remove('bad'); timeLive(); }
     else if (a === 'who-training') { var wt = document.getElementById('tm-who'); wt.value = 'Training'; tmGrow(wt); timeLive(); }
     else if (a === 'tm-save') timeSave();
     else if (a === 'hs-save') hsetupSave();
@@ -6752,7 +6882,7 @@ function previewReceipt(pid) {
   sheet.addEventListener('input', function (e) {
     if (e.target.classList) e.target.classList.remove('bad');
     if (bv.view === 'time') timeLive();
-    if (bv.view === 'inv') invRecalc();
+    if (bv.view === 'inv') { invRecalc(); ihLive(); }
     if (e.target.id === 'bl-search') {
       var q = e.target.value.trim().toLowerCase(), any = false;
       [].forEach.call(document.querySelectorAll('#inv-inner .bl-grp'), function (g) {
